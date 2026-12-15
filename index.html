@@ -3,334 +3,344 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>일일안전보건점검일지</title>
+<title>일일 안전보건점검 일지</title>
 <style>
-  :root {
-    --navy: #14304f;
-    --blue: #1f5f9e;
-    --line: #2b2b2b;
-    --soft: #eef3f8;
-    --bad: #b42318;
-    --ok: #1a7f4b;
-    --ai: #7a4fd6;
-  }
+  :root { --navy:#14304f; --blue:#1f5f9e; --ai:#7a4fd6; --warn:#c0392b; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; background: #dfe5ec; color: #1b1b1b; }
+  body { margin:0; font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif; background:#dfe5ec; color:#111; }
 
-  /* ---------- 화면 레이아웃 ---------- */
-  .app { display: grid; grid-template-columns: 430px 1fr; gap: 16px; padding: 16px; align-items: start; }
-  @media (max-width: 1100px) { .app { grid-template-columns: 1fr; } }
-  .panel { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
-  .panel h2 { margin: 0 0 10px; font-size: 15px; color: var(--navy); }
-  .panel + .panel { margin-top: 12px; }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  label.f { display: block; font-size: 11px; font-weight: 700; color: #4a5a6a; margin-bottom: 2px; }
-  input[type=text], input[type=date] { width: 100%; padding: 7px 8px; border: 1px solid #b9c4d0; border-radius: 8px; font-size: 13px; }
-  textarea { width: 100%; padding: 7px 8px; border: 1px solid #b9c4d0; border-radius: 8px; font-size: 13px; resize: vertical; font-family: inherit; }
-  button { cursor: pointer; font-family: inherit; }
-  .btn { padding: 9px 14px; border-radius: 9px; border: 0; font-weight: 700; font-size: 13px; background: var(--blue); color: #fff; }
-  .btn.sub { background: #e6edf5; color: var(--navy); }
-  .btn.ai { background: var(--ai); }
-  .btn:disabled { opacity: .5; cursor: wait; }
-  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  .hint { font-size: 11.5px; color: #5d6b7a; line-height: 1.5; margin: 6px 0 0; }
+  /* ===== 화면 ===== */
+  .app { display:grid; grid-template-columns:400px 1fr; gap:16px; padding:16px; align-items:start; }
+  @media (max-width:1150px){ .app{ grid-template-columns:1fr; } }
+  .panel { background:#fff; border-radius:12px; padding:14px 16px; box-shadow:0 1px 3px rgba(0,0,0,.12); margin-bottom:12px; }
+  .panel h2 { margin:0 0 8px; font-size:14.5px; color:var(--navy); }
+  .panel label.f { display:block; font-size:11px; font-weight:700; color:#4a5a6a; margin:8px 0 2px; }
+  .panel input[type=text], .panel input[type=date], .panel input[type=number], .panel textarea { width:100%; padding:7px 8px; border:1px solid #b9c4d0; border-radius:8px; font-size:13px; font-family:inherit; }
+  .panel textarea { resize:vertical; }
+  .g2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .btn { padding:9px 13px; border-radius:9px; border:0; font-weight:700; font-size:13px; background:var(--blue); color:#fff; cursor:pointer; font-family:inherit; }
+  .btn.sub { background:#e6edf5; color:var(--navy); }
+  .btn.ai { background:var(--ai); }
+  .btn:disabled { opacity:.5; cursor:wait; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .hint { font-size:11.5px; color:#5d6b7a; line-height:1.5; margin:6px 0 0; }
+  .drop { border:2px dashed #8fb0d1; background:#f3f8fd; border-radius:10px; padding:12px; text-align:center; font-size:13px; font-weight:700; color:var(--navy); cursor:pointer; }
+  .drop.over { background:#dcebf9; border-color:var(--blue); }
+  .chk { display:flex; gap:6px; align-items:center; font-size:12px; margin-top:8px; }
+  .badge { display:inline-block; font-size:10px; font-weight:800; color:#fff; background:var(--ai); border-radius:4px; padding:1px 5px; }
+  #toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:#222; color:#fff; padding:10px 16px; border-radius:10px; font-size:13px; display:none; z-index:50; max-width:90vw; }
 
-  .drop { border: 2px dashed #8fb0d1; background: #f3f8fd; border-radius: 10px; padding: 14px; text-align: center; font-size: 13px; font-weight: 700; color: var(--navy); cursor: pointer; }
-  .drop.over { background: #dcebf9; border-color: var(--blue); }
-  .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
-  .thumb { border: 1px solid #cfd8e2; border-radius: 8px; overflow: hidden; background: #fafcfe; }
-  .thumb .img { aspect-ratio: 4/3; background: #e9eef4 center/cover no-repeat; position: relative; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #7a8896; cursor: pointer; }
-  .thumb .x { position: absolute; top: 3px; right: 3px; background: rgba(0,0,0,.6); color: #fff; border: 0; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; line-height: 20px; padding: 0; }
-  .thumb input { border: 0; border-top: 1px solid #e0e6ed; border-radius: 0; font-size: 11px; padding: 5px; }
+  .sheets { display:flex; flex-direction:column; gap:16px; align-items:center; overflow-x:auto; }
+  .sheet { width:210mm; height:297mm; background:#fff; padding:10mm 12mm 0; position:relative; box-shadow:0 2px 8px rgba(0,0,0,.2); flex:0 0 auto; overflow:hidden; font-size:10px; color:#000; }
 
-  .cat { font-size: 12px; font-weight: 800; color: #fff; background: var(--navy); border-radius: 6px; padding: 4px 8px; margin: 12px 0 6px; }
-  .item { border: 1px solid #dde4ec; border-radius: 9px; padding: 8px; margin-bottom: 6px; }
-  .item.ai-on { border-color: var(--ai); background: #f8f5ff; }
-  .item .t { font-size: 12.5px; font-weight: 700; line-height: 1.4; }
-  .item .ref { font-size: 10.5px; color: #6b7a89; font-weight: 400; }
-  .seg { display: flex; gap: 6px; margin: 6px 0; }
-  .seg label { flex: 1; text-align: center; border: 1px solid #c3cedb; border-radius: 7px; padding: 5px 0; font-size: 12px; font-weight: 700; cursor: pointer; background: #fff; }
-  .seg input { display: none; }
-  .seg input:checked + span { display: block; }
-  .seg label.sel-ok { background: var(--ok); color: #fff; border-color: var(--ok); }
-  .seg label.sel-bad { background: var(--bad); color: #fff; border-color: var(--bad); }
-  .seg label.sel-na { background: #6b7a89; color: #fff; border-color: #6b7a89; }
-  .badge-ai { display: inline-block; font-size: 10px; font-weight: 800; color: #fff; background: var(--ai); border-radius: 4px; padding: 1px 5px; margin-left: 4px; }
-  .item input.note { font-size: 12px; }
+  /* ===== 양식 공통 ===== */
+  .sheet table { border-collapse:collapse; width:100%; table-layout:fixed; }
+  .sheet td, .sheet th { border:1px solid #000; padding:1px 2px; text-align:center; vertical-align:middle; font-size:10px; line-height:1.25; overflow:hidden; }
+  .sheet th { font-weight:700; background:#fff; }
+  .sheet td.l { text-align:left; padding-left:4px; }
+  .sheet .blk { margin-top:2.6mm; }
+  .sheet .blk th.side { font-size:10.5px; line-height:1.45; }
+  .sheet .blk th.sm { font-size:9.5px; letter-spacing:-0.3px; }
+  .sheet .cy { background:#cdf5f6; font-weight:700; font-size:11px; height:6.5mm; }
+  .sheet input.c, .sheet textarea.c { width:100%; border:0; background:transparent; font:inherit; color:inherit; text-align:center; padding:0; outline:none; }
+  .sheet input.c:focus, .sheet textarea.c:focus { background:#fff9d6; }
+  .sheet textarea.c { text-align:left; resize:none; display:block; padding:1.5mm 2mm; line-height:1.65; font-size:10.5px; }
+  .sheet textarea.c.ai-on { box-shadow:inset 0 0 0 2px var(--ai); background:#f8f5ff; }
+  .sheet textarea.c.over { box-shadow:inset 0 0 0 2px var(--warn); }
+  .sheet input.c.b { font-weight:700; }
+  .sheet .un { text-decoration:underline; font-weight:700; }
 
-  #toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: #222; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; display: none; z-index: 50; max-width: 90vw; }
+  .hd { display:flex; justify-content:space-between; align-items:flex-start; }
+  .hd .logo { width:34mm; height:15mm; border:1px solid #000; display:flex; align-items:center; justify-content:center; }
+  .hd .logo img { max-width:30mm; max-height:12mm; }
+  .hd .ttl { flex:1; text-align:center; font-size:23px; font-weight:800; letter-spacing:1px; padding-top:3mm; padding-right:12mm; }
+  .appr { width:46mm !important; flex:0 0 auto; }
+  .appr td, .appr th { font-size:9px !important; }
+  .appr td { height:17mm; }
+  .info { margin-top:3.5mm; font-size:11px; line-height:1.9; }
+  .info .ln { display:flex; align-items:center; gap:2mm; }
+  .info input { border:0; border-bottom:1px dotted #888; font:inherit; background:transparent; padding:0 2px; outline:none; }
+  .info input:focus { background:#fff9d6; }
+  .info .gap { margin-left:12mm; }
 
-  /* ---------- A4 시트 ---------- */
-  .sheets { display: flex; flex-direction: column; gap: 16px; align-items: center; overflow-x: auto; }
-  .sheet { width: 210mm; height: 297mm; background: #fff; padding: 11mm 12mm 10mm; position: relative; box-shadow: 0 2px 8px rgba(0,0,0,.2); flex: 0 0 auto; font-size: 10.5px; color: #000; overflow: hidden; }
-  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  .title { text-align: center; flex: 1; padding-top: 2mm; }
-  .title .m { font-size: 24px; font-weight: 800; letter-spacing: 2px; text-decoration: underline; text-underline-offset: 5px; }
-  .title .s { font-size: 10.5px; margin-top: 6px; color: #333; }
-  table { border-collapse: collapse; width: 100%; }
-  th, td { border: 1px solid var(--line); padding: 3px 4px; vertical-align: middle; }
-  th { background: #eceff3; font-weight: 700; text-align: center; }
-  .appr { width: 62mm; flex: 0 0 auto; }
-  .appr th { font-size: 9.5px; }
-  .appr td { height: 15mm; }
-  .info { margin-top: 5mm; }
-  .info td.v { font-weight: 700; text-align: center; }
-  .chk { margin-top: 3mm; }
-  .chk td.cat-c { text-align: center; font-weight: 700; background: #f5f7fa; width: 15mm; }
-  .chk td.mark { text-align: center; font-weight: 800; width: 11mm; font-size: 12px; }
-  .chk td.item-c { line-height: 1.35; }
-  .chk td.item-c small { color: #555; display: block; font-size: 8.5px; }
-  .chk td.rem { width: 46mm; font-size: 9.5px; line-height: 1.3; }
-  .mk-ok { color: var(--ok); } .mk-bad { color: var(--bad); }
-  .opinion { margin-top: 3mm; }
-  .opinion td { height: 20mm; vertical-align: top; white-space: pre-wrap; line-height: 1.45; }
-  .foot { position: absolute; left: 12mm; right: 12mm; bottom: 7mm; display: flex; justify-content: space-between; font-size: 9px; color: #444; }
-  .p2title { text-align: center; font-size: 22px; font-weight: 800; letter-spacing: 3px; text-decoration: underline; text-underline-offset: 5px; margin: 2mm 0 5mm; }
-  .meta2 { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; margin-bottom: 3mm; }
-  .pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
-  .pitem { border: 1px solid var(--line); }
-  .pitem .im { height: 58mm; background: #f1f3f5 center/contain no-repeat; display: flex; align-items: center; justify-content: center; color: #999; font-size: 10px; }
-  .pitem .cap { display: flex; border-top: 1px solid var(--line); min-height: 14mm; }
-  .pitem .cap b { width: 17mm; background: #eceff3; border-right: 1px solid var(--line); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 9.5px; padding: 2px; }
-  .pitem .cap span { flex: 1; padding: 3px 5px; font-size: 10px; line-height: 1.35; display: flex; align-items: center; }
+  /* 사진대지 */
+  .ptitle { text-align:center; font-size:26px; letter-spacing:6px; padding:6mm 0 1.5mm; border-bottom:3px double #000; width:150mm; margin:8mm auto 6mm; }
+  .ph { width:150mm; margin:0 auto 6mm; }
+  .ph .box { height:92mm; border:2px solid #000; background:#fff center/contain no-repeat; display:flex; align-items:center; justify-content:center; color:#9aa5b1; font-size:12px; cursor:pointer; }
+  .ph table { margin-top:2.2mm; }
+  .ph td.t { height:7mm; }
+  .plogo { position:absolute; right:14mm; bottom:19mm; height:9mm; }
+  .foot { position:absolute; left:12mm; right:12mm; bottom:8mm; display:flex; justify-content:space-between; font-size:9.5px; }
 
-  /* ---------- 인쇄 ---------- */
   @media print {
-    @page { size: A4; margin: 0; }
-    body { background: #fff; }
-    .no-print { display: none !important; }
-    .app { display: block; padding: 0; }
-    .sheets { display: block; overflow: visible; }
-    .sheet { box-shadow: none; margin: 0; page-break-after: always; break-after: page; }
-    .sheet:last-child { page-break-after: auto; break-after: auto; }
-    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size:A4; margin:0; }
+    body { background:#fff; }
+    .no-print { display:none !important; }
+    .app { display:block; padding:0; }
+    .sheets { display:block; overflow:visible; }
+    .sheet { box-shadow:none; page-break-after:always; break-after:page; }
+    .sheet:last-child { page-break-after:auto; break-after:auto; }
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    ::placeholder { color:transparent !important; }
+    .sheet textarea.c.ai-on, .sheet textarea.c.over { box-shadow:none; background:transparent; }
+    .ph .box .ph-empty { display:none !important; }
+    .sheet input.c:focus, .sheet textarea.c:focus, .info input:focus { background:transparent; }
+    .info input { border-bottom:0; }
   }
 </style>
 </head>
 <body>
 <div class="app">
 
-  <!-- ================= 입력 패널 ================= -->
-  <div class="no-print">
-    <div class="panel">
-      <h2>1. 현장 정보</h2>
-      <div class="grid2">
-        <div style="grid-column:1/3"><label class="f">현장명</label><input type="text" id="site" oninput="syncInfo()"></div>
-        <div><label class="f">점검일자</label><input type="date" id="date" oninput="syncInfo()"></div>
-        <div><label class="f">날씨</label><input type="text" id="weather" placeholder="맑음 / 흐림 / 비" oninput="syncInfo()"></div>
-        <div><label class="f">점검구역·공종</label><input type="text" id="area" placeholder="예: 1공구 골조" oninput="syncInfo()"></div>
-        <div><label class="f">점검자</label><input type="text" id="inspector" oninput="syncInfo()"></div>
-        <div style="grid-column:1/3"><label class="f">참여 업체·투입 인원</label><input type="text" id="crew" placeholder="예: 라인건설 외 4개사 / 110명" oninput="syncInfo()"></div>
-      </div>
-      <p class="hint">현장명·점검자 등은 이 브라우저에 저장되어 다음에 자동으로 채워집니다.</p>
+<!-- ================= 입력 패널 ================= -->
+<div class="no-print">
+  <div class="panel">
+    <h2>1. 오늘 일지 기본</h2>
+    <div class="g2">
+      <div><label class="f">일자</label><input type="date" id="date" oninput="onField()"></div>
+      <div><label class="f">무재해 재/개시일</label><input type="date" id="startDate" oninput="onField()"></div>
     </div>
-
-    <div class="panel">
-      <h2>2. 현장 사진 (최대 6장)</h2>
-      <div class="drop" id="drop" onclick="document.getElementById('files').click()">사진을 끌어다 놓거나 클릭해서 추가</div>
-      <input type="file" id="files" accept="image/*" multiple style="display:none" onchange="addPhotos(this.files); this.value=''">
-      <input type="file" id="replace" accept="image/*" style="display:none" onchange="replacePhoto(this.files[0]); this.value=''">
-      <div class="thumbs" id="thumbs"></div>
-      <p class="hint">사진 아래 칸에 설명을 적으면 2쪽 사진대지에 그대로 들어갑니다. 큰 사진은 자동으로 줄여서 저장합니다.</p>
-      <div class="row" style="margin-top:10px">
-        <button class="btn ai" id="aiBtn" onclick="runAnalysis()">사진으로 점검표 초안 작성</button>
-      </div>
-      <p class="hint">AI는 사진에서 보이는 것만 판단하는 초안입니다. 보라색 <span class="badge-ai">AI</span> 표시가 붙은 항목은 직접 확인한 뒤 수정하세요. 인쇄물에는 AI 표시가 나오지 않습니다.</p>
+    <div class="g2">
+      <div><label class="f">전일 소계 · 임직원/경비 (명)</label><input type="text" inputmode="numeric" data-k="m_prev" oninput="onField()"></div>
+      <div><label class="f">전일 소계 · 근로자 (명)</label><input type="text" inputmode="numeric" data-k="w_prev" oninput="onField()"></div>
     </div>
-
-    <div class="panel">
-      <h2>3. 점검 항목</h2>
-      <div class="row">
-        <button class="btn sub" onclick="setAll('ok')">전체 양호로 채우기</button>
-        <button class="btn sub" onclick="setAll('')">전체 비우기</button>
-      </div>
-      <div id="checklist"></div>
-    </div>
-
-    <div class="panel">
-      <h2>4. 종합의견 및 조치사항</h2>
-      <textarea id="opinion" rows="4" oninput="renderSheet()" placeholder="불량 항목에 대한 시정조치 내용, 조치기한, 담당자 등"></textarea>
-      <div class="row" style="margin-top:10px">
-        <button class="btn" onclick="window.print()">출력하기 (A4 2장)</button>
-        <button class="btn sub" onclick="resetAll()">전체 초기화</button>
-      </div>
-    </div>
+    <p class="hint">출력인원 소계·누계는 "전일 소계 + 금일"로 계산되고, 달성시간은 누계 × <span id="hoursTxt"></span>시간으로 계산됩니다. 나머지 칸은 오른쪽 양식에서 바로 클릭해서 입력하세요.</p>
   </div>
 
-  <!-- ================= 미리보기 시트 ================= -->
-  <div class="sheets">
-    <div class="sheet" id="page1">
-      <div class="top">
-        <div class="title">
-          <div class="m">일일 안전보건 점검일지</div>
-          <div class="s">[ 산업안전보건법 · 산업안전보건기준에 관한 규칙 ]</div>
-        </div>
-        <table class="appr">
-          <tr><th rowspan="2" style="width:7mm">결<br>재</th><th>담당</th><th>안전관리자</th><th>현장소장</th></tr>
-          <tr><td></td><td></td><td></td></tr>
-        </table>
-      </div>
-
-      <table class="info">
-        <tr><th style="width:18mm">현 장 명</th><td class="v" colspan="3" id="o-site"></td><th style="width:18mm">점검일자</th><td class="v" id="o-date" style="width:38mm"></td></tr>
-        <tr><th>점검구역</th><td class="v" id="o-area"></td><th style="width:16mm">날 씨</th><td class="v" id="o-weather" style="width:24mm"></td><th>점 검 자</th><td class="v" id="o-inspector"></td></tr>
-        <tr><th>업체·인원</th><td class="v" colspan="5" id="o-crew"></td></tr>
-      </table>
-
-      <table class="chk" id="o-chk"></table>
-
-      <table class="opinion">
-        <tr><th style="width:22mm">종합의견<br>및 조치사항</th><td id="o-opinion"></td></tr>
-      </table>
-
-      <div class="foot"><span>※ ○ 양호 / × 불량 / - 해당없음</span><span id="o-foot1"></span><span>A4(210×297) 1/2</span></div>
-    </div>
-
-    <div class="sheet" id="page2">
-      <div class="p2title">점 검 사 진 대 지</div>
-      <div class="meta2"><div id="o-site2"></div><div id="o-date2"></div></div>
-      <div class="pgrid" id="o-photos"></div>
-      <div class="foot"><span></span><span id="o-foot2"></span><span>A4(210×297) 2/2</span></div>
-    </div>
+  <div class="panel">
+    <h2>2. 사진 (사진대지 2장)</h2>
+    <div class="drop" id="drop" onclick="$('files').click()">사진을 끌어다 놓거나 클릭 (최대 2장)</div>
+    <input type="file" id="files" accept="image/*" multiple style="display:none" onchange="addPhotos(this.files);this.value=''">
+    <input type="file" id="one" accept="image/*" style="display:none" onchange="setPhoto(slot,this.files[0]);this.value=''">
+    <p class="hint">오른쪽 사진대지의 사진 칸을 눌러 개별 교체도 됩니다. 큰 사진은 자동으로 줄여서 처리합니다.</p>
   </div>
+
+  <div class="panel">
+    <h2>3. AI로 위험포인트·조치사항 초안</h2>
+    <label class="f">금일 작업내용 (선택, 적을수록 정확)</label>
+    <textarea id="todayWork" rows="2" placeholder="예: 토목 터파기, 파일 항타, 용접"></textarea>
+    <label class="f">명일 예정작업 (선택, 적으면 명일 칸도 작성)</label>
+    <textarea id="tomorrowWork" rows="2" placeholder="예: 파일 천공, 토사 운반, 가배수로 정비"></textarea>
+    <label class="chk"><input type="checkbox" id="overwrite"> 이미 적은 칸도 덮어쓰기</label>
+    <div class="row"><button class="btn ai" id="aiBtn" onclick="runAI()">초안 작성</button></div>
+    <p class="hint">금일 칸은 사진에서 보이는 위험만 근거로 하고, 명일 칸은 위에 적은 예정작업만 근거로 합니다. AI가 채운 칸은 화면에서 <span class="badge">보라색 테두리</span>로 표시되며(인쇄에는 안 나옴), 직접 고치면 표시가 사라집니다.</p>
+  </div>
+
+  <div class="panel">
+    <h2>4. 저장·출력</h2>
+    <div class="row" style="margin-top:0">
+      <button class="btn" onclick="window.print()">출력하기</button>
+      <button class="btn sub" onclick="nextDay()">내일 일지 시작</button>
+    </div>
+    <p class="hint">"내일 일지 시작"은 누계를 이어받고, 명일 칸을 금일 칸으로 옮기고, 사진·교육·출력인원 금일값을 비운 뒤 날짜를 하루 넘깁니다. 입력 내용은 이 브라우저에 자동 저장됩니다(사진 제외).</p>
+  </div>
+</div>
+
+<!-- ================= 시트 ================= -->
+<div class="sheets" id="sheets">
+
+  <!-- 사진대지 -->
+  <div class="sheet" id="pagePhoto">
+    <div class="ptitle">사 진 대 지</div>
+    <div class="ph"><div class="box" id="box0" onclick="pickSlot(0)"><span class="ph-empty">사진 칸을 눌러 사진 추가</span></div>
+      <table><colgroup><col style="width:14%"><col style="width:46%"><col style="width:12%"><col style="width:28%"></colgroup>
+      <tr><th rowspan="2" style="font-size:9.5px">사진<br>설명</th><td rowspan="2"><input class="c b" style="font-size:11px" data-k="p0_desc" oninput="onField()"></td><th class="t">장소</th><td class="t"><input class="c b" data-k="p0_place" oninput="onField()"></td></tr>
+      <tr><th class="t">일자</th><td class="t b p-date" style="font-weight:700"></td></tr></table></div><div class="ph"><div class="box" id="box1" onclick="pickSlot(1)"><span class="ph-empty">사진 칸을 눌러 사진 추가</span></div>
+      <table><colgroup><col style="width:14%"><col style="width:46%"><col style="width:12%"><col style="width:28%"></colgroup>
+      <tr><th rowspan="2" style="font-size:9.5px">사진<br>설명</th><td rowspan="2"><input class="c b" style="font-size:11px" data-k="p1_desc" oninput="onField()"></td><th class="t">장소</th><td class="t"><input class="c b" data-k="p1_place" oninput="onField()"></td></tr>
+      <tr><th class="t">일자</th><td class="t b p-date" style="font-weight:700"></td></tr></table></div>
+    <img class="plogo" src="data:image/png;base64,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" alt="">
+    <div class="foot"><span>LC-SHP-202-10(1/2)(Rev.0)</span><span>(주)라인건설</span><span>A4(210×297)</span></div>
+  </div>
+
+  <!-- 일지 -->
+  <div class="sheet" id="pageLog"></div>
+</div>
 </div>
 <div id="toast"></div>
 
 <script>
 /* =====================================================================
-   설정 — 필요하면 여기만 고치세요
+   설정 — 현장이 바뀌면 여기와 서류 번호만 고치세요
    ===================================================================== */
-var ANALYZE_URL = "/api/analyze";   // server.js 주소. 다른 PC/서버에서 돌리면 전체 주소로 변경
-var MAX_PHOTOS = 6;
-var MAX_SIDE = 1280;                // 사진 긴 변 최대 픽셀(용량 절감)
-var SETTINGS_KEY = "safetybuild_site_v1";
+var ANALYZE_URL = "/api/analyze";
+var HOURS_PER_PERSON = 10;        // 달성시간 = 누계 인원 × 이 값 (엑셀의 V11*10)
+var PHOTO_FIRST = true;           // 엑셀 푸터 번호 기준: 사진대지(1/2) → 일지(2/2). false면 일지가 먼저
+var MAX_SIDE = 1280;
+var DRAFT_KEY = "safetybuild_daily_v2";
+var LOGO1 = "data:image/png;base64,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";
 
-/* 점검 항목. ref는 근거 조항 표기이므로 현행 법령과 대조해 확정하세요. */
-var CHECKLIST = [
-  { cat: "보호구", items: [
-    { id: "p1", text: "안전모 착용 및 턱끈 체결", ref: "안전보건규칙 제32조" },
-    { id: "p2", text: "안전대 착용 및 고리 체결 (고소작업)", ref: "제32조, 제42조" },
-    { id: "p3", text: "안전화·보안경·방진마스크 등 작업별 보호구 착용", ref: "제32조" }
-  ]},
-  { cat: "추락예방", items: [
-    { id: "f1", text: "작업발판 설치 및 고정 상태", ref: "제56조" },
-    { id: "f2", text: "안전난간 설치 상태", ref: "제13조, 제43조" },
-    { id: "f3", text: "개구부 덮개·추락방호망 설치 상태", ref: "제43조" },
-    { id: "f4", text: "비계·이동식비계·사다리 상태", ref: "제2편 제4장 등" }
-  ]},
-  { cat: "낙하·충돌", items: [
-    { id: "d1", text: "낙하물방지망·출입금지 구역 표시", ref: "제14조" },
-    { id: "d2", text: "건설기계 작업반경 내 근로자 접근 통제", ref: "건설기계 관련 규정" },
-    { id: "d3", text: "유도원·신호수 배치", ref: "제40조" }
-  ]},
-  { cat: "화재·전기", items: [
-    { id: "e1", text: "용접·용단 시 불티비산방지 및 소화기 비치", ref: "제241조" },
-    { id: "e2", text: "가설전선·분전반 상태 (접지, 누전차단기)", ref: "전기 관련 규정" }
-  ]},
-  { cat: "작업환경", items: [
-    { id: "w1", text: "통로 확보 및 자재 정리정돈", ref: "제3조, 제22조" },
-    { id: "w2", text: "안전표지·위험표지 부착 상태", ref: "산안법 제37조" }
-  ]}
-];
-var ALL_ITEMS = [];
-CHECKLIST.forEach(function (g) { g.items.forEach(function (it) { it.cat = g.cat; ALL_ITEMS.push(it); }); });
+var DEFAULTS = {
+  site: "청주 농수산물도매시장 시설현대화사업 건축공사",
+  writer: "과장 정수영", goal: "910,000",
+  startDate: "2025-03-01",
+  mc: { tc_plan:"0", lc_plan:"0" },
+  appointTop: { name:"조홍근", date:"25.02.03" },
+  appointSafe: { name:"정수영", date:"25.09.05" },
+  eduTop: { name:"조홍근", date:"25.03.19" },
+  eduSafe: { name:"정수영", date:"25.03.21" }
+};
 
 /* =====================================================================
-   상태
+   일지 시트 만들기
    ===================================================================== */
-var state = { photos: [], captions: [], status: {}, notes: {}, ai: {} };
-var replaceIdx = null;
+function I(k, extra) { return '<input class="c ' + (extra || "") + '" data-k="' + k + '" oninput="onField()">'; }
+function TA(k, h) { return '<textarea class="c" data-k="' + k + '" style="height:' + h + 'mm" oninput="onField(this)"></textarea>'; }
+function S(id) { return '<span id="' + id + '"></span>'; }
 
-function $(id) { return document.getElementById(id); }
-function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-function toast(msg, ms) {
-  var t = $("toast"); t.textContent = msg; t.style.display = "block";
-  clearTimeout(toast._t); toast._t = setTimeout(function () { t.style.display = "none"; }, ms || 3500);
+function buildLog() {
+  var h = "";
+  h += '<div class="hd"><div class="logo"><img src="' + LOGO1 + '" alt=""></div><div class="ttl">일일 안전보건점검 일지</div>' +
+       '<table class="appr"><tr><th>안전관리자<br>(팀장)</th><th>안전보건<br>총괄책임자</th></tr><tr><td></td><td></td></tr></table></div>';
+
+  h += '<div class="info">' +
+       '<div class="ln">현 장 명 : ' + '<input style="width:120mm" data-k="site" oninput="onField()"></div>' +
+       '<div class="ln">작 성 자 : <input style="width:34mm" data-k="writer" oninput="onField()"><span class="gap">일 자 : <span id="o-date"></span></span></div>' +
+       '<div class="ln">무재해 목표시간 : <input style="width:24mm;text-align:right" inputmode="numeric" data-k="goal" oninput="onField()" onblur="fmtGoal()"> 시간</div></div>';
+
+  /* 무재해 기록 + 출력인원 */
+  h += '<table class="blk"><colgroup><col style="width:8%"><col style="width:15%"><col style="width:13%"><col style="width:8%"><col style="width:6%"><col style="width:9%"><col style="width:8%"><col style="width:6%"><col style="width:9%"><col style="width:5%"><col style="width:6%"><col style="width:7%"></colgroup>' +
+       '<tr><th class="side" rowspan="3">무재해<br>기 록</th><th style="height:6.5mm">재/<span class="un">개시일</span></th><th>달성시간</th><th colspan="9">출 력 인 원 ( 당일 / 누계 )</th></tr>' +
+       '<tr><td rowspan="2" style="font-weight:700;font-size:10.5px" id="o-start"></td><td rowspan="2" style="font-weight:700;font-size:11px" id="o-ach"></td>' +
+       '<th rowspan="2">임직원<br>/경비</th><th style="height:6mm">금일</th><th>소계</th><th rowspan="2">근로자</th><th>금일</th><th>소계</th><th rowspan="2">계</th><th>금일</th><th>누계</th></tr>' +
+       '<tr><td style="height:7mm">' + I("m_today", "b") + '</td><td id="o-mSub" style="font-weight:700"></td><td>' + I("w_today", "b") + '</td><td id="o-wSub" style="font-weight:700"></td><td id="o-tToday" style="font-weight:700"></td><td id="o-tCum" style="font-weight:700"></td></tr></table>';
+
+  /* 금일교육 + 재해현황 */
+  var edu = [["new","신규"],["special","특별"],["regular","정기"],["mgmt","관리"],["change","작업변경"]];
+  h += '<table class="blk"><colgroup><col style="width:8%"><col style="width:7%"><col style="width:8.2%"><col style="width:8.2%"><col style="width:8.2%"><col style="width:8.2%"><col style="width:8.2%"><col style="width:6%"><col style="width:6.5%"><col style="width:6%"><col style="width:6%"><col style="width:6%"><col style="width:7.5%"><col style="width:6%"></colgroup>' +
+       '<tr><th class="side" rowspan="3">금일<br>교육</th><th style="height:7mm">구 분</th>' + edu.map(function (e) { return "<th>" + e[1] + "</th>"; }).join("") +
+       '<th class="side" rowspan="3">재해<br>현황</th><th>구 분</th><th>사망</th><th>산재</th><th>일반</th><th>치료(진행)</th><th>계</th></tr>' +
+       '<tr><th style="height:7mm">인 원</th>' + edu.map(function (e) { return "<td>" + I("e_" + e[0], "b") + "</td>"; }).join("") +
+       '<th>인 원</th><td>' + I("d_death", "b") + '</td><td>' + I("d_ind", "b") + '</td><td>' + I("d_gen", "b") + '</td><td>' + I("d_treat", "b") + '</td><td id="o-dTot" style="font-weight:700"></td></tr>' +
+       '<tr><th style="height:7mm">강 사</th>' + edu.map(function (e) { return "<td>" + I("i_" + e[0]) + "</td>"; }).join("") +
+       '<td colspan="6" class="l"><span style="font-weight:700">참조사항 :</span> <input class="c" style="width:68%;text-align:left;display:inline-block" data-k="d_ref" oninput="onField()"></td></tr></table>';
+
+  /* 건설기계기구 + 선임현황 */
+  function mcRow(key, lab) {
+    return '<tr><th style="height:6.5mm">' + lab + '</th>' + ["plan","inst","rm","pre","safe"].map(function (c) { return "<td>" + I("mc_" + key + "_" + c, "b") + "</td>"; }).join("");
+  }
+  function pairCells(prefix) {
+    var s = "";
+    for (var i = 0; i < 3; i++) s += "<td>" + I(prefix + "_n" + i) + "</td><td>" + I(prefix + "_d" + i) + "</td>";
+    return s;
+  }
+  h += '<table class="blk"><colgroup><col style="width:8%"><col style="width:6%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:5%"><col style="width:8.5%"><col style="width:5.5%"><col style="width:7%"><col style="width:5.5%"><col style="width:7%"><col style="width:5.5%"><col style="width:7%"></colgroup>' +
+       '<tr><th class="side" rowspan="4">건설<br>기계<br>기구</th><th rowspan="2">구 분</th><th rowspan="2">계획대수</th><th rowspan="2">설치대수</th><th rowspan="2">해체대수</th><th rowspan="2" style="font-size:9px">사용전검사<br>(완성검사)</th><th rowspan="2" style="font-size:9px">안전검사<br>(6개월)</th><th class="side" rowspan="4">선임<br>현황</th><th rowspan="2">구 분</th><th colspan="6">선 임 일 자</th></tr>' +
+       '<tr><th>성명</th><th style="font-size:9px">선임일자</th><th>성명</th><th style="font-size:9px">선임일자</th><th>성명</th><th style="font-size:9px">선임일자</th></tr>' +
+       mcRow("tc", "T/C") + '<th class="sm">총괄책임자</th>' + pairCells("ap_top") + '</tr>' +
+       mcRow("lc", "L/C") + '<th class="sm">안전관리자</th>' + pairCells("ap_safe") + '</tr></table>';
+
+  /* 특기사항 + 직무교육 */
+  h += '<table class="blk"><colgroup><col style="width:8%"><col style="width:41%"><col style="width:5%"><col style="width:8.5%"><col style="width:5.5%"><col style="width:7%"><col style="width:5.5%"><col style="width:7%"><col style="width:5.5%"><col style="width:7%"></colgroup>' +
+       '<tr><th class="side" rowspan="4">특기<br>사항</th><td class="l" rowspan="4" style="padding:0;vertical-align:top">' +
+       '<textarea class="c" data-k="notes" style="height:23mm;line-height:1.75" oninput="onField(this)"></textarea></td>' +
+       '<th class="side" rowspan="4">직무<br>교육</th><th rowspan="2">구 분</th><th colspan="6">직무교육 이수일자</th></tr>' +
+       '<tr><th>성명</th><th style="font-size:9px">이수일자</th><th>성명</th><th style="font-size:9px">이수일자</th><th>성명</th><th style="font-size:9px">이수일자</th></tr>' +
+       '<tr><th style="height:6.5mm">총괄책임자</th>' + pairCells("ed_top") + '</tr>' +
+       '<tr><th style="height:6.5mm">안전관리자</th>' + pairCells("ed_safe") + '</tr></table>';
+
+  /* 작업위험포인트 */
+  h += '<table class="blk"><colgroup><col style="width:8%"><col style="width:46%"><col style="width:46%"></colgroup>' +
+       '<tr><th class="side" rowspan="2" style="height:auto">작업<br>위험<br>포인<br>트</th><td class="cy">금 일</td><td class="cy">명 일</td></tr>' +
+       '<tr><td style="padding:0;vertical-align:top">' + TA("risk_today", 34) + '</td><td style="padding:0;vertical-align:top">' + TA("risk_tom", 34) + '</td></tr></table>';
+
+  /* 안전보건활동 */
+  h += '<table class="blk" style="margin-top:0;border-top:0"><colgroup><col style="width:8%"><col style="width:46%"><col style="width:46%"></colgroup>' +
+       '<tr><th class="side" rowspan="2">안전<br>보건<br>활동</th><td class="cy">조 치 사 항</td><td class="cy">조 치 사 항</td></tr>' +
+       '<tr><td style="padding:0;vertical-align:top">' + TA("act_today", 50) + '</td><td style="padding:0;vertical-align:top">' + TA("act_tom", 50) + '</td></tr></table>';
+
+  /* 소장 의견 */
+  h += '<table style="margin-top:0"><colgroup><col style="width:8%"><col style="width:92%"></colgroup>' +
+       '<tr><th class="side">현장<br>소장<br>의견</th><td style="padding:0;vertical-align:top">' + TA("opinion", 22) + '</td></tr></table>';
+
+  h += '<div class="foot"><span>LC-SHR-001-40(2/2)(Rev.1)</span><span>(주)라인건설</span><span>A4(210×297)</span></div>';
+  $("pageLog").innerHTML = h;
 }
+
+/* =====================================================================
+   유틸
+   ===================================================================== */
+function $(id) { return document.getElementById(id); }
+function toast(msg, ms) { var t = $("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(function () { t.style.display = "none"; }, ms || 3500); }
 function fmtDate(v) {
   if (!v) return "";
   var p = v.split("-"); if (p.length !== 3) return v;
   var d = new Date(+p[0], +p[1] - 1, +p[2]);
-  return p[0] + "년 " + p[1] + "월 " + p[2] + "일(" + "일월화수목금토"[d.getDay()] + ")";
+  return p[0] + "년 " + (+p[1]) + "월 " + (+p[2]) + "일(" + "일월화수목금토"[d.getDay()] + ")";
 }
+function toISO(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function num(k) { var e = document.querySelector('[data-k="' + k + '"]'); var n = parseInt(String(e ? e.value : "").replace(/[^0-9-]/g, ""), 10); return isNaN(n) ? 0 : n; }
+function val(k) { var e = document.querySelector('[data-k="' + k + '"]'); return e ? e.value : ""; }
+function setVal(k, v) { var e = document.querySelector('[data-k="' + k + '"]'); if (e) e.value = v; }
+function fmtN(n) { return n.toLocaleString("ko-KR"); }
+function fmtGoal() { setVal("goal", fmtN(num("goal"))); saveDraft(); }
 
 /* =====================================================================
-   현장 정보
+   계산 · 저장
    ===================================================================== */
-var INFO_IDS = ["site", "weather", "area", "inspector", "crew"];
-function loadSettings() {
-  try {
-    var s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
-    ["site", "inspector", "crew"].forEach(function (k) { if (s[k]) $(k).value = s[k]; });
-  } catch (e) {}
-  var n = new Date();
-  $("date").value = n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0");
+function calc() {
+  var mSub = num("m_prev") + num("m_today"), wSub = num("w_prev") + num("w_today");
+  var tToday = num("m_today") + num("w_today"), tCum = mSub + wSub;
+  $("o-mSub").textContent = fmtN(mSub); $("o-wSub").textContent = fmtN(wSub);
+  $("o-tToday").textContent = fmtN(tToday); $("o-tCum").textContent = fmtN(tCum);
+  $("o-ach").textContent = fmtN(tCum * HOURS_PER_PERSON) + " 시간";
+  $("o-dTot").textContent = num("d_death") + num("d_ind") + num("d_gen") + num("d_treat");
+  $("o-date").textContent = fmtDate($("date").value);
+  $("o-start").textContent = fmtDate($("startDate").value);
+  document.querySelectorAll(".p-date").forEach(function (e) { e.textContent = fmtDate($("date").value); });
 }
-function syncInfo() {
-  try {
-    localStorage.setItem(SETTINGS_KEY, JSON.stringify({ site: $("site").value, inspector: $("inspector").value, crew: $("crew").value }));
-  } catch (e) {}
-  renderSheet();
+function fieldsObj() {
+  var o = { date: $("date").value, startDate: $("startDate").value };
+  document.querySelectorAll("[data-k]").forEach(function (e) { o[e.dataset.k] = e.value; });
+  return o;
+}
+function saveDraft() { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(fieldsObj())); } catch (e) {} }
+function checkOverflow() {
+  document.querySelectorAll("textarea.c").forEach(function (t) { t.classList.toggle("over", t.scrollHeight > t.clientHeight + 2); });
+}
+function onField(el) {
+  if (el && el.classList) el.classList.remove("ai-on");
+  calc(); checkOverflow(); saveDraft();
 }
 
 /* =====================================================================
    사진
    ===================================================================== */
+var photos = [null, null], slot = 0;
 function resizeImage(file) {
-  return new Promise(function (resolve, reject) {
-    var fr = new FileReader();
-    fr.onerror = reject;
+  return new Promise(function (res, rej) {
+    var fr = new FileReader(); fr.onerror = rej;
     fr.onload = function () {
-      var img = new Image();
-      img.onerror = reject;
+      var img = new Image(); img.onerror = rej;
       img.onload = function () {
         var s = Math.min(1, MAX_SIDE / Math.max(img.width, img.height));
-        var c = document.createElement("canvas");
-        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
-        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-        resolve(c.toDataURL("image/jpeg", 0.82));
+        var c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", 0.82));
       };
       img.src = fr.result;
     };
     fr.readAsDataURL(file);
   });
 }
+function pickSlot(i) { slot = i; $("one").click(); }
+async function setPhoto(i, file) { if (!file) return; try { photos[i] = await resizeImage(file); renderPhotos(); } catch (e) { toast("사진을 읽지 못했습니다."); } }
 async function addPhotos(files) {
   files = Array.prototype.slice.call(files || []).filter(function (f) { return /^image\//.test(f.type); });
-  if (!files.length) return;
-  var room = MAX_PHOTOS - state.photos.length;
-  if (files.length > room) toast("사진은 최대 " + MAX_PHOTOS + "장입니다. 앞의 " + room + "장만 추가했습니다.");
-  files = files.slice(0, Math.max(room, 0));
+  var n = 0;
   for (var i = 0; i < files.length; i++) {
-    try { state.photos.push(await resizeImage(files[i])); state.captions.push(""); }
-    catch (e) { toast("사진 한 장을 읽지 못했습니다."); }
+    var free = photos.indexOf(null);
+    if (free < 0) { toast("사진대지는 2장까지입니다. 나머지는 사진 칸을 눌러 교체하세요."); break; }
+    await setPhoto(free, files[i]); n++;
   }
-  renderThumbs(); renderSheet();
 }
-async function replacePhoto(file) {
-  if (!file || replaceIdx == null) return;
-  try { state.photos[replaceIdx] = await resizeImage(file); renderThumbs(); renderSheet(); }
-  catch (e) { toast("사진을 읽지 못했습니다."); }
-}
-function removePhoto(i, ev) {
-  ev.stopPropagation();
-  state.photos.splice(i, 1); state.captions.splice(i, 1);
-  renderThumbs(); renderSheet();
-}
-function renderThumbs() {
-  var h = "";
-  for (var i = 0; i < MAX_PHOTOS; i++) {
-    if (state.photos[i]) {
-      h += '<div class="thumb"><div class="img" style="background-image:url(' + state.photos[i] + ')" onclick="replaceIdx=' + i + ';$(\'replace\').click()">' +
-           '<button class="x" onclick="removePhoto(' + i + ',event)" title="삭제">×</button></div>' +
-           '<input type="text" value="' + esc(state.captions[i]) + '" placeholder="사진 ' + (i + 1) + ' 설명" oninput="state.captions[' + i + ']=this.value;renderSheet()"></div>';
-    } else {
-      h += '<div class="thumb"><div class="img" onclick="$(\'files\').click()">비어 있음</div></div>';
-    }
+function renderPhotos() {
+  for (var i = 0; i < 2; i++) {
+    var b = $("box" + i);
+    b.style.backgroundImage = photos[i] ? "url(" + photos[i] + ")" : "none";
+    b.querySelector(".ph-empty").style.display = photos[i] ? "none" : "block";
   }
-  $("thumbs").innerHTML = h;
 }
-(function dnd() {
+(function () {
   var d = $("drop");
   d.addEventListener("dragover", function (e) { e.preventDefault(); d.classList.add("over"); });
   d.addEventListener("dragleave", function () { d.classList.remove("over"); });
@@ -338,130 +348,84 @@ function renderThumbs() {
 })();
 
 /* =====================================================================
-   점검 항목 입력
+   AI 초안 (server.js 필요)
    ===================================================================== */
-function renderChecklist() {
-  var h = "";
-  CHECKLIST.forEach(function (g) {
-    h += '<div class="cat">' + esc(g.cat) + '</div>';
-    g.items.forEach(function (it) {
-      var st = state.status[it.id] || "";
-      var ai = state.ai[it.id];
-      h += '<div class="item' + (ai ? " ai-on" : "") + '"><div class="t">' + esc(it.text) +
-           (ai ? '<span class="badge-ai">AI 초안 · 확인 필요</span>' : "") +
-           ' <span class="ref">' + esc(it.ref) + '</span></div>' +
-           '<div class="seg">' +
-           segBtn(it.id, "ok", "양호", st) + segBtn(it.id, "bad", "불량", st) + segBtn(it.id, "na", "해당없음", st) +
-           '</div>' +
-           '<input type="text" class="note" placeholder="비고 / 조치사항" value="' + esc(state.notes[it.id] || "") + '" oninput="setNote(\'' + it.id + '\',this.value)"></div>';
-    });
-  });
-  $("checklist").innerHTML = h;
+function asLines(arr) { return (arr || []).map(function (s) { s = String(s).trim(); return s ? (s.charAt(0) === "-" ? s : "- " + s) : ""; }).filter(Boolean).join("\n"); }
+function fillAI(k, text, force) {
+  var e = document.querySelector('[data-k="' + k + '"]');
+  if (!e || !text) return 0;
+  if (e.value.trim() && !force) return -1;
+  e.value = text; e.classList.add("ai-on"); return 1;
 }
-function segBtn(id, val, label, cur) {
-  return '<label class="' + (cur === val ? "sel-" + val : "") + '"><input type="radio" name="r-' + id + '" ' + (cur === val ? "checked" : "") +
-         ' onclick="setStatus(\'' + id + '\',\'' + val + '\')">' + label + '</label>';
-}
-function setStatus(id, val) {
-  state.status[id] = (state.status[id] === val) ? "" : val;   // 같은 버튼을 다시 누르면 해제
-  delete state.ai[id];                                         // 사람이 손대면 AI 표시 제거
-  renderChecklist(); renderSheet();
-}
-function setNote(id, v) { state.notes[id] = v; renderSheet(); }
-function setAll(val) {
-  ALL_ITEMS.forEach(function (it) { state.status[it.id] = val; });
-  state.ai = {};
-  renderChecklist(); renderSheet();
-}
-
-/* =====================================================================
-   미리보기 시트
-   ===================================================================== */
-function renderSheet() {
-  $("o-site").textContent = $("site").value;
-  $("o-date").textContent = fmtDate($("date").value);
-  $("o-area").textContent = $("area").value;
-  $("o-weather").textContent = $("weather").value;
-  $("o-inspector").textContent = $("inspector").value;
-  $("o-crew").textContent = $("crew").value;
-  $("o-opinion").textContent = $("opinion").value;
-  $("o-site2").textContent = "현장명 : " + $("site").value;
-  $("o-date2").textContent = "일자 : " + fmtDate($("date").value);
-  var foot = $("site").value;
-  $("o-foot1").textContent = foot; $("o-foot2").textContent = foot;
-
-  var h = '<tr><th>구분</th><th>점 검 항 목</th><th>양호</th><th>불량</th><th>해당<br>없음</th><th>비 고 / 조 치</th></tr>';
-  CHECKLIST.forEach(function (g) {
-    g.items.forEach(function (it, idx) {
-      var st = state.status[it.id] || "";
-      h += '<tr>' + (idx === 0 ? '<td class="cat-c" rowspan="' + g.items.length + '">' + esc(g.cat) + '</td>' : "") +
-           '<td class="item-c">' + esc(it.text) + '<small>' + esc(it.ref) + '</small></td>' +
-           '<td class="mark mk-ok">' + (st === "ok" ? "○" : "") + '</td>' +
-           '<td class="mark mk-bad">' + (st === "bad" ? "×" : "") + '</td>' +
-           '<td class="mark">' + (st === "na" ? "-" : "") + '</td>' +
-           '<td class="rem">' + esc(state.notes[it.id] || "") + '</td></tr>';
-    });
-  });
-  $("o-chk").innerHTML = h;
-
-  var p = "";
-  for (var i = 0; i < MAX_PHOTOS; i++) {
-    p += '<div class="pitem"><div class="im"' + (state.photos[i] ? ' style="background-image:url(' + state.photos[i] + ')"' : "") + '>' +
-         (state.photos[i] ? "" : "사진 " + (i + 1)) + '</div><div class="cap"><b>사 진<br>설 명</b><span>' + esc(state.captions[i] || "") + '</span></div></div>';
-  }
-  $("o-photos").innerHTML = p;
-}
-
-/* =====================================================================
-   AI 사진 분석 (server.js 필요)
-   ===================================================================== */
-async function runAnalysis() {
-  if (!state.photos.length) { toast("먼저 사진을 한 장 이상 넣어주세요."); return; }
-  var btn = $("aiBtn"); btn.disabled = true; btn.textContent = "사진 분석 중…";
+async function runAI() {
+  var tw = $("tomorrowWork").value.trim(), dw = $("todayWork").value.trim();
+  if (!photos[0] && !photos[1] && !dw && !tw) { toast("사진을 넣거나 작업내용을 한 줄이라도 적어 주세요."); return; }
+  var btn = $("aiBtn"); btn.disabled = true; btn.textContent = "작성 중…";
   try {
-    var res = await fetch(ANALYZE_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        photos: state.photos,
-        items: ALL_ITEMS.map(function (it) { return { id: it.id, text: it.text }; })
-      })
+    var r = await fetch(ANALYZE_URL, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ photos: photos.filter(Boolean), todayWork: dw, tomorrowWork: tw }) });
+    if (!r.ok) throw new Error("서버 응답 " + r.status);
+    var d = await r.json(); if (d.error) throw new Error(d.error);
+    var force = $("overwrite").checked, ok = 0, skip = 0;
+    [["risk_today", d.todayRisks], ["act_today", d.todayActions], ["risk_tom", d.tomorrowRisks], ["act_tom", d.tomorrowActions]].forEach(function (p) {
+      var res = fillAI(p[0], asLines(p[1]), force); if (res === 1) ok++; else if (res === -1) skip++;
     });
-    if (!res.ok) throw new Error("서버 응답 " + res.status);
-    var data = await res.json();
-    if (data.error) throw new Error(data.error);
-
-    var applied = 0, hazards = 0;
-    (data.results || []).forEach(function (r) {
-      if (!r || !r.id || (r.status !== "ok" && r.status !== "bad")) return;   // unknown은 건드리지 않음
-      if (!ALL_ITEMS.some(function (it) { return it.id === r.id; })) return;
-      if (state.status[r.id]) return;                                          // 사람이 이미 입력한 항목은 보존
-      state.status[r.id] = r.status;
-      if (r.note) state.notes[r.id] = (r.photo ? "[사진" + r.photo + "] " : "") + r.note;
-      state.ai[r.id] = true; applied++;
+    (d.captions || []).forEach(function (c) {
+      var i = (c.photo || 0) - 1; if (i < 0 || i > 1) return;
+      if (c.desc && (force || !val("p" + i + "_desc").trim())) setVal("p" + i + "_desc", c.desc);
+      if (c.place && (force || !val("p" + i + "_place").trim())) setVal("p" + i + "_place", c.place);
     });
-    (data.hazards || []).forEach(function (hz) {
-      var i = (hz.photo || 0) - 1;
-      if (i >= 0 && i < state.photos.length && hz.caption && !state.captions[i]) { state.captions[i] = hz.caption; hazards++; }
-    });
-    renderChecklist(); renderThumbs(); renderSheet();
-    toast("초안 완료: 점검항목 " + applied + "건, 사진설명 " + hazards + "건. 보라색 AI 표시 항목을 확인해 주세요.", 6000);
+    onField();
+    toast("초안 작성: " + ok + "칸 채움" + (skip ? ", 이미 내용이 있는 " + skip + "칸은 건너뜀(덮어쓰기 체크 시 교체)" : "") + ". 보라색 칸을 확인하세요.", 7000);
   } catch (e) {
-    toast("분석 서버에 연결하지 못했습니다. server.js를 실행했는지 확인하세요. (" + e.message + ")", 7000);
-  } finally {
-    btn.disabled = false; btn.textContent = "사진으로 점검표 초안 작성";
-  }
+    toast(location.protocol === "file:"
+      ? "파일을 직접 열면 AI 기능을 쓸 수 없습니다. server.js를 실행한 뒤 http://localhost:3000 주소로 접속하세요."
+      : "분석 서버에 연결하지 못했습니다. server.js 실행 여부를 확인하세요. (" + e.message + ")", 8000);
+  } finally { btn.disabled = false; btn.textContent = "초안 작성"; }
 }
 
-function resetAll() {
-  if (!confirm("입력한 점검 내용과 사진을 모두 지울까요? (현장 정보는 유지됩니다)")) return;
-  state = { photos: [], captions: [], status: {}, notes: {}, ai: {} };
-  $("opinion").value = ""; $("area").value = ""; $("weather").value = "";
-  renderThumbs(); renderChecklist(); renderSheet();
+/* =====================================================================
+   내일 일지
+   ===================================================================== */
+function nextDay() {
+  if (!confirm("내일 일지를 시작할까요?\n- 소계가 '전일 소계'로 넘어갑니다\n- 명일 칸이 금일 칸으로 옮겨집니다\n- 사진, 교육, 출력인원 금일 값은 비워집니다")) return;
+  var mSub = num("m_prev") + num("m_today"), wSub = num("w_prev") + num("w_today");
+  setVal("m_prev", mSub); setVal("w_prev", wSub);
+  ["m_today", "w_today", "d_death", "d_ind", "d_gen", "d_treat", "d_ref", "opinion", "p0_desc", "p0_place", "p1_desc", "p1_place"].forEach(function (k) { setVal(k, ""); });
+  ["new", "special", "regular", "mgmt", "change"].forEach(function (c) { setVal("e_" + c, ""); setVal("i_" + c, ""); });
+  setVal("risk_today", val("risk_tom")); setVal("act_today", val("act_tom")); setVal("risk_tom", ""); setVal("act_tom", "");
+  document.querySelectorAll("textarea.c").forEach(function (t) { t.classList.remove("ai-on"); });
+  var p = $("date").value.split("-"); var d = new Date(+p[0], +p[1] - 1, +p[2] + 1); $("date").value = toISO(d);
+  photos = [null, null]; renderPhotos(); $("todayWork").value = $("tomorrowWork").value; $("tomorrowWork").value = "";
+  onField(); toast("내일 일지로 넘겼습니다. 특기사항과 명일 칸을 확인하세요.", 5000);
 }
 
-/* 시작 */
-loadSettings(); renderThumbs(); renderChecklist(); renderSheet();
+/* =====================================================================
+   시작
+   ===================================================================== */
+function applyDefaults() {
+  setVal("site", DEFAULTS.site); setVal("writer", DEFAULTS.writer); setVal("goal", DEFAULTS.goal);
+  $("startDate").value = DEFAULTS.startDate;
+  setVal("mc_tc_plan", DEFAULTS.mc.tc_plan); setVal("mc_lc_plan", DEFAULTS.mc.lc_plan);
+  ["tc", "lc"].forEach(function (t) { ["inst", "rm", "pre", "safe"].forEach(function (c) { setVal("mc_" + t + "_" + c, "-"); }); });
+  setVal("ap_top_n0", DEFAULTS.appointTop.name); setVal("ap_top_d0", DEFAULTS.appointTop.date);
+  setVal("ap_safe_n0", DEFAULTS.appointSafe.name); setVal("ap_safe_d0", DEFAULTS.appointSafe.date);
+  setVal("ed_top_n0", DEFAULTS.eduTop.name); setVal("ed_top_d0", DEFAULTS.eduTop.date);
+  setVal("ed_safe_n0", DEFAULTS.eduSafe.name); setVal("ed_safe_d0", DEFAULTS.eduSafe.date);
+}
+function init() {
+  buildLog();
+  $("hoursTxt").textContent = HOURS_PER_PERSON;
+  applyDefaults();
+  $("date").value = toISO(new Date());
+  try {
+    var s = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+    if (s) { Object.keys(s).forEach(function (k) { if (k === "date" || k === "startDate") { if (s[k]) $(k).value = s[k]; } else setVal(k, s[k]); }); }
+  } catch (e) {}
+  if (!PHOTO_FIRST) { var w = $("sheets"); w.insertBefore($("pageLog"), $("pagePhoto")); }
+  renderPhotos(); calc(); checkOverflow();
+}
+init();
 </script>
 </body>
 </html>
