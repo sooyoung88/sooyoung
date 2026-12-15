@@ -1,1045 +1,467 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>안전서류(SafetyBuild) - 건설안전관리 서류 통합 포털</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            200: '#bfdbfe',
-                            300: '#93c5fd',
-                            400: '#60a5fa',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                            800: '#1e40af',
-                            900: '#1e3a8a',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #f1f5f9; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>일일안전보건점검일지</title>
+<style>
+  :root {
+    --navy: #14304f;
+    --blue: #1f5f9e;
+    --line: #2b2b2b;
+    --soft: #eef3f8;
+    --bad: #b42318;
+    --ok: #1a7f4b;
+    --ai: #7a4fd6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; background: #dfe5ec; color: #1b1b1b; }
 
-        /* TBM 시트 스타일 */
-        .page-sheet {
-            background: #ffffff;
-            color: #111827;
-            border: 1px solid #94a3b8;
-            padding: 18px 22px;
-            margin-bottom: 24px;
-            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
-            box-sizing: border-box;
-        }
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 12px;
-            margin-bottom: 8px;
-        }
-        .doc-title-wrap {
-            flex: 1;
-            text-align: center;
-            padding-top: 4px;
-        }
-        .doc-main-title {
-            display: inline-block;
-            font-size: 21px;
-            font-weight: 900;
-            letter-spacing: 3px;
-            border-top: 2px solid #111827;
-            border-bottom: 2px solid #111827;
-            padding: 4px 26px;
-        }
-        .doc-sub-1 {
-            font-size: 11.5px;
-            font-weight: 700;
-            margin-top: 5px;
-        }
-        .doc-sub-2 {
-            font-size: 10.5px;
-            color: #1f2937;
-            margin-top: 2px;
-        }
-        .approval-table {
-            border-collapse: collapse;
-            width: 156px;
-            font-size: 10.5px;
-            text-align: center;
-        }
-        .approval-table th, .approval-table td {
-            border: 1px solid #111827;
-            padding: 3px;
-        }
-        .approval-table th {
-            background: #f8fafc;
-            font-weight: 700;
-        }
-        .site-line {
-            font-size: 11.5px;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-        .tbm-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 10.8px;
-            line-height: 1.38;
-        }
-        .tbm-table th, .tbm-table td {
-            border: 1px solid #111827;
-            padding: 4px 6px;
-        }
-        .tbm-table th {
-            background: #f8fafc;
-            font-weight: 700;
-            text-align: center;
-            vertical-align: middle;
-        }
-        .center-bold {
-            text-align: center;
-            font-weight: 700;
-            vertical-align: middle;
-        }
-        .center-text {
-            text-align: center;
-            vertical-align: middle;
-        }
-        .body-cell {
-            vertical-align: top;
-            font-size: 10.4px;
-            line-height: 1.42;
-        }
-        .highlight-8 {
-            color: #1d4ed8;
-            font-weight: 700;
-        }
-        .brand-mark {
-            text-align: right;
-            font-size: 15px;
-            font-weight: 900;
-            color: #b91c1c;
-            margin-top: 6px;
-        }
-        .page-footer {
-            display: flex;
-            justify-content: space-between;
-            font-size: 9.5px;
-            color: #4b5563;
-            border-top: 1px solid #9ca3af;
-            padding-top: 3px;
-            margin-top: 4px;
-        }
+  /* ---------- 화면 레이아웃 ---------- */
+  .app { display: grid; grid-template-columns: 430px 1fr; gap: 16px; padding: 16px; align-items: start; }
+  @media (max-width: 1100px) { .app { grid-template-columns: 1fr; } }
+  .panel { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .panel h2 { margin: 0 0 10px; font-size: 15px; color: var(--navy); }
+  .panel + .panel { margin-top: 12px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  label.f { display: block; font-size: 11px; font-weight: 700; color: #4a5a6a; margin-bottom: 2px; }
+  input[type=text], input[type=date] { width: 100%; padding: 7px 8px; border: 1px solid #b9c4d0; border-radius: 8px; font-size: 13px; }
+  textarea { width: 100%; padding: 7px 8px; border: 1px solid #b9c4d0; border-radius: 8px; font-size: 13px; resize: vertical; font-family: inherit; }
+  button { cursor: pointer; font-family: inherit; }
+  .btn { padding: 9px 14px; border-radius: 9px; border: 0; font-weight: 700; font-size: 13px; background: var(--blue); color: #fff; }
+  .btn.sub { background: #e6edf5; color: var(--navy); }
+  .btn.ai { background: var(--ai); }
+  .btn:disabled { opacity: .5; cursor: wait; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .hint { font-size: 11.5px; color: #5d6b7a; line-height: 1.5; margin: 6px 0 0; }
 
-        /* 2페이지 사진대지 (6장: 2열 x 3행) */
-        .photo-header-title-wrap {
-            text-align: center;
-            margin-bottom: 8px;
-        }
-        .photo-main-title {
-            display: inline-block;
-            font-size: 20px;
-            font-weight: 900;
-            letter-spacing: 2px;
-            border-top: 2px solid #111827;
-            border-bottom: 2px solid #111827;
-            padding: 4px 24px;
-        }
-        .photo-meta-line {
-            display: flex;
-            justify-content: space-between;
-            font-size: 11.5px;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-        .photo-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            grid-template-rows: repeat(3, 1fr);
-            border-top: 1.5px solid #111827;
-            border-left: 1.5px solid #111827;
-        }
-        .photo-item {
-            border-right: 1.5px solid #111827;
-            border-bottom: 1.5px solid #111827;
-            display: flex;
-            flex-direction: column;
-            background: #ffffff;
-        }
-        .photo-img-box {
-            height: 205px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            background: #f8fafc;
-            cursor: pointer;
-        }
-        .photo-img-box img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .photo-empty-text {
-            font-size: 11px;
-            color: #64748b;
-            text-align: center;
-            padding: 6px;
-        }
-        .photo-desc-bar {
-            display: flex;
-            border-top: 1px solid #111827;
-            font-size: 10.5px;
-        }
-        .photo-desc-label {
-            width: 74px;
-            background: #f8fafc;
-            font-weight: 700;
-            text-align: center;
-            padding: 4px 5px;
-            border-right: 1px solid #111827;
-            flex-shrink: 0;
-        }
-        .photo-desc-value {
-            flex: 1;
-            text-align: center;
-            font-weight: 600;
-            padding: 4px 6px;
-        }
+  .drop { border: 2px dashed #8fb0d1; background: #f3f8fd; border-radius: 10px; padding: 14px; text-align: center; font-size: 13px; font-weight: 700; color: var(--navy); cursor: pointer; }
+  .drop.over { background: #dcebf9; border-color: var(--blue); }
+  .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .thumb { border: 1px solid #cfd8e2; border-radius: 8px; overflow: hidden; background: #fafcfe; }
+  .thumb .img { aspect-ratio: 4/3; background: #e9eef4 center/cover no-repeat; position: relative; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #7a8896; cursor: pointer; }
+  .thumb .x { position: absolute; top: 3px; right: 3px; background: rgba(0,0,0,.6); color: #fff; border: 0; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; line-height: 20px; padding: 0; }
+  .thumb input { border: 0; border-top: 1px solid #e0e6ed; border-radius: 0; font-size: 11px; padding: 5px; }
 
-        /* 인쇄 전용 스타일: 정확히 2장, 1장은 표 가득, 2장은 사진대지 제목부터 사진 6장 가득 */
-        @media print {
-            @page {
-                size: A4 portrait;
-                margin: 6mm 7mm;
-            }
-            * {
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
-            html, body {
-                margin: 0 !important;
-                padding: 0 !important;
-                background: #ffffff !important;
-            }
-            .no-print {
-                display: none !important;
-            }
-            #tbm-auto-modal,
-            #tbm-modal-wrapper,
-            #tbm-modal-card,
-            .sheets-container {
-                position: static !important;
-                display: block !important;
-                max-width: none !important;
-                width: 100% !important;
-                height: auto !important;
-                min-height: 0 !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                border: none !important;
-                box-shadow: none !important;
-                border-radius: 0 !important;
-                background: #ffffff !important;
-                overflow: visible !important;
-            }
-            .page-sheet {
-                border: none !important;
-                box-shadow: none !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                width: 100% !important;
-            }
-            #sheet-page-1 {
-                page-break-after: always;
-                break-after: page;
-            }
-            #sheet-page-1 .tbm-table {
-                height: 232mm;
-            }
-            #sheet-page-1 .body-cell {
-                font-size: 10.6px;
-                line-height: 1.55;
-            }
-            #sheet-page-2 {
-                page-break-before: always;
-                break-before: page;
-            }
-            #sheet-page-2 .photo-grid {
-                height: 248mm;
-            }
-            #sheet-page-2 .photo-item {
-                height: 100%;
-            }
-            #sheet-page-2 .photo-img-box {
-                flex: 1 1 auto;
-                height: auto;
-                min-height: 0;
-            }
-            #sheet-page-2 .photo-empty-text {
-                display: none;
-            }
-        }
-    </style>
+  .cat { font-size: 12px; font-weight: 800; color: #fff; background: var(--navy); border-radius: 6px; padding: 4px 8px; margin: 12px 0 6px; }
+  .item { border: 1px solid #dde4ec; border-radius: 9px; padding: 8px; margin-bottom: 6px; }
+  .item.ai-on { border-color: var(--ai); background: #f8f5ff; }
+  .item .t { font-size: 12.5px; font-weight: 700; line-height: 1.4; }
+  .item .ref { font-size: 10.5px; color: #6b7a89; font-weight: 400; }
+  .seg { display: flex; gap: 6px; margin: 6px 0; }
+  .seg label { flex: 1; text-align: center; border: 1px solid #c3cedb; border-radius: 7px; padding: 5px 0; font-size: 12px; font-weight: 700; cursor: pointer; background: #fff; }
+  .seg input { display: none; }
+  .seg input:checked + span { display: block; }
+  .seg label.sel-ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .seg label.sel-bad { background: var(--bad); color: #fff; border-color: var(--bad); }
+  .seg label.sel-na { background: #6b7a89; color: #fff; border-color: #6b7a89; }
+  .badge-ai { display: inline-block; font-size: 10px; font-weight: 800; color: #fff; background: var(--ai); border-radius: 4px; padding: 1px 5px; margin-left: 4px; }
+  .item input.note { font-size: 12px; }
+
+  #toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: #222; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; display: none; z-index: 50; max-width: 90vw; }
+
+  /* ---------- A4 시트 ---------- */
+  .sheets { display: flex; flex-direction: column; gap: 16px; align-items: center; overflow-x: auto; }
+  .sheet { width: 210mm; height: 297mm; background: #fff; padding: 11mm 12mm 10mm; position: relative; box-shadow: 0 2px 8px rgba(0,0,0,.2); flex: 0 0 auto; font-size: 10.5px; color: #000; overflow: hidden; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .title { text-align: center; flex: 1; padding-top: 2mm; }
+  .title .m { font-size: 24px; font-weight: 800; letter-spacing: 2px; text-decoration: underline; text-underline-offset: 5px; }
+  .title .s { font-size: 10.5px; margin-top: 6px; color: #333; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid var(--line); padding: 3px 4px; vertical-align: middle; }
+  th { background: #eceff3; font-weight: 700; text-align: center; }
+  .appr { width: 62mm; flex: 0 0 auto; }
+  .appr th { font-size: 9.5px; }
+  .appr td { height: 15mm; }
+  .info { margin-top: 5mm; }
+  .info td.v { font-weight: 700; text-align: center; }
+  .chk { margin-top: 3mm; }
+  .chk td.cat-c { text-align: center; font-weight: 700; background: #f5f7fa; width: 15mm; }
+  .chk td.mark { text-align: center; font-weight: 800; width: 11mm; font-size: 12px; }
+  .chk td.item-c { line-height: 1.35; }
+  .chk td.item-c small { color: #555; display: block; font-size: 8.5px; }
+  .chk td.rem { width: 46mm; font-size: 9.5px; line-height: 1.3; }
+  .mk-ok { color: var(--ok); } .mk-bad { color: var(--bad); }
+  .opinion { margin-top: 3mm; }
+  .opinion td { height: 20mm; vertical-align: top; white-space: pre-wrap; line-height: 1.45; }
+  .foot { position: absolute; left: 12mm; right: 12mm; bottom: 7mm; display: flex; justify-content: space-between; font-size: 9px; color: #444; }
+  .p2title { text-align: center; font-size: 22px; font-weight: 800; letter-spacing: 3px; text-decoration: underline; text-underline-offset: 5px; margin: 2mm 0 5mm; }
+  .meta2 { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; margin-bottom: 3mm; }
+  .pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .pitem { border: 1px solid var(--line); }
+  .pitem .im { height: 58mm; background: #f1f3f5 center/contain no-repeat; display: flex; align-items: center; justify-content: center; color: #999; font-size: 10px; }
+  .pitem .cap { display: flex; border-top: 1px solid var(--line); min-height: 14mm; }
+  .pitem .cap b { width: 17mm; background: #eceff3; border-right: 1px solid var(--line); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 9.5px; padding: 2px; }
+  .pitem .cap span { flex: 1; padding: 3px 5px; font-size: 10px; line-height: 1.35; display: flex; align-items: center; }
+
+  /* ---------- 인쇄 ---------- */
+  @media print {
+    @page { size: A4; margin: 0; }
+    body { background: #fff; }
+    .no-print { display: none !important; }
+    .app { display: block; padding: 0; }
+    .sheets { display: block; overflow: visible; }
+    .sheet { box-shadow: none; margin: 0; page-break-after: always; break-after: page; }
+    .sheet:last-child { page-break-after: auto; break-after: auto; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-900">
+<body>
+<div class="app">
 
-    <!-- 상단 헤더 -->
-    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <div class="flex items-center gap-3">
-                    <div class="bg-brand-600 text-white p-2 rounded-xl shadow-sm shadow-brand-600/20">
-                        <i data-lucide="hard-hat" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <span class="text-lg font-bold text-slate-900 tracking-tight">안전서류(SafetyBuild)</span>
-                        <span class="hidden sm:inline-block ml-2 text-xs font-medium px-2 py-0.5 bg-brand-50 text-brand-700 rounded-md border border-brand-200">건설안전 서류 포털</span>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-3 sm:gap-4">
-                    <button onclick="openTbmAutoModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
-                        <i data-lucide="camera" class="w-4 h-4"></i>
-                        <span>사진만 넣고 TBM 자동완성</span>
-                    </button>
-                    <div class="hidden lg:flex items-center gap-2 text-sm text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg">
-                        <i data-lucide="building-2" class="w-4 h-4 text-brand-600"></i>
-                        <span class="font-medium">청주 농수산물 도매시장 시설현대화사업 건축공사</span>
-                    </div>
-                    <div class="flex items-center gap-2 text-sm">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-50 text-brand-700 font-semibold border border-brand-200">
-                            <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600"></i>
-                            <span>완료율 <span id="header-progress-text">0%</span></span>
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- 히어로 배너 -->
-    <section class="bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 text-white py-10 sm:py-12 relative overflow-hidden no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-                <div class="max-w-2xl">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-brand-100 text-xs font-medium mb-3">
-                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sky-300"></i>
-                        <span>일일 · 월별 안전서류 관리</span>
-                    </div>
-                    <h1 class="text-2xl sm:text-4xl font-bold tracking-tight mb-3 leading-tight">
-                        건설안전보건관리 서류 통합 포털
-                    </h1>
-                    <p class="text-brand-100 text-sm sm:text-base mb-6 leading-relaxed">
-                        현장 안전서류를 한곳에서 조회하고 이행 현황을 점검하세요. 작업 전 안전보건교육 일지는 사진 6장을 넣으면 즉시 완성되어 A4 2장으로 출력됩니다.
-                    </p>
-
-                    <div class="relative max-w-xl">
-                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                            <i data-lucide="search" class="w-5 h-5 text-slate-400"></i>
-                        </div>
-                        <input
-                            type="text"
-                            id="search-input"
-                            placeholder="서류명, 관련 법령, 또는 키워드 검색 (예: TBM, 위험성평가, 안전관리비...)"
-                            class="w-full pl-11 pr-24 py-3 bg-white text-slate-900 placeholder-slate-400 rounded-xl shadow-lg focus:outline-none focus:ring-4 focus:ring-brand-400/40 text-sm"
-                        >
-                        <button
-                            id="clear-search-btn"
-                            class="hidden absolute inset-y-0 right-2 my-auto h-8 px-3 text-xs font-medium text-slate-500 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
-                        >
-                            초기화
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 빠른 사진 드롭존 -->
-                <div
-                    id="hero-dropzone"
-                    onclick="openTbmAutoModal()"
-                    class="w-full lg:w-96 bg-white/10 hover:bg-white/15 backdrop-blur-md border-2 border-dashed border-sky-300/80 rounded-2xl p-6 text-center cursor-pointer transition-all shadow-xl"
-                >
-                    <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-brand-500/30 border border-sky-200/40 flex items-center justify-center">
-                        <i data-lucide="image-plus" class="w-6 h-6 text-sky-200"></i>
-                    </div>
-                    <p class="text-base font-bold text-white mb-1">여기에 사진 놓기 / 클릭해서 자동완성</p>
-                    <p class="text-xs text-brand-100 leading-relaxed">
-                        교육 현장 사진(최대 6장)을 넣으면 TBM 일지와 사진대지가 바로 채워집니다.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 메인 영역 -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 no-print">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm mb-8">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                <div class="flex-1">
-                    <div class="flex items-center justify-between mb-2">
-                        <div class="flex items-center gap-2">
-                            <span class="p-1.5 bg-brand-100 text-brand-700 rounded-lg">
-                                <i data-lucide="clipboard-check" class="w-5 h-5"></i>
-                            </span>
-                            <h2 class="text-base sm:text-lg font-bold text-slate-900">현장 안전서류 이행 점검 트래커</h2>
-                        </div>
-                        <span class="text-sm font-bold text-brand-600" id="tracker-fraction">0 / 6건 완료</span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-slate-500 mb-3">
-                        각 서류 카드의 점검체크를 눌러 작성 및 결재 완료 현황을 기록하세요.
-                    </p>
-                    <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden border border-slate-200/60">
-                        <div id="tracker-progress-bar" class="bg-gradient-to-r from-brand-500 to-brand-600 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
-                    </div>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-2 sm:gap-3 pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l border-slate-100 lg:pl-6">
-                    <button id="filter-incomplete-btn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-colors">
-                        <i data-lucide="filter" class="w-4 h-4 text-brand-600"></i>
-                        <span>미완료 서류만 보기</span>
-                    </button>
-                    <button id="reset-tracker-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors">
-                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-                        <span>점검 초기화</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="flex overflow-x-auto pb-2 mb-6 gap-2" id="category-tabs">
-            <button data-category="all" class="tab-btn active flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-brand-600 text-white shadow-sm shadow-brand-600/20">
-                <i data-lucide="layers" class="w-4 h-4"></i>
-                <span>전체 서류</span>
-                <span class="count-badge ml-1 px-2 py-0.5 text-xs rounded-full bg-white/20 text-white">6</span>
-            </button>
-            <button data-category="daily" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 border border-slate-200 hover:bg-brand-50 hover:text-brand-700 hover:border-brand-200">
-                <i data-lucide="calendar-clock" class="w-4 h-4 text-brand-600"></i>
-                <span>일일안전서류</span>
-                <span class="count-badge ml-1 px-2 py-0.5 text-xs rounded-full bg-slate-100 text-slate-600">3</span>
-            </button>
-            <button data-category="monthly" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 border border-slate-200 hover:bg-brand-50 hover:text-brand-700 hover:border-brand-200">
-                <i data-lucide="calendar" class="w-4 h-4 text-indigo-600"></i>
-                <span>월별안전서류</span>
-                <span class="count-badge ml-1 px-2 py-0.5 text-xs rounded-full bg-slate-100 text-slate-600">3</span>
-            </button>
-        </div>
-
-        <div id="documents-container" class="space-y-10"></div>
-
-        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
-            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-slate-100 text-slate-400 mb-4">
-                <i data-lucide="file-search" class="w-7 h-7"></i>
-            </div>
-            <h3 class="text-lg font-bold text-slate-800 mb-1">일치하는 안전서류가 없습니다</h3>
-            <p class="text-sm text-slate-500 mb-5">다른 검색어를 입력하거나 필터 조건을 초기화해 보세요.</p>
-            <button id="empty-reset-btn" class="px-4 py-2 bg-brand-600 text-white text-sm font-medium rounded-xl hover:bg-brand-700 transition-colors">
-                전체 서류 보기
-            </button>
-        </div>
-    </main>
-
-    <!-- 푸터 -->
-    <footer class="bg-white border-t border-slate-200 mt-16 py-8 no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs sm:text-sm text-slate-500">
-            <div class="flex items-center gap-2">
-                <span class="font-bold text-slate-700">안전서류(SafetyBuild)</span>
-                <span>|</span>
-                <span>청주 농수산물 도매시장 시설현대화사업 건축공사 안전관리 포털</span>
-            </div>
-            <p>현장 여건에 맞게 수정 후 활용하시기 바랍니다.</p>
-        </div>
-    </footer>
-
-    <!-- TBM 일지 & 사진대지(6장) 자동완성 모달 -->
-    <div id="tbm-auto-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/65 backdrop-blur-sm">
-        <div id="tbm-modal-wrapper" class="min-h-screen px-3 sm:px-6 py-6 flex items-start justify-center">
-            <div id="tbm-modal-card" class="bg-slate-100 rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl overflow-hidden">
-                <div class="bg-brand-900 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3 no-print">
-                    <div>
-                        <h3 class="text-base sm:text-lg font-bold">작업 전 안전보건교육 일지 & 사진대지(6장) 자동완성</h3>
-                        <p class="text-xs text-brand-200">사진과 인원수만 넣어도 바로 완성되며, [출력하기]를 누르면 2장으로 출력됩니다.</p>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm transition-colors">
-                            <span>출력하기</span>
-                        </button>
-                        <button type="button" onclick="closeTbmAutoModal()" class="p-2 rounded-lg text-brand-100 hover:bg-white/10">
-                            <i data-lucide="x" class="w-5 h-5"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 입력 컨트롤 바 -->
-                <div class="bg-white border-b border-slate-200 p-4 sm:p-5 no-print">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-4">
-                        <div>
-                            <label for="input-date" class="block text-xs font-bold text-slate-600 mb-1">교육일자</label>
-                            <input type="date" id="input-date" onchange="updateForm()" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm">
-                        </div>
-                        <div>
-                            <label for="input-count" class="block text-xs font-bold text-slate-600 mb-1">참석 인원수 (명)</label>
-                            <input type="number" id="input-count" value="110" min="1" oninput="updateForm()" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-semibold">
-                        </div>
-                        <div>
-                            <label for="input-desc" class="block text-xs font-bold text-slate-600 mb-1">사진 설명</label>
-                            <input type="text" id="input-desc" value="전직원 및 근로자 작업전 안전보건교육" oninput="updateForm()" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm">
-                        </div>
-                        <div>
-                            <label for="multi-file-input" class="block text-xs font-bold text-slate-600 mb-1">사진 한꺼번에 넣기 (최대 6장)</label>
-                            <input type="file" id="multi-file-input" accept="image/*" multiple onchange="loadMultiplePhotos(this.files)" class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-brand-600 file:text-white file:font-semibold hover:file:bg-brand-700">
-                        </div>
-                    </div>
-
-                    <div
-                        id="drop-zone"
-                        onclick="document.getElementById('multi-file-input').click()"
-                        class="border-2 border-dashed border-brand-300 bg-brand-50/50 hover:bg-brand-50 rounded-xl p-3.5 text-center cursor-pointer transition-colors"
-                    >
-                        <p class="text-xs sm:text-sm font-bold text-brand-900">여기에 사진 파일을 끌어다 놓거나 클릭해서 한 번에 넣으세요</p>
-                        <p class="text-[11px] text-brand-700 mt-0.5">사진대지 6칸에 순서대로 자동 배치됩니다 (각 사진 칸 클릭 시 개별 교체 가능)</p>
-                    </div>
-                </div>
-
-                <!-- 인쇄 및 미리보기 시트 2장 -->
-                <div class="sheets-container p-4 sm:p-6">
-                    <!-- 첫째 장: 작업 전 안전보건교육 일지 -->
-                    <div id="sheet-page-1" class="page-sheet">
-                        <div class="top-bar">
-                            <div class="doc-title-wrap">
-                                <div class="doc-main-title">작업 전 안전보건교육 일지</div>
-                                <div class="doc-sub-1">[ TBM 회의록 및 안전교육(건진법 시행령 103조) ]</div>
-                                <div class="doc-sub-2">당일 작업의 공법 이해, 시공상세도면에 따른 시공순서, 시공기술상 주의사항</div>
-                            </div>
-                            <table class="approval-table">
-                                <tr>
-                                    <th rowspan="2" style="width: 24px;">결<br><br>재</th>
-                                    <th style="height: 24px;">안전관리자<br>(팀장)</th>
-                                    <th>안전보건<br>총괄책임자</th>
-                                </tr>
-                                <tr>
-                                    <td style="height: 44px;"></td>
-                                    <td></td>
-                                </tr>
-                            </table>
-                        </div>
-
-                        <div class="site-line">
-                            현 장 명 : <span style="text-decoration: underline;">청주 농수산물 도매시장 시설현대화사업 건축공사</span>
-                        </div>
-
-                        <table class="tbm-table">
-                            <tr>
-                                <th style="width: 13%; height: 25px;">교 육 일 자</th>
-                                <td style="width: 37%;" class="center-bold" id="out-date">2026년 12월 15일</td>
-                                <th style="width: 13%;">교 육 시 간</th>
-                                <td style="width: 37%;" class="center-text">07 : 00 ~ 07 : 10</td>
-                            </tr>
-                            <tr>
-                                <th style="height: 25px;">대 상 인 원</th>
-                                <td class="center-bold" id="out-target">110명(전직원 및 근로자)</td>
-                                <th>교 육 장 소</th>
-                                <td class="center-text">안전조회장</td>
-                            </tr>
-                            <tr>
-                                <th style="height: 25px;">교 육 인 원</th>
-                                <td class="center-bold" id="out-actual">110명(전직원 및 근로자)</td>
-                                <th rowspan="2">교 육 자</th>
-                                <td rowspan="2" style="font-size: 10.2px; vertical-align: middle;">
-                                    안전관리책임자-노경준, 오승우 외<br>
-                                    안전관리담당자-서찬식 외<br>
-                                    안전관리자-정수영
-                                </td>
-                            </tr>
-                            <tr>
-                                <th style="height: 25px;">업 체 명</th>
-                                <td class="center-text" style="font-size: 10.2px;">라인건설,삼정토건,대양엔지니어링,삼화건설 외</td>
-                            </tr>
-                            <tr>
-                                <th colspan="2" style="height: 24px;">교 육 내 용</th>
-                                <th colspan="2">교 육 실 시 내 용</th>
-                            </tr>
-                            <tr>
-                                <td colspan="2" class="body-cell">
-                                    1. 산업안전 및 사고예방에 관한 사항<br><br>
-                                    2. 산업보건 및 직업병 예방에 관한 사항<br><br>
-                                    3. 건강증진 및 질병 예방에 관한 사항<br><br>
-                                    4. 유해·위험 작업환경 관리에 관한 사항<br><br>
-                                    5. 산업안전보건법령 및 산업재해보상보험 제도에 관한 사항<br><br>
-                                    6. 직무스트레스 예방 및 관리에 관한 사항<br><br>
-                                    7. 직장 내 괴롭힘, 고객의 폭언 등으로 인한 건강장해 예방 및 관리에 관한 사항<br><br>
-                                    상기와 같은 법에 규정된 교육 내용의 필요 시 하기와 같은 내용을 추가한다.<br><br>
-                                    <span class="highlight-8">8. 안전보건경영시스템 관련 교육 및 전파<br>
-                                    - 본사 및 현장 안전관리방침 및 목표<br>
-                                    - TBM활동 / 위험성평가<br>
-                                    - 사업주간 협의체회의 / 노사합동점검<br>
-                                    - 안전교육 / 안전점검</span><br><br>
-                                    9. 표준안전작업에 관한 사항<br><br>
-                                    10. 보호구 및 안전장치 취급과 사용에 관한 사항<br><br>
-                                    11. 현장 안전보건관리규정에 관한 사항<br><br>
-                                    12. 무재해운동 추진에 관한 사항<br><br>
-                                    13. 기타 안전관리에 필요한 사항
-                                </td>
-                                <td colspan="2" class="body-cell">
-                                    1. 조회장 정리 및 1차 확정된 위험성평가 음성 전파<br>
-                                    2. 조회/TBM 참석자 본인 직접 자필 서명<br>
-                                    3. 근로자 도열 및 참석인원 파악<br>
-                                    4. 스트레칭 및 국민체조 실시<br>
-                                    5. 상호간 개인보호구 착용 여부 확인<br>
-                                    6. 현장 안전방침/안전목표 제창<br>
-                                    7. 공종별 당일 주요작업사항 발표 : 위험성 발표<br>
-                                    8. 안전팀/ 시공팀 당일 주요 안전 일정 공지<br>
-                                    - 위험성평가 근로자 전파,교육실시<br>
-                                    - 장비작업시 유도원 신호수 배치 철저<br>
-                                    - 대상별 교육대상자 참석 철저<br>
-                                    - 취약지역 작업시 안전수칙 준수 철저<br>
-                                    - 불안전한행동 근절. 위험하면 멈춘다.<br>
-                                    - 근로자 작업중지권 에 관한 사항<br>
-                                    - 중대재해사례 전파<br>
-                                    - 정리정돈 철저에 관한 사항<br>
-                                    - 화재예방관리 철저에 관한 사항<br>
-                                    - 안전보건수칙 준수 철저에 관한 사항<br>
-                                    - TBM 진행 간 수시 음주측정 실시<br>
-                                    9. 안전관리자 / 공사관리자 교육<br>
-                                    10. 기후별 안전관리 중점사항 전파<br>
-                                    11. 위험성평가에 관한 사항 및 A등급사항 전파<br>
-                                    12. 장비 전도 및 근로자 협착,충돌 주의에 관한 사항<br>
-                                    13. 폭우.태풍.침수.발생 시 대처방법에 관한 사항<br>
-                                    14. 소음 및 분진 저감에 관한 사항<br>
-                                    - 공사장 생활 소음 규제 기준 : 아침60dB이하, 주간 65dB이하 - 초 미세먼지 규제 기준 : 15ug/m3<br>
-                                    ◆ 교재 : 한국산업안전보건공단(kosha.or.kr)<br>
-                                    &nbsp;&nbsp;&nbsp;&nbsp;○ 안전보건정보<br>
-                                    &nbsp;&nbsp;&nbsp;&nbsp;- 법령정보(법령,규칙). 산업안전보건기준(고시)<br>
-                                    &nbsp;&nbsp;&nbsp;&nbsp;- 안전보건기술지침<br>
-                                    &nbsp;&nbsp;&nbsp;&nbsp;- 산업재해 사례 및 통계<br>
-                                    &nbsp;&nbsp;&nbsp;&nbsp;- 업종별, 직종별·주제별, 매체별 안전보건자료
-                                </td>
-                            </tr>
-                        </table>
-
-                        <div class="brand-mark">라인건설</div>
-                        <div class="page-footer">
-                            <span>LC-SHP-202-14(1/2)(Rev.0)</span>
-                            <span>(주)라인건설</span>
-                            <span>A4(210×297)</span>
-                        </div>
-                    </div>
-
-                    <!-- 둘째 장: 사진 대지 (사진 6장) -->
-                    <div id="sheet-page-2" class="page-sheet">
-                        <div class="photo-header-title-wrap">
-                            <div class="photo-main-title">사 진 대 지(작업전 안전보건교육)</div>
-                        </div>
-                        <div class="photo-meta-line">
-                            <div>현장명 : 청주 농수산물 도매시장 시설현대화사업 건축공사</div>
-                            <div>일자 : <span id="out-photo-date">2026년 12월 15일</span></div>
-                        </div>
-
-                        <div id="photo-grid" class="photo-grid"></div>
-
-                        <div class="page-footer">
-                            <span>LC-SHP-202-14(2/2)(Rev.0)</span>
-                            <span>(주)라인건설</span>
-                            <span>A4(210×297)</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <!-- ================= 입력 패널 ================= -->
+  <div class="no-print">
+    <div class="panel">
+      <h2>1. 현장 정보</h2>
+      <div class="grid2">
+        <div style="grid-column:1/3"><label class="f">현장명</label><input type="text" id="site" oninput="syncInfo()"></div>
+        <div><label class="f">점검일자</label><input type="date" id="date" oninput="syncInfo()"></div>
+        <div><label class="f">날씨</label><input type="text" id="weather" placeholder="맑음 / 흐림 / 비" oninput="syncInfo()"></div>
+        <div><label class="f">점검구역·공종</label><input type="text" id="area" placeholder="예: 1공구 골조" oninput="syncInfo()"></div>
+        <div><label class="f">점검자</label><input type="text" id="inspector" oninput="syncInfo()"></div>
+        <div style="grid-column:1/3"><label class="f">참여 업체·투입 인원</label><input type="text" id="crew" placeholder="예: 라인건설 외 4개사 / 110명" oninput="syncInfo()"></div>
+      </div>
+      <p class="hint">현장명·점검자 등은 이 브라우저에 저장되어 다음에 자동으로 채워집니다.</p>
     </div>
 
-    <!-- 일반 서류 미리보기 모달 -->
-    <div id="doc-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-sm no-print">
-        <div class="min-h-screen px-4 py-8 flex items-center justify-center">
-            <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl overflow-hidden">
-                <div class="bg-brand-800 text-white px-6 py-4 flex items-center justify-between">
-                    <div>
-                        <span id="modal-category-badge" class="text-xs px-2 py-0.5 rounded bg-white/15 text-brand-100 font-semibold"></span>
-                        <h3 id="modal-doc-title" class="text-lg font-bold mt-1"></h3>
-                    </div>
-                    <button type="button" onclick="closeDocModal()" class="p-2 rounded-lg hover:bg-white/10">
-                        <i data-lucide="x" class="w-5 h-5"></i>
-                    </button>
-                </div>
-                <div class="p-6 space-y-4">
-                    <div class="text-xs text-slate-500">관련 법령: <span id="modal-doc-law" class="font-semibold text-slate-700"></span></div>
-                    <p id="modal-doc-desc" class="text-sm text-slate-600 leading-relaxed"></p>
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-                        <h4 class="text-xs font-bold text-slate-700 mb-2">주요 점검 및 기재 항목</h4>
-                        <ul id="modal-doc-checklist" class="list-disc list-inside text-sm text-slate-700 space-y-1"></ul>
-                    </div>
-                    <div class="flex justify-end gap-2 pt-2">
-                        <button type="button" onclick="closeDocModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50">닫기</button>
-                        <button type="button" onclick="closeDocModal(); openTbmAutoModal();" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700">사진 자동완성 TBM 열기</button>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="panel">
+      <h2>2. 현장 사진 (최대 6장)</h2>
+      <div class="drop" id="drop" onclick="document.getElementById('files').click()">사진을 끌어다 놓거나 클릭해서 추가</div>
+      <input type="file" id="files" accept="image/*" multiple style="display:none" onchange="addPhotos(this.files); this.value=''">
+      <input type="file" id="replace" accept="image/*" style="display:none" onchange="replacePhoto(this.files[0]); this.value=''">
+      <div class="thumbs" id="thumbs"></div>
+      <p class="hint">사진 아래 칸에 설명을 적으면 2쪽 사진대지에 그대로 들어갑니다. 큰 사진은 자동으로 줄여서 저장합니다.</p>
+      <div class="row" style="margin-top:10px">
+        <button class="btn ai" id="aiBtn" onclick="runAnalysis()">사진으로 점검표 초안 작성</button>
+      </div>
+      <p class="hint">AI는 사진에서 보이는 것만 판단하는 초안입니다. 보라색 <span class="badge-ai">AI</span> 표시가 붙은 항목은 직접 확인한 뒤 수정하세요. 인쇄물에는 AI 표시가 나오지 않습니다.</p>
     </div>
 
-    <input type="file" id="single-file-input" accept="image/*" style="display:none" onchange="loadSinglePhoto(this.files[0])">
+    <div class="panel">
+      <h2>3. 점검 항목</h2>
+      <div class="row">
+        <button class="btn sub" onclick="setAll('ok')">전체 양호로 채우기</button>
+        <button class="btn sub" onclick="setAll('')">전체 비우기</button>
+      </div>
+      <div id="checklist"></div>
+    </div>
 
-    <script>
-        var CATEGORIES = {
-            daily: { label: '일일안전서류', badgeClass: 'bg-brand-50 text-brand-700 border-brand-200' },
-            monthly: { label: '월별안전서류', badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200' }
-        };
+    <div class="panel">
+      <h2>4. 종합의견 및 조치사항</h2>
+      <textarea id="opinion" rows="4" oninput="renderSheet()" placeholder="불량 항목에 대한 시정조치 내용, 조치기한, 담당자 등"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" onclick="window.print()">출력하기 (A4 2장)</button>
+        <button class="btn sub" onclick="resetAll()">전체 초기화</button>
+      </div>
+    </div>
+  </div>
 
-        var DOCUMENTS = [
-            { id: 'd-01', category: 'daily', title: 'TBM일지', law: '건진법 시행령 제103조 · 산안법 제29조', desc: '사진(6장)과 인원수만 넣으면 교육일지와 사진대지가 A4 2장으로 출력됩니다.', checklist: ['교육일자 및 참석 인원 확인', '위험성평가 및 당일 공종 위험요인 전파', '개인보호구 착용 확인 및 현장 사진 6장 배치'] },
-            { id: 'd-02', category: 'daily', title: '일일안전보건점검일지', law: '산업안전보건기준에 관한 규칙', desc: '당일 투입 작업자, 장비, 가설·추락·낙하 위험요소 등 현장 전반의 안전보건 상태를 점검합니다.', checklist: ['작업발판·안전난간 설치 상태', '건설기계 유도원 배치 및 신호체계', '화기·밀폐·고소작업 안전조치 확인'] },
-            { id: 'd-03', category: 'daily', title: '순회점검일지', law: '산업안전보건법 제64조', desc: '월요일·수요일·금요일에 순회점검을 실시하고 점검 결과 및 개선조치 사항을 기록합니다. (주 3회)', checklist: ['현장 주요 작업장 및 공종별 순회점검', '위험요인 및 지적사항 기록', '개선 담당자·조치기한 지정 및 완료 확인'] },
+  <!-- ================= 미리보기 시트 ================= -->
+  <div class="sheets">
+    <div class="sheet" id="page1">
+      <div class="top">
+        <div class="title">
+          <div class="m">일일 안전보건 점검일지</div>
+          <div class="s">[ 산업안전보건법 · 산업안전보건기준에 관한 규칙 ]</div>
+        </div>
+        <table class="appr">
+          <tr><th rowspan="2" style="width:7mm">결<br>재</th><th>담당</th><th>안전관리자</th><th>현장소장</th></tr>
+          <tr><td></td><td></td><td></td></tr>
+        </table>
+      </div>
 
-            { id: 'm-01', category: 'monthly', title: '월간 정기 안전보건교육 일지', law: '산업안전보건법 제29조', desc: '매월 정기적으로 실시하는 근로자 안전보건교육의 대상, 시간, 내용을 기록합니다.', checklist: ['월간 법정 교육시간 충족 여부', '교육 참석자 서명 및 사진 증빙', '법령·재해사례 교육 내용 반영'] },
-            { id: 'm-02', category: 'monthly', title: '산업안전보건관리비 사용내역서', law: '건설업 산업안전보건관리비 계상 및 사용기준', desc: '월별 산업안전보건관리비 집행 항목과 증빙서류를 정산·관리합니다.', checklist: ['항목별 사용금액 및 증빙 영수증 대조', '목적 외 사용 항목 여부 검토', '누계 집행률 및 잔액 확인'] },
-            { id: 'm-03', category: 'monthly', title: '월간 합동안전보건점검 결과보고서', law: '산업안전보건법 제64조', desc: '도급인·수급인 합동점검 실시 결과 및 시정조치 이행 현황을 보고합니다.', checklist: ['합동점검 참여자 및 점검 구역 기록', '지적사항별 조치기한 및 완료 여부', '반복 지적 공종 개선대책 수립'] }
-        ];
+      <table class="info">
+        <tr><th style="width:18mm">현 장 명</th><td class="v" colspan="3" id="o-site"></td><th style="width:18mm">점검일자</th><td class="v" id="o-date" style="width:38mm"></td></tr>
+        <tr><th>점검구역</th><td class="v" id="o-area"></td><th style="width:16mm">날 씨</th><td class="v" id="o-weather" style="width:24mm"></td><th>점 검 자</th><td class="v" id="o-inspector"></td></tr>
+        <tr><th>업체·인원</th><td class="v" colspan="5" id="o-crew"></td></tr>
+      </table>
 
-        var STORAGE_KEY = 'safetybuild_checked_docs_v1';
-        var checkedIds = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-        var activeCategory = 'all';
-        var onlyIncomplete = false;
-        var searchQuery = '';
+      <table class="chk" id="o-chk"></table>
 
-        var photos = [null, null, null, null, null, null];
-        var currentSlotIndex = null;
+      <table class="opinion">
+        <tr><th style="width:22mm">종합의견<br>및 조치사항</th><td id="o-opinion"></td></tr>
+      </table>
 
-        function setDefaultDate() {
-            var now = new Date();
-            var y = now.getFullYear();
-            var m = String(now.getMonth() + 1).padStart(2, "0");
-            var d = String(now.getDate()).padStart(2, "0");
-            document.getElementById("input-date").value = y + "-" + m + "-" + d;
-        }
+      <div class="foot"><span>※ ○ 양호 / × 불량 / - 해당없음</span><span id="o-foot1"></span><span>A4(210×297) 1/2</span></div>
+    </div>
 
-        function formatDateText(val) {
-            if (!val) return "2026년 12월 15일";
-            var parts = val.split("-");
-            if (parts.length !== 3) return val;
-            return parts[0] + "년 " + parts[1] + "월 " + parts[2] + "일";
-        }
+    <div class="sheet" id="page2">
+      <div class="p2title">점 검 사 진 대 지</div>
+      <div class="meta2"><div id="o-site2"></div><div id="o-date2"></div></div>
+      <div class="pgrid" id="o-photos"></div>
+      <div class="foot"><span></span><span id="o-foot2"></span><span>A4(210×297) 2/2</span></div>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
 
-        function updateForm() {
-            var dateVal = document.getElementById("input-date").value;
-            var countVal = parseInt(document.getElementById("input-count").value, 10);
-            if (isNaN(countVal) || countVal < 1) countVal = 110;
-            var descVal = document.getElementById("input-desc").value || "전직원 및 근로자 작업전 안전보건교육";
-            var formattedDate = formatDateText(dateVal);
+<script>
+/* =====================================================================
+   설정 — 필요하면 여기만 고치세요
+   ===================================================================== */
+var ANALYZE_URL = "/api/analyze";   // server.js 주소. 다른 PC/서버에서 돌리면 전체 주소로 변경
+var MAX_PHOTOS = 6;
+var MAX_SIDE = 1280;                // 사진 긴 변 최대 픽셀(용량 절감)
+var SETTINGS_KEY = "safetybuild_site_v1";
 
-            document.getElementById("out-date").textContent = formattedDate;
-            document.getElementById("out-photo-date").textContent = formattedDate;
-            document.getElementById("out-target").textContent = countVal + "명(전직원 및 근로자)";
-            document.getElementById("out-actual").textContent = countVal + "명(전직원 및 근로자)";
+/* 점검 항목. ref는 근거 조항 표기이므로 현행 법령과 대조해 확정하세요. */
+var CHECKLIST = [
+  { cat: "보호구", items: [
+    { id: "p1", text: "안전모 착용 및 턱끈 체결", ref: "안전보건규칙 제32조" },
+    { id: "p2", text: "안전대 착용 및 고리 체결 (고소작업)", ref: "제32조, 제42조" },
+    { id: "p3", text: "안전화·보안경·방진마스크 등 작업별 보호구 착용", ref: "제32조" }
+  ]},
+  { cat: "추락예방", items: [
+    { id: "f1", text: "작업발판 설치 및 고정 상태", ref: "제56조" },
+    { id: "f2", text: "안전난간 설치 상태", ref: "제13조, 제43조" },
+    { id: "f3", text: "개구부 덮개·추락방호망 설치 상태", ref: "제43조" },
+    { id: "f4", text: "비계·이동식비계·사다리 상태", ref: "제2편 제4장 등" }
+  ]},
+  { cat: "낙하·충돌", items: [
+    { id: "d1", text: "낙하물방지망·출입금지 구역 표시", ref: "제14조" },
+    { id: "d2", text: "건설기계 작업반경 내 근로자 접근 통제", ref: "건설기계 관련 규정" },
+    { id: "d3", text: "유도원·신호수 배치", ref: "제40조" }
+  ]},
+  { cat: "화재·전기", items: [
+    { id: "e1", text: "용접·용단 시 불티비산방지 및 소화기 비치", ref: "제241조" },
+    { id: "e2", text: "가설전선·분전반 상태 (접지, 누전차단기)", ref: "전기 관련 규정" }
+  ]},
+  { cat: "작업환경", items: [
+    { id: "w1", text: "통로 확보 및 자재 정리정돈", ref: "제3조, 제22조" },
+    { id: "w2", text: "안전표지·위험표지 부착 상태", ref: "산안법 제37조" }
+  ]}
+];
+var ALL_ITEMS = [];
+CHECKLIST.forEach(function (g) { g.items.forEach(function (it) { it.cat = g.cat; ALL_ITEMS.push(it); }); });
 
-            var descEls = document.querySelectorAll(".photo-desc-value");
-            for (var i = 0; i < descEls.length; i++) {
-                descEls[i].textContent = descVal;
-            }
-        }
+/* =====================================================================
+   상태
+   ===================================================================== */
+var state = { photos: [], captions: [], status: {}, notes: {}, ai: {} };
+var replaceIdx = null;
 
-        function renderPhotos() {
-            var grid = document.getElementById("photo-grid");
-            var descVal = document.getElementById("input-desc").value || "전직원 및 근로자 작업전 안전보건교육";
-            var html = "";
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function toast(msg, ms) {
+  var t = $("toast"); t.textContent = msg; t.style.display = "block";
+  clearTimeout(toast._t); toast._t = setTimeout(function () { t.style.display = "none"; }, ms || 3500);
+}
+function fmtDate(v) {
+  if (!v) return "";
+  var p = v.split("-"); if (p.length !== 3) return v;
+  var d = new Date(+p[0], +p[1] - 1, +p[2]);
+  return p[0] + "년 " + p[1] + "월 " + p[2] + "일(" + "일월화수목금토"[d.getDay()] + ")";
+}
 
-            for (var i = 0; i < 6; i++) {
-                html += '<div class="photo-item">';
-                html += '<div class="photo-img-box" onclick="pickSinglePhoto(' + i + ')">';
-                if (photos[i]) {
-                    html += '<img src="' + photos[i] + '" alt="교육사진 ' + (i + 1) + '">';
-                } else {
-                    html += '<div class="photo-empty-text">사진 ' + (i + 1) + '<br>클릭하여 사진 추가</div>';
-                }
-                html += '</div>';
-                html += '<div class="photo-desc-bar">';
-                html += '<div class="photo-desc-label">사 진 설 명</div>';
-                html += '<div class="photo-desc-value">' + descVal + '</div>';
-                html += '</div>';
-                html += '</div>';
-            }
+/* =====================================================================
+   현장 정보
+   ===================================================================== */
+var INFO_IDS = ["site", "weather", "area", "inspector", "crew"];
+function loadSettings() {
+  try {
+    var s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
+    ["site", "inspector", "crew"].forEach(function (k) { if (s[k]) $(k).value = s[k]; });
+  } catch (e) {}
+  var n = new Date();
+  $("date").value = n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0");
+}
+function syncInfo() {
+  try {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify({ site: $("site").value, inspector: $("inspector").value, crew: $("crew").value }));
+  } catch (e) {}
+  renderSheet();
+}
 
-            grid.innerHTML = html;
-        }
+/* =====================================================================
+   사진
+   ===================================================================== */
+function resizeImage(file) {
+  return new Promise(function (resolve, reject) {
+    var fr = new FileReader();
+    fr.onerror = reject;
+    fr.onload = function () {
+      var img = new Image();
+      img.onerror = reject;
+      img.onload = function () {
+        var s = Math.min(1, MAX_SIDE / Math.max(img.width, img.height));
+        var c = document.createElement("canvas");
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        resolve(c.toDataURL("image/jpeg", 0.82));
+      };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+async function addPhotos(files) {
+  files = Array.prototype.slice.call(files || []).filter(function (f) { return /^image\//.test(f.type); });
+  if (!files.length) return;
+  var room = MAX_PHOTOS - state.photos.length;
+  if (files.length > room) toast("사진은 최대 " + MAX_PHOTOS + "장입니다. 앞의 " + room + "장만 추가했습니다.");
+  files = files.slice(0, Math.max(room, 0));
+  for (var i = 0; i < files.length; i++) {
+    try { state.photos.push(await resizeImage(files[i])); state.captions.push(""); }
+    catch (e) { toast("사진 한 장을 읽지 못했습니다."); }
+  }
+  renderThumbs(); renderSheet();
+}
+async function replacePhoto(file) {
+  if (!file || replaceIdx == null) return;
+  try { state.photos[replaceIdx] = await resizeImage(file); renderThumbs(); renderSheet(); }
+  catch (e) { toast("사진을 읽지 못했습니다."); }
+}
+function removePhoto(i, ev) {
+  ev.stopPropagation();
+  state.photos.splice(i, 1); state.captions.splice(i, 1);
+  renderThumbs(); renderSheet();
+}
+function renderThumbs() {
+  var h = "";
+  for (var i = 0; i < MAX_PHOTOS; i++) {
+    if (state.photos[i]) {
+      h += '<div class="thumb"><div class="img" style="background-image:url(' + state.photos[i] + ')" onclick="replaceIdx=' + i + ';$(\'replace\').click()">' +
+           '<button class="x" onclick="removePhoto(' + i + ',event)" title="삭제">×</button></div>' +
+           '<input type="text" value="' + esc(state.captions[i]) + '" placeholder="사진 ' + (i + 1) + ' 설명" oninput="state.captions[' + i + ']=this.value;renderSheet()"></div>';
+    } else {
+      h += '<div class="thumb"><div class="img" onclick="$(\'files\').click()">비어 있음</div></div>';
+    }
+  }
+  $("thumbs").innerHTML = h;
+}
+(function dnd() {
+  var d = $("drop");
+  d.addEventListener("dragover", function (e) { e.preventDefault(); d.classList.add("over"); });
+  d.addEventListener("dragleave", function () { d.classList.remove("over"); });
+  d.addEventListener("drop", function (e) { e.preventDefault(); d.classList.remove("over"); addPhotos(e.dataTransfer.files); });
+})();
 
-        function pickSinglePhoto(index) {
-            currentSlotIndex = index;
-            var singleInput = document.getElementById("single-file-input");
-            singleInput.value = "";
-            singleInput.click();
-        }
+/* =====================================================================
+   점검 항목 입력
+   ===================================================================== */
+function renderChecklist() {
+  var h = "";
+  CHECKLIST.forEach(function (g) {
+    h += '<div class="cat">' + esc(g.cat) + '</div>';
+    g.items.forEach(function (it) {
+      var st = state.status[it.id] || "";
+      var ai = state.ai[it.id];
+      h += '<div class="item' + (ai ? " ai-on" : "") + '"><div class="t">' + esc(it.text) +
+           (ai ? '<span class="badge-ai">AI 초안 · 확인 필요</span>' : "") +
+           ' <span class="ref">' + esc(it.ref) + '</span></div>' +
+           '<div class="seg">' +
+           segBtn(it.id, "ok", "양호", st) + segBtn(it.id, "bad", "불량", st) + segBtn(it.id, "na", "해당없음", st) +
+           '</div>' +
+           '<input type="text" class="note" placeholder="비고 / 조치사항" value="' + esc(state.notes[it.id] || "") + '" oninput="setNote(\'' + it.id + '\',this.value)"></div>';
+    });
+  });
+  $("checklist").innerHTML = h;
+}
+function segBtn(id, val, label, cur) {
+  return '<label class="' + (cur === val ? "sel-" + val : "") + '"><input type="radio" name="r-' + id + '" ' + (cur === val ? "checked" : "") +
+         ' onclick="setStatus(\'' + id + '\',\'' + val + '\')">' + label + '</label>';
+}
+function setStatus(id, val) {
+  state.status[id] = (state.status[id] === val) ? "" : val;   // 같은 버튼을 다시 누르면 해제
+  delete state.ai[id];                                         // 사람이 손대면 AI 표시 제거
+  renderChecklist(); renderSheet();
+}
+function setNote(id, v) { state.notes[id] = v; renderSheet(); }
+function setAll(val) {
+  ALL_ITEMS.forEach(function (it) { state.status[it.id] = val; });
+  state.ai = {};
+  renderChecklist(); renderSheet();
+}
 
-        function loadSinglePhoto(file) {
-            if (!file || currentSlotIndex === null) return;
-            var reader = new FileReader();
-            reader.onload = function(e) {
-                photos[currentSlotIndex] = e.target.result;
-                renderPhotos();
-            };
-            reader.readAsDataURL(file);
-        }
+/* =====================================================================
+   미리보기 시트
+   ===================================================================== */
+function renderSheet() {
+  $("o-site").textContent = $("site").value;
+  $("o-date").textContent = fmtDate($("date").value);
+  $("o-area").textContent = $("area").value;
+  $("o-weather").textContent = $("weather").value;
+  $("o-inspector").textContent = $("inspector").value;
+  $("o-crew").textContent = $("crew").value;
+  $("o-opinion").textContent = $("opinion").value;
+  $("o-site2").textContent = "현장명 : " + $("site").value;
+  $("o-date2").textContent = "일자 : " + fmtDate($("date").value);
+  var foot = $("site").value;
+  $("o-foot1").textContent = foot; $("o-foot2").textContent = foot;
 
-        function loadMultiplePhotos(fileList) {
-            if (!fileList || fileList.length === 0) return;
-            var maxCount = Math.min(fileList.length, 6);
-            for (var i = 0; i < maxCount; i++) {
-                (function(slot, file) {
-                    var reader = new FileReader();
-                    reader.onload = function(e) {
-                        photos[slot] = e.target.result;
-                        renderPhotos();
-                    };
-                    reader.readAsDataURL(file);
-                })(i, fileList[i]);
-            }
-            openTbmAutoModal();
-        }
+  var h = '<tr><th>구분</th><th>점 검 항 목</th><th>양호</th><th>불량</th><th>해당<br>없음</th><th>비 고 / 조 치</th></tr>';
+  CHECKLIST.forEach(function (g) {
+    g.items.forEach(function (it, idx) {
+      var st = state.status[it.id] || "";
+      h += '<tr>' + (idx === 0 ? '<td class="cat-c" rowspan="' + g.items.length + '">' + esc(g.cat) + '</td>' : "") +
+           '<td class="item-c">' + esc(it.text) + '<small>' + esc(it.ref) + '</small></td>' +
+           '<td class="mark mk-ok">' + (st === "ok" ? "○" : "") + '</td>' +
+           '<td class="mark mk-bad">' + (st === "bad" ? "×" : "") + '</td>' +
+           '<td class="mark">' + (st === "na" ? "-" : "") + '</td>' +
+           '<td class="rem">' + esc(state.notes[it.id] || "") + '</td></tr>';
+    });
+  });
+  $("o-chk").innerHTML = h;
 
-        function openTbmAutoModal() {
-            updateForm();
-            renderPhotos();
-            document.getElementById("tbm-auto-modal").classList.remove("hidden");
-            if (window.lucide && typeof window.lucide.createIcons === "function") {
-                window.lucide.createIcons();
-            }
-        }
+  var p = "";
+  for (var i = 0; i < MAX_PHOTOS; i++) {
+    p += '<div class="pitem"><div class="im"' + (state.photos[i] ? ' style="background-image:url(' + state.photos[i] + ')"' : "") + '>' +
+         (state.photos[i] ? "" : "사진 " + (i + 1)) + '</div><div class="cap"><b>사 진<br>설 명</b><span>' + esc(state.captions[i] || "") + '</span></div></div>';
+  }
+  $("o-photos").innerHTML = p;
+}
 
-        function closeTbmAutoModal() {
-            document.getElementById("tbm-auto-modal").classList.add("hidden");
-        }
+/* =====================================================================
+   AI 사진 분석 (server.js 필요)
+   ===================================================================== */
+async function runAnalysis() {
+  if (!state.photos.length) { toast("먼저 사진을 한 장 이상 넣어주세요."); return; }
+  var btn = $("aiBtn"); btn.disabled = true; btn.textContent = "사진 분석 중…";
+  try {
+    var res = await fetch(ANALYZE_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        photos: state.photos,
+        items: ALL_ITEMS.map(function (it) { return { id: it.id, text: it.text }; })
+      })
+    });
+    if (!res.ok) throw new Error("서버 응답 " + res.status);
+    var data = await res.json();
+    if (data.error) throw new Error(data.error);
 
-        function saveChecked() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedIds));
-            updateProgress();
-        }
+    var applied = 0, hazards = 0;
+    (data.results || []).forEach(function (r) {
+      if (!r || !r.id || (r.status !== "ok" && r.status !== "bad")) return;   // unknown은 건드리지 않음
+      if (!ALL_ITEMS.some(function (it) { return it.id === r.id; })) return;
+      if (state.status[r.id]) return;                                          // 사람이 이미 입력한 항목은 보존
+      state.status[r.id] = r.status;
+      if (r.note) state.notes[r.id] = (r.photo ? "[사진" + r.photo + "] " : "") + r.note;
+      state.ai[r.id] = true; applied++;
+    });
+    (data.hazards || []).forEach(function (hz) {
+      var i = (hz.photo || 0) - 1;
+      if (i >= 0 && i < state.photos.length && hz.caption && !state.captions[i]) { state.captions[i] = hz.caption; hazards++; }
+    });
+    renderChecklist(); renderThumbs(); renderSheet();
+    toast("초안 완료: 점검항목 " + applied + "건, 사진설명 " + hazards + "건. 보라색 AI 표시 항목을 확인해 주세요.", 6000);
+  } catch (e) {
+    toast("분석 서버에 연결하지 못했습니다. server.js를 실행했는지 확인하세요. (" + e.message + ")", 7000);
+  } finally {
+    btn.disabled = false; btn.textContent = "사진으로 점검표 초안 작성";
+  }
+}
 
-        function toggleDocCheck(id) {
-            if (checkedIds.includes(id)) {
-                checkedIds = checkedIds.filter(function(item) { return item !== id; });
-            } else {
-                checkedIds.push(id);
-            }
-            saveChecked();
-            renderDocuments();
-        }
+function resetAll() {
+  if (!confirm("입력한 점검 내용과 사진을 모두 지울까요? (현장 정보는 유지됩니다)")) return;
+  state = { photos: [], captions: [], status: {}, notes: {}, ai: {} };
+  $("opinion").value = ""; $("area").value = ""; $("weather").value = "";
+  renderThumbs(); renderChecklist(); renderSheet();
+}
 
-        function updateProgress() {
-            var total = DOCUMENTS.length;
-            var done = checkedIds.filter(function(id) {
-                return DOCUMENTS.some(function(d) { return d.id === id; });
-            }).length;
-            var pct = total ? Math.round((done / total) * 100) : 0;
-            document.getElementById("header-progress-text").textContent = pct + "%";
-            document.getElementById("tracker-fraction").textContent = done + " / " + total + "건 완료";
-            document.getElementById("tracker-progress-bar").style.width = pct + "%";
-        }
-
-        function openDocModal(docId) {
-            var doc = DOCUMENTS.find(function(d) { return d.id === docId; });
-            if (!doc) return;
-            document.getElementById("modal-category-badge").textContent = CATEGORIES[doc.category].label;
-            document.getElementById("modal-doc-title").textContent = doc.title;
-            document.getElementById("modal-doc-law").textContent = doc.law;
-            document.getElementById("modal-doc-desc").textContent = doc.desc;
-            document.getElementById("modal-doc-checklist").innerHTML = doc.checklist.map(function(item) {
-                return "<li>" + item + "</li>";
-            }).join("");
-            document.getElementById("doc-modal").classList.remove("hidden");
-            if (window.lucide && typeof window.lucide.createIcons === "function") {
-                window.lucide.createIcons();
-            }
-        }
-
-        function closeDocModal() {
-            document.getElementById("doc-modal").classList.add("hidden");
-        }
-
-        function renderDocuments() {
-            var container = document.getElementById("documents-container");
-            var emptyState = document.getElementById("empty-state");
-
-            var filtered = DOCUMENTS.filter(function(doc) {
-                var matchCat = activeCategory === "all" || doc.category === activeCategory;
-                var matchIncomplete = !onlyIncomplete || !checkedIds.includes(doc.id);
-                var q = searchQuery.trim().toLowerCase();
-                var matchSearch = !q ||
-                    doc.title.toLowerCase().includes(q) ||
-                    doc.law.toLowerCase().includes(q) ||
-                    doc.desc.toLowerCase().includes(q);
-                return matchCat && matchIncomplete && matchSearch;
-            });
-
-            if (filtered.length === 0) {
-                container.innerHTML = "";
-                emptyState.classList.remove("hidden");
-                return;
-            }
-            emptyState.classList.add("hidden");
-
-            var groupOrder = activeCategory === "all"
-                ? ["daily", "monthly"]
-                : [activeCategory];
-
-            container.innerHTML = groupOrder.map(function(catKey) {
-                var items = filtered.filter(function(d) { return d.category === catKey; });
-                if (!items.length) return "";
-                return (
-                    '<section>' +
-                        '<div class="flex items-center justify-between mb-4">' +
-                            '<h2 class="text-lg sm:text-xl font-bold text-slate-900">' + CATEGORIES[catKey].label + '</h2>' +
-                            '<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-200">' + items.length + '건</span>' +
-                        '</div>' +
-                        '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">' +
-                            items.map(function(doc) {
-                                var isChecked = checkedIds.includes(doc.id);
-                                var isTbmAuto = doc.id === "d-01";
-                                return (
-                                    '<div class="bg-white rounded-2xl border ' + (isChecked ? 'border-brand-300 bg-brand-50/20' : 'border-slate-200') + ' p-5 shadow-sm hover:border-brand-400 transition-all flex flex-col justify-between">' +
-                                        '<div>' +
-                                            '<div class="flex items-start justify-between gap-2 mb-2.5">' +
-                                                '<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ' + CATEGORIES[catKey].badgeClass + '">' +
-                                                    CATEGORIES[catKey].label +
-                                                '</span>' +
-                                                '<button type="button" onclick="toggleDocCheck(\'' + doc.id + '\')" class="text-xs font-semibold px-2.5 py-1 rounded-lg border ' + (isChecked ? 'bg-brand-600 text-white border-brand-600' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-brand-50') + '">' +
-                                                    (isChecked ? '완료됨 ✓' : '점검체크') +
-                                                '</button>' +
-                                            '</div>' +
-                                            '<h3 class="text-base font-bold text-slate-900 mb-1">' + doc.title + '</h3>' +
-                                            '<p class="text-xs text-brand-700 font-medium mb-2">' + doc.law + '</p>' +
-                                            '<p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">' + doc.desc + '</p>' +
-                                        '</div>' +
-                                        '<div class="flex items-center gap-2 pt-3 border-t border-slate-100">' +
-                                            (isTbmAuto
-                                                ? '<button type="button" onclick="openTbmAutoModal()" class="flex-1 py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold transition-colors">사진 넣고 자동작성</button>'
-                                                : '<button type="button" onclick="openDocModal(\'' + doc.id + '\')" class="flex-1 py-2 px-3 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs sm:text-sm font-semibold transition-colors">항목 보기</button>'
-                                            ) +
-                                            '<button type="button" onclick="openTbmAutoModal()" class="py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium">인쇄하기</button>' +
-                                        '</div>' +
-                                    '</div>'
-                                );
-                            }).join("") +
-                        '</div>' +
-                    '</section>'
-                );
-            }).join("");
-
-            if (window.lucide && typeof window.lucide.createIcons === "function") {
-                window.lucide.createIcons();
-            }
-        }
-
-        // 히어로 및 모달 드래그앤드롭 이벤트
-        var heroDrop = document.getElementById("hero-dropzone");
-        heroDrop.addEventListener("dragover", function(e) {
-            e.preventDefault();
-            heroDrop.classList.add("bg-white/20", "border-white");
-        });
-        heroDrop.addEventListener("dragleave", function() {
-            heroDrop.classList.remove("bg-white/20", "border-white");
-        });
-        heroDrop.addEventListener("drop", function(e) {
-            e.preventDefault();
-            heroDrop.classList.remove("bg-white/20", "border-white");
-            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-                loadMultiplePhotos(e.dataTransfer.files);
-            }
-        });
-
-        var modalDrop = document.getElementById("drop-zone");
-        modalDrop.addEventListener("dragover", function(e) {
-            e.preventDefault();
-            modalDrop.classList.add("bg-brand-100", "border-brand-600");
-        });
-        modalDrop.addEventListener("dragleave", function() {
-            modalDrop.classList.remove("bg-brand-100", "border-brand-600");
-        });
-        modalDrop.addEventListener("drop", function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            modalDrop.classList.remove("bg-brand-100", "border-brand-600");
-            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-                loadMultiplePhotos(e.dataTransfer.files);
-            }
-        });
-
-        // 탭·검색·필터 이벤트
-        document.querySelectorAll(".tab-btn").forEach(function(btn) {
-            btn.addEventListener("click", function() {
-                document.querySelectorAll(".tab-btn").forEach(function(b) {
-                    b.classList.remove("active", "bg-brand-600", "text-white", "shadow-sm", "shadow-brand-600/20");
-                    b.classList.add("bg-white", "text-slate-600", "border", "border-slate-200");
-                });
-                btn.classList.add("active", "bg-brand-600", "text-white", "shadow-sm", "shadow-brand-600/20");
-                btn.classList.remove("bg-white", "text-slate-600", "border", "border-slate-200");
-                activeCategory = btn.dataset.category;
-                renderDocuments();
-            });
-        });
-
-        var searchInput = document.getElementById("search-input");
-        var clearSearchBtn = document.getElementById("clear-search-btn");
-        searchInput.addEventListener("input", function(e) {
-            searchQuery = e.target.value;
-            clearSearchBtn.classList.toggle("hidden", !searchQuery);
-            renderDocuments();
-        });
-        clearSearchBtn.addEventListener("click", function() {
-            searchQuery = "";
-            searchInput.value = "";
-            clearSearchBtn.classList.add("hidden");
-            renderDocuments();
-        });
-
-        document.getElementById("filter-incomplete-btn").addEventListener("click", function(e) {
-            onlyIncomplete = !onlyIncomplete;
-            e.currentTarget.classList.toggle("bg-brand-50", onlyIncomplete);
-            e.currentTarget.classList.toggle("text-brand-700", onlyIncomplete);
-            e.currentTarget.classList.toggle("border-brand-300", onlyIncomplete);
-            renderDocuments();
-        });
-
-        document.getElementById("reset-tracker-btn").addEventListener("click", function() {
-            checkedIds = [];
-            saveChecked();
-            renderDocuments();
-        });
-
-        document.getElementById("empty-reset-btn").addEventListener("click", function() {
-            activeCategory = "all";
-            onlyIncomplete = false;
-            searchQuery = "";
-            searchInput.value = "";
-            clearSearchBtn.classList.add("hidden");
-            document.querySelector('.tab-btn[data-category="all"]').click();
-        });
-
-        setDefaultDate();
-        renderPhotos();
-        updateForm();
-        updateProgress();
-        renderDocuments();
-        if (window.lucide && typeof window.lucide.createIcons === "function") {
-            window.lucide.createIcons();
-        }
-    </script>
+/* 시작 */
+loadSettings(); renderThumbs(); renderChecklist(); renderSheet();
+</script>
 </body>
 </html>
