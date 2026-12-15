@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>안전서류(SafetyBuild) - 건설안전관리 서류 통합 포털</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Pretendard / Noto Sans KR / Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        @media print {
+            body * { visibility: hidden; }
+            #printable-doc-area, #printable-doc-area * { visibility: visible; }
+            #printable-doc-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 20px;
+                background: white;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-900">
+
+    <!-- 상단 네비게이션 바 -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- 로고 영역 -->
+                <div class="flex items-center gap-3">
+                    <div class="bg-brand-600 text-white p-2 rounded-xl shadow-sm shadow-brand-600/20">
+                        <i data-lucide="hard-hat" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-lg font-bold text-slate-900 tracking-tight">세이프티빌드</span>
+                        <span class="hidden sm:inline-block ml-2 text-xs font-medium px-2 py-0.5 bg-brand-50 text-brand-700 rounded-md border border-brand-200">건설안전 서류 포털</span>
+                    </div>
+                </div>
+
+                <!-- 우측 현장 정보 및 빠른 상태 -->
+                <div class="flex items-center gap-3 sm:gap-5">
+                    <div class="hidden md:flex items-center gap-2 text-sm text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg">
+                        <i data-lucide="building-2" class="w-4 h-4 text-brand-600"></i>
+                        <span class="font-medium">청주 농수산물 도매시장 시설현대화 사업</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-sm">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-50 text-brand-700 font-semibold border border-brand-200">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600"></i>
+                            <span>완료율 <span id="header-progress-text">0%</span></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 히어로 & 검색 섹션 -->
+    <section class="bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 text-white py-10 sm:py-14 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="h-full w-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid-pattern)" />
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-brand-100 text-xs font-medium mb-4">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-sky-300"></i>
+                    <span>산업안전보건법 및 중대재해처벌법 표준 양식 준수</span>
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-bold tracking-tight mb-3 leading-tight">
+                    건설현장 안전보건관리 서류,<br class="sm:hidden"> 주기별로 한눈에 관리하세요
+                </h1>
+                <p class="text-brand-100 text-sm sm:text-base mb-7 leading-relaxed">
+                    일일 TBM 일지부터 분기별 산업안전보건위원회 회의록까지 현장 필수 안전서류를 즉시 조회하고 표준 양식을 미리보기 및 다운로드할 수 있습니다.
+                </p>
+
+                <!-- 검색창 -->
+                <div class="relative max-w-2xl">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <i data-lucide="search" class="w-5 h-5 text-slate-400"></i>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="서류명, 관련 법령, 또는 키워드 검색 (예: TBM, 위험성평가, 안전관리비, 화기작업...)" 
+                        class="w-full pl-11 pr-24 py-3.5 bg-white text-slate-900 placeholder-slate-400 rounded-xl shadow-lg focus:outline-none focus:ring-4 focus:ring-brand-400/40 text-sm sm:text-base"
+                    >
+                    <button 
+                        id="clear-search-btn" 
+                        class="hidden absolute inset-y-0 right-2 my-auto h-9 px-3 text-xs font-medium text-slate-500 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
+                    >
+                        초기화
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- 대시보드 요약 & 점검 트래커 바 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm mb-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="flex-1">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="p-1.5 bg-brand-100 text-brand-700 rounded-lg">
+                                <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+                            </span>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-900">현장 안전서류 이행 점검 트래커</h2>
+                        </div>
+                        <span class="text-sm font-bold text-brand-600" id="tracker-fraction">0 / 17건 완료</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-500 mb-3">
+                        각 서류 카드 우측 상단의 체크박스를 클릭하여 작성 및 결재 완료 여부를 실시간으로 기록하세요.
+                    </p>
+                    <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden border border-slate-200/60">
+                        <div id="tracker-progress-bar" class="bg-gradient-to-r from-brand-500 to-brand-600 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3 pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l border-slate-100 lg:pl-6">
+                    <button id="filter-incomplete-btn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-colors">
+                        <i data-lucide="filter" class="w-4 h-4 text-brand-600"></i>
+                        <span>미완료 서류만 보기</span>
+                    </button>
+                    <button id="reset-tracker-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span>점검 초기화</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 카테고리 탭 네비게이션 -->
+        <div class="flex overflow-x-auto pb-2 mb-6 gap-2 no-scrollbar" id="category-tabs">
+            <button data-category="all" class="tab-btn active flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-brand-600 text-white shadow-sm shadow-brand-600/20">
+                <i data-lucide="layers" class="w-4 h-4"></i>
+                <span>전체 서류</span>
+                <span class="count-badge ml-1 px-2 py-0.5 text-xs rounded-full bg-white/20 text-white">17</span>
+            </button>
+            <button data-category="daily" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 border border-slate-200 hover:bg-brand-50 hover:text-brand-700 hover:border-brand-200">
+                <i data-lucide="calendar-clock" class="w-4 h-4 text-brand-600"></i>
+                <span>일일안전서류</span>
+                <span class="count-badge ml-1 px-2 py-0.5 text-xs rounded-full bg-slate-100 text-slate-600">5</span>
+            </button>
+            <button data-category="weekly" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 border border-slate-200 hover:bg-brand-50 hover:text-brand-700 hover:border-brand-200">
+                <i data-lucide="calendar-days" class="w-4 h-4 text-sky-600"></i>
+                <span>주간안전서류</span>
+                <span class="count-badge ml-1 px-2 py-0.5 text-xs rounded-full bg-slate-100 text-slate-600">4</span>
+            </button>
+            <button data-category="monthly" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 border border-slate-200 hover:bg-brand-50 hover:text-brand-700 hover:border-brand-200">
+                <i data-lucide="calendar" class="w-4 h-4 text-indigo-600"></i>
+                <span>월별안전서류</span>
+                <span class="count-badge ml-1 px-2 py-0.5 text-xs rounded-full bg-slate-100 text-slate-600">4</span>
+            </button>
+            <button data-category="quarterly_annual" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 border border-slate-200 hover:bg-brand-50 hover:text-brand-700 hover:border-brand-200">
+                <i data-lucide="landmark" class="w-4 h-4 text-blue-800"></i>
+                <span>분기별 및 연도별 안전서류</span>
+                <span class="count-badge ml-1 px-2 py-0.5 text-xs rounded-full bg-slate-100 text-slate-600">4</span>
+            </button>
+        </div>
+
+        <!-- 서류 목록 컨테이너 -->
+        <div id="documents-container" class="space-y-10"></div>
+
+        <!-- 검색 결과 없음 안내 -->
+        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-slate-100 text-slate-400 mb-4">
+                <i data-lucide="file-search" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 mb-1">일치하는 안전서류가 없습니다</h3>
+            <p class="text-sm text-slate-500 mb-5">다른 검색어를 입력하거나 필터 조건을 초기화해 보세요.</p>
+            <button id="empty-reset-btn" class="px-4 py-2 bg-brand-600 text-white text-sm font-medium rounded-xl hover:bg-brand-700 transition-colors">
+                전체 서류 보기
+            </button>
+        </div>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="bg-white border-t border-slate-200 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs sm:text-sm text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-700">세이프티빌드(SafetyBuild)</span>
+                <span>|</span>
+                <span>건설현장 안전보건관리 표준서류 포털</span>
+            </div>
+            <p class="text-center sm:text-right">
+                본 포털의 양식은 산업안전보건법 표준 가이드를 기반으로 구성되었습니다. 현장 여건에 맞게 수정 후 사용하시기 바랍니다.
+            </p>
+        </div>
+    </footer>
+
+    <!-- 서류 미리보기 및 작성/다운로드 모달 -->
+    <div id="doc-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div id="modal-backdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"></div>
+
+        <div class="flex min-h-full items-center justify-center p-4 sm:p-6">
+            <div class="relative w-full max-w-4xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden transform transition-all">
+                
+                <!-- 모달 상단 헤더 -->
+                <div class="flex items-center justify-between px-6 py-4 bg-brand-900 text-white no-print">
+                    <div class="flex items-center gap-3">
+                        <span id="modal-category-badge" class="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-brand-700 text-brand-100 border border-brand-500">
+                            일일안전서류
+                        </span>
+                        <h3 id="modal-title" class="text-lg font-bold truncate">서류 제목</h3>
+                    </div>
+                    <button id="close-modal-btn" class="p-1.5 rounded-lg text-brand-200 hover:text-white hover:bg-brand-800 transition-colors">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- 모달 본문 -->
+                <div class="p-6 max-h-[72vh] overflow-y-auto bg-slate-100/70">
+                    <div id="printable-doc-area" class="bg-white border border-slate-300 shadow-sm rounded-lg p-6 sm:p-8 max-w-3xl mx-auto text-slate-900">
+                        <!-- 문서 상단 결재란 & 타이틀 -->
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b-2 border-slate-800 pb-4 mb-6 gap-4">
+                            <div>
+                                <p id="doc-form-code" class="text-xs font-mono text-slate-500 mb-1">양식번호: SAFE-D-001</p>
+                                <h2 id="doc-sheet-title" class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">작업전 안전점검회의(TBM) 일지</h2>
+                                <p id="doc-law-ref" class="text-xs text-brand-700 font-medium mt-1">관련근거: 산업안전보건법 제64조</p>
+                            </div>
+                            <table class="border-collapse border border-slate-400 text-xs text-center shrink-0">
+                                <thead>
+                                    <tr class="bg-slate-100">
+                                        <th rowspan="2" class="border border-slate-400 px-2 py-1 font-semibold w-7">결<br>재</th>
+                                        <th class="border border-slate-400 px-3 py-1 font-semibold w-16">담당</th>
+                                        <th class="border border-slate-400 px-3 py-1 font-semibold w-16">안전관리자</th>
+                                        <th class="border border-slate-400 px-3 py-1 font-semibold w-16">현장소장</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="h-11">
+                                        <td class="border border-slate-400 text-slate-400">(인)</td>
+                                        <td class="border border-slate-400 text-slate-400">(인)</td>
+                                        <td class="border border-slate-400 text-slate-400">(인)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- 기본 현장 입력 필드 -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 text-sm">
+                            <div class="flex items-center border border-slate-300 rounded overflow-hidden">
+                                <span class="bg-slate-100 px-3 py-2 font-semibold text-slate-700 w-28 shrink-0 border-r border-slate-300">현장명</span>
+                                <input type="text" value="청주 농수산물 도매시장 시설현대화 사업" class="px-3 py-2 w-full focus:outline-none focus:bg-brand-50/50">
+                            </div>
+                            <div class="flex items-center border border-slate-300 rounded overflow-hidden">
+                                <span class="bg-slate-100 px-3 py-2 font-semibold text-slate-700 w-28 shrink-0 border-r border-slate-300">작성일자</span>
+                                <input type="date" id="doc-input-date" class="px-3 py-2 w-full focus:outline-none focus:bg-brand-50/50">
+                            </div>
+                            <div class="flex items-center border border-slate-300 rounded overflow-hidden">
+                                <span class="bg-slate-100 px-3 py-2 font-semibold text-slate-700 w-28 shrink-0 border-r border-slate-300">공종 / 부서</span>
+                                <input type="text" id="doc-input-dept" placeholder="예: 철근콘크리트 공종" class="px-3 py-2 w-full focus:outline-none focus:bg-brand-50/50">
+                            </div>
+                            <div class="flex items-center border border-slate-300 rounded overflow-hidden">
+                                <span class="bg-slate-100 px-3 py-2 font-semibold text-slate-700 w-28 shrink-0 border-r border-slate-300">점검책임자</span>
+                                <input type="text" placeholder="성명 입력" class="px-3 py-2 w-full focus:outline-none focus:bg-brand-50/50">
+                            </div>
+                        </div>
+
+                        <!-- 서류별 핵심 점검 항목 테이블 -->
+                        <div class="mb-6">
+                            <h4 class="text-sm font-bold text-slate-800 mb-2 flex items-center gap-1.5">
+                                <span class="w-1.5 h-4 bg-brand-600 rounded-sm inline-block"></span>
+                                주요 점검 및 확인 사항 (양호/불량 체크)
+                            </h4>
+                            <div class="overflow-x-auto">
+                                <table class="w-full border-collapse border border-slate-400 text-xs sm:text-sm">
+                                    <thead>
+                                        <tr class="bg-slate-100 text-slate-800">
+                                            <th class="border border-slate-400 px-3 py-2 w-12 text-center">No</th>
+                                            <th class="border border-slate-400 px-3 py-2 text-left">점검 및 관리 항목</th>
+                                            <th class="border border-slate-400 px-2 py-2 w-24 text-center">점검결과</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="doc-checklist-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- 특이사항 및 조치계획 메모 -->
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-800 mb-2 flex items-center gap-1.5">
+                                <span class="w-1.5 h-4 bg-brand-600 rounded-sm inline-block"></span>
+                                특이사항 및 안전조치 요구사항
+                            </h4>
+                            <textarea rows="3" placeholder="현장 위험요인 발견 시 즉각 조치 내용 및 근로자 전달사항을 입력하세요..." class="w-full border border-slate-300 rounded p-3 text-sm focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 모달 하단 액션 버튼 -->
+                <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 bg-white border-t border-slate-200 no-print">
+                    <label class="inline-flex items-center gap-2 cursor-pointer select-none text-sm font-medium text-slate-700">
+                        <input type="checkbox" id="modal-complete-checkbox" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 border-slate-300">
+                        <span>이 서류를 '작성 완료' 상태로 표시</span>
+                    </label>
+
+                    <div class="flex items-center gap-2.5 ml-auto">
+                        <button id="modal-print-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors">
+                            <i data-lucide="printer" class="w-4 h-4"></i>
+                            <span>인쇄하기</span>
+                        </button>
+                        <button id="modal-download-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 shadow-sm shadow-brand-600/20 transition-colors">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>표준양식 다운로드 (.html)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 알림 토스트 메시지 -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- JavaScript 애플리케이션 로직 -->
+    <script>
+        const SAFETY_DOCUMENTS = [
+            // [1] 일일안전서류 (Daily)
+            {
+                id: 'd-01',
+                code: 'SAFE-D-001',
+                category: 'daily',
+                categoryName: '일일안전서류',
+                title: 'TBM(작업전 안전점검회의) 일지',
+                badge: '필수',
+                badgeType: 'required',
+                law: '산업안전보건법 제64조 (도급에 따른 산업재해 예방조치)',
+                description: '작업 시작 전 작업반장 및 근로자가 모여 당일 작업내용, 위험요인, 안전대책을 공유하고 건강상태를 확인하는 일일 필수 기록서입니다.',
+                defaultDept: '전 공종 작업반',
+                checklist: [
+                    '작업 전 근로자 음주 여부, 혈압 및 건강상태 이상 유무를 확인하였는가?',
+                    '당일 투입되는 개인보호구(안전모, 안전대, 안전화) 착용 상태를 점검하였는가?',
+                    '당일 작업 공정의 핵심 유해·위험요인과 안전작업절차를 근로자에게 전파하였는가?',
+                    '신규 채용자 및 고령·미숙련 근로자에 대한 특별 안전지도를 실시하였는가?'
+                ]
+            },
+            {
+                id: 'd-02',
+                code: 'SAFE-D-002',
+                category: 'daily',
+                categoryName: '일일안전서류',
+                title: '일일 작업전 안전점검표',
+                badge: '필수',
+                badgeType: 'required',
+                law: '산업안전보건기준에 관한 규칙 제35조',
+                description: '개구부 덮개, 안전난간, 가설통로, 분전반 접지 등 현장 내 기본 안전시설물의 이상 유무를 매일 작업 개시 전 점검하는 서류입니다.',
+                defaultDept: '안전관리팀 / 공종담당',
+                checklist: [
+                    '추락 위험이 있는 개구부 덮개 고정 상태 및 안전난간 설치는 양호한가?',
+                    '가설통로 및 작업발판의 고정 상태, 적재하중 초과 여부는 이상이 없는가?',
+                    '이동식 전기기계·기구의 누전차단기 작동 및 외함 접지 상태는 양호한가?',
+                    '자재 야적 상태 및 현장 내 통행로 정리정돈은 확보되어 있는가?'
+                ]
+            },
+            {
+                id: 'd-03',
+                code: 'SAFE-D-003',
+                category: 'daily',
+                categoryName: '일일안전서류',
+                title: '일일 위험성평가 점검표',
+                badge: '법적의무',
+                badgeType: 'legal',
+                law: '산업안전보건법 제36조 (위험성평가의 실시)',
+                description: '최초·수시 위험성평가에서 도출된 유해·위험요인의 감소대책이 당일 현장에서 실제로 이행되고 있는지 확인하는 일일 점검표입니다.',
+                defaultDept: '관리감독자',
+                checklist: [
+                    '금일 작업 구간 내 상·하부 동시작업 간섭 요인이 제거되었는가?',
+                    '위험성평가표에 명시된 공학적·관리적 감소대책이 현장에 적용되었는가?',
+                    '기상 악화(강풍, 강우, 폭염/한파)에 따른 작업중지 기준을 준수하고 있는가?',
+                    '전일 지적된 불안전한 상태에 대한 시정조치가 완료되었는가?'
+                ]
+            },
+            {
+                id: 'd-04',
+                code: 'SAFE-D-004',
+                category: 'daily',
+                categoryName: '일일안전서류',
+                title: '보호구 지급 및 착용 확인서',
+                badge: '필수',
+                badgeType: 'required',
+                law: '산업안전보건기준에 관한 규칙 제32조',
+                description: '신규 투입 근로자 및 기존 근로자에게 안전인증(KCs) 보호구를 지급하고 현장에서 올바르게 착용하고 있는지 관리하는 대장입니다.',
+                defaultDept: '안전관리팀',
+                checklist: [
+                    '지급된 안전모, 안전대, 안전화는 안전인증(KCs) 합격품인가?',
+                    '2m 이상 고소작업 근로자에게 죔줄 및 훅이 이상 없는 안전대를 지급하였는가?',
+                    '분진·유기화합물 취급 작업자에게 적합한 방진·방독마스크를 지급하였는가?',
+                    '보호구 지급 대장에 근로자 본인의 수령 서명을 완료하였는가?'
+                ]
+            },
+            {
+                id: 'd-05',
+                code: 'SAFE-D-005',
+                category: 'daily',
+                categoryName: '일일안전서류',
+                title: '화기 / 밀폐공간 작업허가서',
+                badge: '법적의무',
+                badgeType: 'legal',
+                law: '산업안전보건기준에 관한 규칙 제241조 및 제619조',
+                description: '용접·용단 등 화기작업 또는 맨홀·탱크 등 밀폐공간 출입 작업 시 화재예방 및 산소·유해가스 농도 측정을 승인하는 허가서입니다.',
+                defaultDept: '설비 / 용접반',
+                checklist: [
+                    '화기작업 반경 11m 이내 가연성 물질 제거 및 불티비산방지포를 설치하였는가?',
+                    '작업 장소 인근에 소화기(2대 이상) 비치 및 화재감시자를 배치하였는가?',
+                    '밀폐공간 출입 전 산소(18%~23.5%), 황화수소, 일산화탄소 농도를 측정하였는가?',
+                    '밀폐공간 작업 중 지속적인 환기 가동 및 외부 감시인 연락체계를 확보하였는가?'
+                ]
+            },
+
+            // [2] 주간안전서류 (Weekly)
+            {
+                id: 'w-01',
+                code: 'SAFE-W-001',
+                category: 'weekly',
+                categoryName: '주간안전서류',
+                title: '주간 안전보건 점검일지',
+                badge: '필수',
+                badgeType: 'required',
+                law: '산업안전보건법 제64조 (도급인의 안전조치)',
+                description: '현장소장, 안전관리자, 협력업체 소장이 합동으로 주 1회 현장 전 구역을 순회 점검하여 부적합 사항을 발굴·개선하는 보고서입니다.',
+                defaultDept: '현장 전체 구역',
+                checklist: [
+                    '외부 비계 및 추락방지망의 결속 상태 및 변형 여부는 이상이 없는가?',
+                    '가설전기 분전반 시건장치, 표지판 부착 및 전선 피복 손상 여부는 양호한가?',
+                    '현장 내 안전표지판(위험, 경고, 지시)의 시인성 및 부착 상태는 적정한가?',
+                    '근로자 휴게시설, 화장실, 세면시설 등 위생 편의시설 관리 상태는 양호한가?'
+                ]
+            },
+            {
+                id: 'w-02',
+                code: 'SAFE-W-002',
+                category: 'weekly',
+                categoryName: '주간안전서류',
+                title: '주간 공정 및 안전회의록',
+                badge: '권장',
+                badgeType: 'recommended',
+                law: '건설기술 진흥법 및 현장 안전관리 지침',
+                description: '차주 예정된 주요 공정을 공유하고 공정 간 간섭으로 인한 위험요인을 사전에 조율하기 위한 주간 공정·안전 통합 회의록입니다.',
+                defaultDept: '공사팀 / 안전팀 / 협력사',
+                checklist: [
+                    '차주 주요 위험공정(양중, 굴착, 고소작업 등) 일정을 전 협력사가 공유하였는가?',
+                    '공정 지연 만회를 위한 무리한 돌관작업 계획이 없는지 검토하였는가?',
+                    '금주 발생한 아차사고(Near-Miss) 사례와 재발방지 대책을 전파하였는가?',
+                    '협력업체별 안전관리 건의사항을 수렴하고 지원 계획을 수립하였는가?'
+                ]
+            },
+            {
+                id: 'w-03',
+                code: 'SAFE-W-003',
+                category: 'weekly',
+                categoryName: '주간안전서류',
+                title: '가설구조물 / 비계 주간점검표',
+                badge: '법적의무',
+                badgeType: 'legal',
+                law: '산업안전보건기준에 관한 규칙 제56조~제71조',
+                description: '시스템비계, 동바리, 흙막이 지보공 등 붕괴 시 대형사고로 이어질 수 있는 가설구조물의 변형 및 침하 여부를 주간 단위로 정밀 점검합니다.',
+                defaultDept: '가설 / 형틀 공종',
+                checklist: [
+                    '비계 기둥의 밑둥잡이, 깔판 설치 및 지반 침하·변형 발생 여부는 없는가?',
+                    '벽이음(Wall Tie) 및 가새의 설치 간격이 구조검토서 기준과 일치하는가?',
+                    '동바리 수직도 유지 상태 및 상·하부 고정 핀(U헤드, 잭베이스) 체결은 양호한가?',
+                    '흙막이 지보공의 버팀대 좌굴, 토사 유출 및 계측기 변위 이상 유무를 확인하였는가?'
+                ]
+            },
+            {
+                id: 'w-04',
+                code: 'SAFE-W-004',
+                category: 'weekly',
+                categoryName: '주간안전서류',
+                title: '건설기계 / 장비 주간점검표',
+                badge: '법적의무',
+                badgeType: 'legal',
+                law: '산업안전보건기준에 관한 규칙 제196조~제221조',
+                description: '타워크레인, 이동식크레인, 굴착기, 고소작업대 등 현장 투입 건설기계의 방호장치 작동 상태와 유도자 배치를 점검하는 서류입니다.',
+                defaultDept: '장비 / 양중 공종',
+                checklist: [
+                    '크레인 권과방지장치, 과부하방지장치 및 훅 해지장치 작동은 정상인가?',
+                    '건설기계 후방카메라, 후진경보음 및 브레이크 제동 상태는 양호한가?',
+                    '장비 작업 반경 내 출입금지 조치 및 전담 신호수(유도자)가 배치되었는가?',
+                    '운전자 면허(자격) 적격 여부 및 정기검사 유효기간 내 장비인지 확인하였는가?'
+                ]
+            },
+
+            // [3] 월별안전서류 (Monthly)
+            {
+                id: 'm-01',
+                code: 'SAFE-M-001',
+                category: 'monthly',
+                categoryName: '월별안전서류',
+                title: '월간 정기 안전보건교육 일지',
+                badge: '법적의무',
+                badgeType: 'legal',
+                law: '산업안전보건법 제29조 (근로자에 대한 안전보건교육)',
+                description: '건설일용직 및 상용직 근로자를 대상으로 매월 실시하는 정기 안전보건교육의 교육내용, 강사, 참석자 서명을 기록하는 법정 서류입니다.',
+                defaultDept: '전 현장 근로자',
+                checklist: [
+                    '법정 교육시간(사무직 외 근로자 분기 6시간 이상 / 월별 분할 실시)을 준수하였는가?',
+                    '계절별 재해예방(질식, 감전, 온열/한랭질환) 및 물질안전보건자료(MSDS) 교육이 포함되었는가?',
+                    '교육 일시, 장소, 강사 자격, 교육 교안 증빙사진이 첨부되어 있는가?',
+                    '교육 참석 근로자 전원의 자필 서명부가 누락 없이 작성되었는가?'
+                ]
+            },
+            {
+                id: 'm-02',
+                code: 'SAFE-M-002',
+                category: 'monthly',
+                categoryName: '월별안전서류',
+                title: '산업안전보건관리비 사용내역서',
+                badge: '법적의무',
+                badgeType: 'legal',
+                law: '산업안전보건법 제72조 (건설업 산업안전보건관리비 계상 및 사용기준)',
+                description: '안전시설물, 보호구, 안전교육, 보건관리 등에 집행된 산업안전보건관리비의 월별 사용 내역 및 세금계산서·거래명세서 증빙을 정리한 서류입니다.',
+                defaultDept: '안전관리팀 / 공무팀',
+                checklist: [
+                    '고용노동부 고시 사용불가 항목(공사목적물 포함 자재 등)이 오집행되지 않았는가?',
+                    '세금계산서, 거래명세서, 품의서, 납품 및 설치 증빙사진이 모두 구비되었는가?',
+                    '공정률 대비 산업안전보건관리비 집행 비율이 적정 수준으로 관리되고 있는가?',
+                    '본사 안전관리비 집행 내역과 현장 장부 금액이 일치하는가?'
+                ]
+            },
+            {
+                id: 'm-03',
+                code: 'SAFE-M-003',
+                category: 'monthly',
+                categoryName: '월별안전서류',
+                title: '월간 합동안전보건점검 결과보고서',
+                badge: '법적의무',
+                badgeType: 'legal',
+                law: '산업안전보건법 제64조 및 시행규칙 제82조',
+                description: '도급인(원청), 관계수급인(협력사), 근로자 대표가 함께 참여하여 현장의 유해·위험요인을 점검하고 개선 결과를 보고하는 법정 서류입니다.',
+                defaultDept: '원·하청 합동점검반',
+                checklist: [
+                    '도급인, 관계수급인 대표 및 각 소속 근로자 대표가 점검에 모두 참여하였는가?',
+                    '현장 전 구역의 추락·낙하·붕괴·감전 위험요인을 망라하여 점검하였는가?',
+                    '발견된 지적사항별 개선 담당자, 개선 기한 및 조치 전·후 사진을 기록하였는가?',
+                    '점검 결과 보고서에 노·사 점검위원 전원의 서명이 완료되었는가?'
+                ]
+            },
+            {
+                id: 'm-04',
+                code: 'SAFE-M-004',
+                category: 'monthly',
+                categoryName: '월별안전서류',
+                title: '근로자 건강관리 및 근골격계 유해요인 조사표',
+                badge: '필수',
+                badgeType: 'required',
+                law: '산업안전보건법 제129조 및 보건규칙 제657조',
+                description: '중량물 취급 및 반복작업에 따른 근골격계 부담작업 유해요인 조사와 고혈압·당뇨 등 유소견자 사후관리 현황을 기록하는 보건 서류입니다.',
+                defaultDept: '보건관리자 / 전 공종',
+                checklist: [
+                    '일반·특수건강진단 결과 유소견자에 대한 작업전환·근로시간 단축 등 사후관리를 실시했는가?',
+                    '철근·형틀·조적 등 근골격계 부담작업 공종의 작업자세 및 중량물 취급 빈도를 조사했는가?',
+                    '근로자 대상 작업 전·후 스트레칭 실시 및 근골격계 질환 예방 교육을 시행했는가?',
+                    '현장 내 물질안전보건자료(MSDS) 경고표지 부착 및 비치 상태는 양호한가?'
+                ]
+            },
+
+            // [4] 분기별 및 연도별 안전서류 (Quarterly & Annual)
+            {
+                id: 'qa-01',
+                code: 'SAFE-Q-001',
+                category: 'quarterly_annual',
+                categoryName: '분기별 및 연도별 안전서류',
+                title: '산업안전보건위원회(노사협의체) 회의록 [분기]',
+                badge: '법적의무',
+                badgeType: 'legal',
+                law: '산업안전보건법 제24조 및 제75조 (분기별 1회 이상 개최)',
+                description: '매 분기 1회 이상 사용자위원과 근로자위원이 동수로 참여하여 현장의 안전보건 중요사항을 심의·의결하고 결과를 게시하는 법정 회의록입니다.',
+                defaultDept: '노사협의체 위원 전원',
+                checklist: [
+                    '근로자위원과 사용자위원이 동수로 구성되어 정기회의를 개최하였는가?',
+                    '안전보건관리규정 작성·변경, 산재예방계획 수립, 안전보건교육에 관한 사항을 심의했는가?',
+                    '이전 분기 회의에서 의결된 사항의 현장 이행 여부를 확인하였는가?',
+                    '회의록 작성 후 현장 게시판 등 근로자가 쉽게 볼 수 있는 장소에 공지하였는가?'
+                ]
+            },
+            {
+                id: 'qa-02',
+                code: 'SAFE-Y-001',
+                category: 'quarterly_annual',
+                categoryName: '분기별 및 연도별 안전서류',
+                title: '정기 위험성평가 보고서 [연간/최초]',
+                badge: '법적의무',
+                badgeType: 'legal',
+                law: '산업안전보건법 제36조 (최초 및 매년 정기 실시)',
+                description: '현장 착공 시 최초 실시 및 매년 정기적으로 전체 공종의 유해·위험요인을 파악하고 위험성 수준을 결정하여 감소대책을 수립하는 핵심 보고서입니다.',
+                defaultDept: '안전보건관리책임자 외',
+                checklist: [
+                    '전체 공정 및 단위작업별로 근로자가 참여하여 유해·위험요인을 누락 없이 도출했는가?',
+                    '위험성 추정 및 결정 기준(빈도·강도법 또는 체크리스트법 등)이 명확히 적용되었는가?',
+                    '허용 불가능한 위험성에 대한 구체적인 감소대책과 이행 일정이 수립되었는가?',
+                    '확정된 위험성평가 결과를 현장 근로자에게 교육 및 공유하였는가?'
+                ]
+            },
+            {
+                id: 'qa-03',
+                code: 'SAFE-Y-002',
+                category: 'quarterly_annual',
+                categoryName: '분기별 및 연도별 안전서류',
+                title: '안전보건관리계획서 및 예산편성서 [연간]',
+                badge: '법적의무',
+                badgeType: 'legal',
+                law: '중대재해처벌법 제4조 및 건설기술 진흥법 제62조',
+                description: '연간 안전보건 목표 및 경영방침, 전담 조직 구성, 재해예방 활동 계획과 이를 실행하기 위한 안전보건 인력·시설 예산을 편성한 마스터 플랜입니다.',
+                defaultDept: '현장소장 / 안전관리팀',
+                checklist: [
+                    '현장의 연간 안전보건 목표와 중대재해 예방 핵심 추진과제가 수립되었는가?',
+                    '안전보건관리책임자, 관리감독자, 안전·보건관리자의 직무와 권한이 명확히 부여되었는가?',
+                    '법정 산업안전보건관리비 외 추가 안전예산이 적정하게 편성·승인되었는가?',
+                    '비상사태(화재, 붕괴, 자연재해) 대비 시나리오 및 반기별 모의훈련 계획이 포함되었는가?'
+                ]
+            },
+            {
+                id: 'qa-04',
+                code: 'SAFE-Y-003',
+                category: 'quarterly_annual',
+                categoryName: '분기별 및 연도별 안전서류',
+                title: '유해·위험방지계획서 이행확인 서류 [연간/단계별]',
+                badge: '법적의무',
+                badgeType: 'legal',
+                law: '산업안전보건법 제42조 및 제43조 (공단 확인심사)',
+                description: '일정 규모 이상의 건설공사 착공 전 제출한 유해·위험방지계획서의 현장 이행 여부를 안전보건공단 확인심사에 대비해 관리하는 서류입니다.',
+                defaultDept: '공사팀 / 안전관리팀',
+                checklist: [
+                    '심사결과 통지서상의 조건부 적정(권고/보완) 사항이 현장에 모두 반영되었는가?',
+                    '주요 가설구조물(비계, 동바리, 흙막이)의 시공상세도 및 구조검토서가 비치되어 있는가?',
+                    '공정 변경에 따른 유해·위험방지계획서 자체 변경 관리대장을 기록하고 있는가?',
+                    '안전보건공단 이행확인 심사(6개월 이내 주기) 수검 준비 서류가 구비되었는가?'
+                ]
+            }
+        ];
+
+        let state = {
+            selectedCategory: 'all',
+            searchQuery: '',
+            onlyIncomplete: false,
+            completedIds: JSON.parse(localStorage.getItem('safety_completed_docs') || '[]'),
+            activeModalDocId: null
+        };
+
+        const documentsContainer = document.getElementById('documents-container');
+        const emptyState = document.getElementById('empty-state');
+        const searchInput = document.getElementById('search-input');
+        const clearSearchBtn = document.getElementById('clear-search-btn');
+        const categoryTabs = document.querySelectorAll('.tab-btn');
+        const filterIncompleteBtn = document.getElementById('filter-incomplete-btn');
+        const resetTrackerBtn = document.getElementById('reset-tracker-btn');
+        const emptyResetBtn = document.getElementById('empty-reset-btn');
+
+        const headerProgressText = document.getElementById('header-progress-text');
+        const trackerFraction = document.getElementById('tracker-fraction');
+        const trackerProgressBar = document.getElementById('tracker-progress-bar');
+
+        const docModal = document.getElementById('doc-modal');
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalCategoryBadge = document.getElementById('modal-category-badge');
+        const modalTitle = document.getElementById('modal-title');
+        const docFormCode = document.getElementById('doc-form-code');
+        const docSheetTitle = document.getElementById('doc-sheet-title');
+        const docLawRef = document.getElementById('doc-law-ref');
+        const docInputDate = document.getElementById('doc-input-date');
+        const docInputDept = document.getElementById('doc-input-dept');
+        const docChecklistTbody = document.getElementById('doc-checklist-tbody');
+        const modalCompleteCheckbox = document.getElementById('modal-complete-checkbox');
+        const modalPrintBtn = document.getElementById('modal-print-btn');
+        const modalDownloadBtn = document.getElementById('modal-download-btn');
+
+        function getBadgeStyle(type) {
+            switch (type) {
+                case 'required': return 'bg-blue-50 text-blue-700 border-blue-200';
+                case 'legal': return 'bg-indigo-50 text-indigo-700 border-indigo-200';
+                case 'recommended': return 'bg-sky-50 text-sky-700 border-sky-200';
+                default: return 'bg-slate-100 text-slate-700 border-slate-200';
+            }
+        }
+
+        const CATEGORY_META = {
+            daily: {
+                title: '1. 일일안전서류',
+                subtitle: '매일 작업 개시 전·중·후 현장에서 필수적으로 작성 및 확인하는 일일 관리 서류',
+                icon: 'calendar-clock',
+                accentColor: 'text-brand-600 bg-brand-50 border-brand-200'
+            },
+            weekly: {
+                title: '2. 주간안전서류',
+                subtitle: '주 1회 정기 순회점검, 공정회의, 가설구조물 및 건설기계 정밀 점검 서류',
+                icon: 'calendar-days',
+                accentColor: 'text-sky-600 bg-sky-50 border-sky-200'
+            },
+            monthly: {
+                title: '3. 월별안전서류',
+                subtitle: '매월 정기 교육, 산업안전보건관리비 집행, 원·하청 합동점검 및 보건관리 서류',
+                icon: 'calendar',
+                accentColor: 'text-indigo-600 bg-indigo-50 border-indigo-200'
+            },
+            quarterly_annual: {
+                title: '4. 분기별 및 연도별 안전서류',
+                subtitle: '분기별 노사협의체 및 연간 위험성평가·안전보건관리계획·공단 심사 대응 서류',
+                icon: 'landmark',
+                accentColor: 'text-blue-800 bg-blue-50 border-blue-200'
+            }
+        };
+
+        function showToast(message, type = 'info') {
+            const toastContainer = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const iconName = type === 'success' ? 'check-circle-2' : 'info';
+            const bgClass = type === 'success' ? 'bg-slate-900 text-white border-slate-700' : 'bg-brand-900 text-white border-brand-700';
+
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-sm font-medium transform transition-all duration-300 translate-y-2 opacity-0 ${bgClass}`;
+            toast.innerHTML = `
+                <i data-lucide="${iconName}" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                <span>${message}</span>
+            `;
+            toastContainer.appendChild(toast);
+            lucide.createIcons({ root: toast });
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        function toggleDocumentComplete(docId, forceState = null) {
+            const isCurrentlyCompleted = state.completedIds.includes(docId);
+            const nextState = forceState !== null ? forceState : !isCurrentlyCompleted;
+
+            if (nextState && !isCurrentlyCompleted) {
+                state.completedIds.push(docId);
+                const doc = SAFETY_DOCUMENTS.find(d => d.id === docId);
+                showToast(`'${doc.title}' 완료 처리되었습니다.`, 'success');
+            } else if (!nextState && isCurrentlyCompleted) {
+                state.completedIds = state.completedIds.filter(id => id !== docId);
+            }
+
+            localStorage.setItem('safety_completed_docs', JSON.stringify(state.completedIds));
+            updateProgressUI();
+            renderDocuments();
+        }
+
+        function updateProgressUI() {
+            const total = SAFETY_DOCUMENTS.length;
+            const completed = state.completedIds.length;
+            const percent = Math.round((completed / total) * 100);
+
+            headerProgressText.textContent = `${percent}%`;
+            trackerFraction.textContent = `${completed} / ${total}건 완료`;
+            trackerProgressBar.style.width = `${percent}%`;
+        }
+
+        function renderDocuments() {
+            const query = state.searchQuery.trim().toLowerCase();
+
+            const filteredDocs = SAFETY_DOCUMENTS.filter(doc => {
+                const matchesCategory = state.selectedCategory === 'all' || doc.category === state.selectedCategory;
+                const matchesIncomplete = !state.onlyIncomplete || !state.completedIds.includes(doc.id);
+                const matchesQuery = !query || 
+                    doc.title.toLowerCase().includes(query) ||
+                    doc.description.toLowerCase().includes(query) ||
+                    doc.law.toLowerCase().includes(query) ||
+                    doc.code.toLowerCase().includes(query) ||
+                    doc.categoryName.toLowerCase().includes(query);
+
+                return matchesCategory && matchesIncomplete && matchesQuery;
+            });
+
+            documentsContainer.innerHTML = '';
+
+            if (filteredDocs.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            const categoriesToRender = state.selectedCategory === 'all' 
+                ? ['daily', 'weekly', 'monthly', 'quarterly_annual'] 
+                : [state.selectedCategory];
+
+            categoriesToRender.forEach(catKey => {
+                const docsInCat = filteredDocs.filter(d => d.category === catKey);
+                if (docsInCat.length === 0) return;
+
+                const meta = CATEGORY_META[catKey];
+                const completedInCat = docsInCat.filter(d => state.completedIds.includes(d.id)).length;
+
+                const sectionEl = document.createElement('section');
+                sectionEl.className = 'space-y-4';
+                sectionEl.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200">
+                        <div class="flex items-start sm:items-center gap-3">
+                            <div class="p-2 rounded-xl border ${meta.accentColor} shrink-0 mt-0.5 sm:mt-0">
+                                <i data-lucide="${meta.icon}" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2.5">
+                                    <h3 class="text-lg sm:text-xl font-bold text-slate-900">${meta.title}</h3>
+                                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200/70 text-slate-700">
+                                        ${completedInCat}/${docsInCat.length} 완료
+                                    </span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${meta.subtitle}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4 sm:gap-5">
+                        ${docsInCat.map(doc => createDocumentCardHTML(doc)).join('')}
+                    </div>
+                `;
+
+                documentsContainer.appendChild(sectionEl);
+            });
+
+            lucide.createIcons();
+        }
+
+        function createDocumentCardHTML(doc) {
+            const isCompleted = state.completedIds.includes(doc.id);
+            const badgeClass = getBadgeStyle(doc.badgeType);
+
+            return `
+                <article class="group relative bg-white rounded-2xl border ${isCompleted ? 'border-brand-300 bg-brand-50/20' : 'border-slate-200 hover:border-brand-300'} p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold border ${badgeClass}">
+                                    ${doc.badge}
+                                </span>
+                                <span class="text-xs font-mono text-slate-400">${doc.code}</span>
+                            </div>
+
+                            <button 
+                                onclick="toggleDocumentComplete('${doc.id}')" 
+                                title="${isCompleted ? '완료 취소' : '작성 완료 체크'}"
+                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors ${
+                                    isCompleted 
+                                        ? 'bg-brand-600 text-white shadow-sm' 
+                                        : 'bg-slate-100 text-slate-600 hover:bg-brand-50 hover:text-brand-700'
+                                }"
+                            >
+                                <i data-lucide="${isCompleted ? 'check-square' : 'square'}" class="w-3.5 h-3.5"></i>
+                                <span>${isCompleted ? '완료됨' : '점검체크'}</span>
+                            </button>
+                        </div>
+
+                        <h4 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-brand-700 transition-colors mb-1.5">
+                            ${doc.title}
+                        </h4>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                            ${doc.description}
+                        </p>
+                    </div>
+
+                    <div class="pt-3.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-1.5 text-xs text-slate-500 truncate">
+                            <i data-lucide="scale" class="w-3.5 h-3.5 text-brand-500 shrink-0"></i>
+                            <span class="truncate" title="${doc.law}">${doc.law}</span>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button 
+                                onclick="openDocumentModal('${doc.id}')" 
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-50 text-brand-700 hover:bg-brand-600 hover:text-white border border-brand-200 hover:border-brand-600 transition-all"
+                            >
+                                <i data-lucide="file-text" class="w-4 h-4"></i>
+                                <span>양식 미리보기 / 작성</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function openDocumentModal(docId) {
+            const doc = SAFETY_DOCUMENTS.find(d => d.id === docId);
+            if (!doc) return;
+
+            state.activeModalDocId = docId;
+            const today = new Date().toISOString().split('T')[0];
+
+            modalCategoryBadge.textContent = doc.categoryName;
+            modalTitle.textContent = doc.title;
+            docFormCode.textContent = `양식번호: ${doc.code}`;
+            docSheetTitle.textContent = doc.title;
+            docLawRef.textContent = `관련근거: ${doc.law}`;
+            docInputDate.value = today;
+            docInputDept.value = doc.defaultDept;
+
+            docChecklistTbody.innerHTML = doc.checklist.map((item, idx) => `
+                <tr class="hover:bg-slate-50">
+                    <td class="border border-slate-400 px-3 py-2.5 text-center font-medium text-slate-600">${idx + 1}</td>
+                    <td class="border border-slate-400 px-3 py-2.5 text-slate-800">${item}</td>
+                    <td class="border border-slate-400 px-2 py-2.5 text-center">
+                        <div class="inline-flex items-center gap-2 text-xs">
+                            <label class="inline-flex items-center gap-1 cursor-pointer">
+                                <input type="radio" name="chk-${idx}" checked class="text-brand-600 focus:ring-brand-500"> 양호
+                            </label>
+                            <label class="inline-flex items-center gap-1 cursor-pointer text-rose-600">
+                                <input type="radio" name="chk-${idx}" class="text-rose-600 focus:ring-rose-500"> 불량
+                            </label>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+
+            modalCompleteCheckbox.checked = state.completedIds.includes(doc.id);
+
+            docModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons({ root: docModal });
+        }
+
+        function closeDocumentModal() {
+            docModal.classList.add('hidden');
+            document.body.style.overflow = '';
+            state.activeModalDocId = null;
+        }
+
+        function downloadCurrentForm() {
+            const doc = SAFETY_DOCUMENTS.find(d => d.id === state.activeModalDocId);
+            if (!doc) return;
+
+            const printableContent = document.getElementById('printable-doc-area').innerHTML;
+            const fullHtml = `<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>${doc.title} (${doc.code})</title>
+<script src="https://cdn.tailwindcss.com"><\/script>
+</head>
+<body class="p-8 bg-white text-slate-900">
+<div class="max-w-3xl mx-auto border border-slate-400 p-8">
+${printableContent}
+</div>
+</body>
+</html>`;
+
+            const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${doc.code}_${doc.title.replace(/\s+/g, '_')}.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast(`'${doc.title}' 표준양식 파일이 다운로드되었습니다.`, 'success');
+        }
+
+        categoryTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                categoryTabs.forEach(t => {
+                    t.classList.remove('active', 'bg-brand-600', 'text-white', 'shadow-sm', 'shadow-brand-600/20');
+                    t.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                    const badge = t.querySelector('.count-badge');
+                    if (badge) {
+                        badge.classList.remove('bg-white/20', 'text-white');
+                        badge.classList.add('bg-slate-100', 'text-slate-600');
+                    }
+                });
+
+                tab.classList.add('active', 'bg-brand-600', 'text-white', 'shadow-sm', 'shadow-brand-600/20');
+                tab.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                const activeBadge = tab.querySelector('.count-badge');
+                if (activeBadge) {
+                    activeBadge.classList.add('bg-white/20', 'text-white');
+                    activeBadge.classList.remove('bg-slate-100', 'text-slate-600');
+                }
+
+                state.selectedCategory = tab.dataset.category;
+                renderDocuments();
+            });
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            state.searchQuery = e.target.value;
+            if (state.searchQuery.trim().length > 0) {
+                clearSearchBtn.classList.remove('hidden');
+            } else {
+                clearSearchBtn.classList.add('hidden');
+            }
+            renderDocuments();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            state.searchQuery = '';
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            renderDocuments();
+        });
+
+        filterIncompleteBtn.addEventListener('click', () => {
+            state.onlyIncomplete = !state.onlyIncomplete;
+            if (state.onlyIncomplete) {
+                filterIncompleteBtn.classList.remove('bg-slate-50', 'text-slate-700', 'border-slate-200');
+                filterIncompleteBtn.classList.add('bg-brand-600', 'text-white', 'border-brand-600');
+                filterIncompleteBtn.querySelector('i').classList.remove('text-brand-600');
+                filterIncompleteBtn.querySelector('i').classList.add('text-white');
+            } else {
+                filterIncompleteBtn.classList.add('bg-slate-50', 'text-slate-700', 'border-slate-200');
+                filterIncompleteBtn.classList.remove('bg-brand-600', 'text-white', 'border-brand-600');
+                filterIncompleteBtn.querySelector('i').classList.add('text-brand-600');
+                filterIncompleteBtn.querySelector('i').classList.remove('text-white');
+            }
+            renderDocuments();
+        });
+
+        resetTrackerBtn.addEventListener('click', () => {
+            if (state.completedIds.length === 0) {
+                showToast('초기화할 완료 내역이 없습니다.');
+                return;
+            }
+            state.completedIds = [];
+            localStorage.setItem('safety_completed_docs', JSON.stringify([]));
+            updateProgressUI();
+            renderDocuments();
+            showToast('모든 서류의 점검 완료 상태가 초기화되었습니다.');
+        });
+
+        emptyResetBtn.addEventListener('click', () => {
+            state.searchQuery = '';
+            state.onlyIncomplete = false;
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            
+            filterIncompleteBtn.classList.add('bg-slate-50', 'text-slate-700', 'border-slate-200');
+            filterIncompleteBtn.classList.remove('bg-brand-600', 'text-white', 'border-brand-600');
+            
+            document.querySelector('.tab-btn[data-category="all"]').click();
+        });
+
+        closeModalBtn.addEventListener('click', closeDocumentModal);
+        modalBackdrop.addEventListener('click', closeDocumentModal);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !docModal.classList.contains('hidden')) {
+                closeDocumentModal();
+            }
+        });
+
+        modalCompleteCheckbox.addEventListener('change', (e) => {
+            if (state.activeModalDocId) {
+                toggleDocumentComplete(state.activeModalDocId, e.target.checked);
+            }
+        });
+
+        modalPrintBtn.addEventListener('click', () => {
+            window.print();
+        });
+
+        modalDownloadBtn.addEventListener('click', downloadCurrentForm);
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateProgressUI();
+            renderDocuments();
+        });
+    </script>
+</body>
+</html>
