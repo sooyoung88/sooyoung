@@ -47,12 +47,13 @@
             border: 1px solid #cbd5e1;
             box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
             box-sizing: border-box;
+            margin-bottom: 24px;
         }
         .tbm-table {
             width: 100%;
             border-collapse: collapse;
             font-size: 11px;
-            line-height: 1.35;
+            line-height: 1.38;
         }
         .tbm-table th, .tbm-table td {
             border: 1px solid #111827;
@@ -65,23 +66,21 @@
             text-align: center;
             vertical-align: middle;
         }
-        .photo-grid-4 {
+        .photo-grid-6 {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             border-top: 1.5px solid #111827;
             border-left: 1.5px solid #111827;
         }
-        .photo-cell-4 {
+        .photo-cell-6 {
             border-right: 1.5px solid #111827;
             border-bottom: 1.5px solid #111827;
             display: flex;
             flex-direction: column;
             background: #ffffff;
-            break-inside: avoid;
-            page-break-inside: avoid;
         }
-        .photo-box-4 {
-            height: 245px;
+        .photo-box-6 {
+            height: 215px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -90,7 +89,7 @@
             background: #f8fafc;
             cursor: pointer;
         }
-        .photo-box-4 img {
+        .photo-box-6 img {
             display: block;
             width: 100%;
             height: 100%;
@@ -115,11 +114,11 @@
             font-weight: 600;
         }
 
-        /* 인쇄 시 첫 페이지 잘림 및 사진 누락 방지 */
+        /* 인쇄 시 1페이지 교육일지 가득 + 2페이지 사진대지(6칸) 가득 출력 */
         @media print {
             @page {
                 size: A4 portrait;
-                margin: 8mm;
+                margin: 7mm 8mm;
             }
             * {
                 -webkit-print-color-adjust: exact !important;
@@ -132,26 +131,23 @@
                 padding: 0 !important;
                 background: #ffffff !important;
                 overflow: visible !important;
+                display: block !important;
             }
             body > *:not(#tbm-auto-modal) {
                 display: none !important;
             }
-            #tbm-auto-modal {
+            #tbm-auto-modal,
+            #tbm-modal-wrapper,
+            #tbm-modal-card,
+            #printable-doc-area {
                 position: static !important;
                 display: block !important;
-                overflow: visible !important;
-                background: #ffffff !important;
-                inset: auto !important;
-            }
-            #tbm-auto-modal > div {
-                min-height: 0 !important;
-                padding: 0 !important;
-                margin: 0 !important;
-                display: block !important;
-            }
-            #tbm-auto-modal > div > div {
-                max-width: 100% !important;
                 width: 100% !important;
+                max-width: 100% !important;
+                height: auto !important;
+                min-height: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
                 border: none !important;
                 box-shadow: none !important;
                 border-radius: 0 !important;
@@ -161,64 +157,40 @@
             .no-print {
                 display: none !important;
             }
-            #printable-doc-area {
-                display: block !important;
+
+            /* 첫째 장: 작업 전 안전보건교육 일지 A4 가득 채움 */
+            #page-sheet-1 {
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
                 width: 100% !important;
-                padding: 0 !important;
+                height: 281mm !important;
                 margin: 0 !important;
-                background: #ffffff !important;
-            }
-            .sheet-page {
-                width: 100% !important;
+                padding: 0 !important;
                 border: none !important;
                 box-shadow: none !important;
-                padding: 0 !important;
-                margin: 0 !important;
-                break-inside: avoid;
-                page-break-inside: avoid;
+                page-break-after: always !important;
+                break-after: page !important;
             }
-            .sheet-page + .sheet-page {
-                break-before: page !important;
-                page-break-before: always !important;
-                margin-top: 0 !important;
-            }
-            .photo-box-4 {
-                height: 255px !important;
-            }
-            .photo-box-4 img {
-                display: block !important;
-                visibility: visible !important;
-                opacity: 1 !important;
-                width: 100% !important;
+            #page-sheet-1 .main-tbm-table {
+                flex: 1 1 auto !important;
                 height: 100% !important;
-                object-fit: cover !important;
             }
-        }
-    </style>
-</head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-900">
+            #page-sheet-1 .tbm-content-cell {
+                font-size: 11.2px !important;
+                line-height: 1.52 !important;
+                padding: 8px 9px !important;
+            }
 
-    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <div class="flex items-center gap-3">
-                    <div class="bg-brand-600 text-white p-2 rounded-xl shadow-sm shadow-brand-600/20">
-                        <i data-lucide="hard-hat" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <span class="text-lg font-bold text-slate-900 tracking-tight">안전서류(SafetyBuild)</span>
-                        <span class="hidden sm:inline-block ml-2 text-xs font-medium px-2 py-0.5 bg-brand-50 text-brand-700 rounded-md border border-brand-200">건설안전 서류 포털</span>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-3 sm:gap-4">
-                    <button onclick="openTbmAutoModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
-                        <i data-lucide="camera" class="w-4 h-4"></i>
-                        <span>사진만 넣고 TBM 자동완성</span>
-                    </button>
-                    <div class="hidden lg:flex items-center gap-2 text-sm text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg">
-                        <i data-lucide="building-2" class="w-4 h-4 text-brand-600"></i>
-                        <span class="font-medium">청주 농수산물 도매시장 시설현대화사업 건축공사</span>
-                    </div>
-                    <div class="flex items-center gap-2 text-sm">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-50
+            /* 둘째 장: 사진 대지 제목부터 사진 6장 A4 가득 채움 */
+            #page-sheet-2 {
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
+                width: 100% !important;
+                height: 281mm !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: none !important;
+                box-shadow: none !important;
+                page-break-before:
