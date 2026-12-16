@@ -1841,7 +1841,7 @@
         var btn = $("pt-aiBtn"); btn.disabled = true; btn.textContent = "작성 중…";
         var over = $("pt-overwrite").checked;
         fetch(ANALYZE_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ photos: idx.map(function (i) { return { image: P[i].url, forceState: P[i].state === "auto" ? undefined : P[i].state, place: P[i].place || undefined }; }) }) })
-            .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || ("HTTP " + r.status)); return j; }); })
+            .then(function (r) { return r.text().then(function (t) { var j; try { j = JSON.parse(t); } catch (e) { throw new Error("분석 서버가 아닌 곳에서 HTML이 돌아왔습니다(HTTP " + r.status + "). server.js를 실행하고 http://localhost:3000 주소로 접속했는지 확인하세요."); } if (!r.ok) throw new Error(j.error || ("HTTP " + r.status)); return j; }); })
             .then(function (j) {
                 (j.cases || []).forEach(function (c) {
                     var i = idx[(c.photo || 1) - 1]; if (i === undefined) return;
