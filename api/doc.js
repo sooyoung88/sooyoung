@@ -5,8 +5,8 @@ module.exports = async (req, res) => {
   const code = process.env.APP_PASSWORD;
   if (code && req.headers["x-app-code"] !== code) return res.status(401).json({ error: "접속 코드가 맞지 않습니다" });
   try {
-    if (!process.env.BLOB_READ_WRITE_TOKEN) {
-      return res.status(500).json({ error: "저장소(Blob)가 연결되지 않았습니다. Vercel 프로젝트의 Storage에서 Blob을 만들어 연결한 뒤 다시 배포하세요." });
+    if (!process.env.BLOB_READ_WRITE_TOKEN && !process.env.BLOB_STORE_ID) {
+      return res.status(500).json({ error: "저장소(Blob)가 연결되지 않았습니다. Vercel 프로젝트의 Storage에서 Blob을 만들어 프로젝트에 연결한 뒤 다시 배포하세요." });
     }
     const blob = await import("@vercel/blob");
     const q = new URL(req.url, "http://x").searchParams;
