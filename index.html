@@ -553,6 +553,7 @@
                         <p class="text-xs text-brand-200">사진과 인원수만 넣어도 바로 완성되며, [출력하기]를 누르면 2장으로 출력됩니다.</p>
                     </div>
                     <div class="flex items-center gap-2">
+                        <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/90 hover:bg-white text-slate-900 font-bold text-xs sm:text-sm transition-colors" onclick="ST.save('tbm')">저장</button><button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/90 hover:bg-white text-slate-900 font-bold text-xs sm:text-sm transition-colors" onclick="ST.open('tbm')">저장된 목록</button>
                         <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm transition-colors">
                             <span>출력하기</span>
                         </button>
@@ -749,7 +750,7 @@
                     <p>사진 1장 = 1건. 조치 전/조치 후 내용을 세트로 작성해 일지와 사진대지에 반영합니다.</p>
                 </div>
                 <div style="display:flex;gap:8px">
-                    <button type="button" class="dl-btn white" onclick="window.print()">출력하기</button>
+                    <button type="button" class="dl-btn sub" onclick="ST.save('daily')">저장</button><button type="button" class="dl-btn sub" onclick="ST.open('daily')">저장된 목록</button><button type="button" class="dl-btn white" onclick="window.print()">출력하기</button>
                     <button type="button" class="dl-btn ghost" onclick="closeDailyModal()">닫기 ✕</button>
                 </div>
             </div>
@@ -819,7 +820,7 @@
                     <p>사진 1장 = 점검 1건. 지적사항과 조치 및 개선사항을 한 쌍으로 작성해 일지와 사진대지(지적 및 조치사항)에 반영합니다.</p>
                 </div>
                 <div style="display:flex;gap:8px">
-                    <button type="button" class="dl-btn white" onclick="window.print()">출력하기</button>
+                    <button type="button" class="dl-btn sub" onclick="ST.save('patrol')">저장</button><button type="button" class="dl-btn sub" onclick="ST.open('patrol')">저장된 목록</button><button type="button" class="dl-btn white" onclick="window.print()">출력하기</button>
                     <button type="button" class="dl-btn ghost" onclick="closePatrolModal()">닫기 ✕</button>
                 </div>
             </div>
@@ -1622,9 +1623,114 @@
             window.closeDailyModal = function () {
                 root.classList.remove("open"); document.body.classList.remove("dl-open"); document.body.style.overflow = "";
             };
-            window.DL = { onField: onField, fmtGoal: fmtGoal, pick: pick, setPhoto: setPhoto, addPhotos: addPhotos, removePhoto: removePhoto, cin: cin, setStage: setStage, runAI: runAI, recomposeForce: recomposeForce, nextDay: nextDay };
+            function getState() {
+                var o = { date: $("dl-date").value, startDate: $("dl-startDate").value, f: {}, man: [],
+                    cases: cases.map(function (c) { return { img: c.img, stage: c.stage, forced: c.forced, reason: c.reason, place: c.place, hint: c.hint, before: c.before, after: c.after, ai: c.ai, ed: c.ed }; }) };
+                root.querySelectorAll("[data-k]").forEach(function (e) { o.f[e.dataset.k] = e.value; if (e.dataset.man === "1") o.man.push(e.dataset.k); });
+                return o;
+            }
+            function setState(o) {
+                if (!inited) init();
+                $("dl-date").value = o.date || $("dl-date").value; $("dl-startDate").value = o.startDate || "";
+                root.querySelectorAll("[data-k]").forEach(function (e) { delete e.dataset.man; delete e.dataset.fc; e.classList.remove("ai-on"); });
+                Object.keys(o.f || {}).forEach(function (k) { setVal(k, o.f[k]); });
+                (o.man || []).forEach(function (k) { var e = q(k); if (e) e.dataset.man = "1"; });
+                cases = [0, 1].map(function (i) { var c = newCase(), s = (o.cases || [])[i] || {}; Object.keys(s).forEach(function (k) { c[k] = s[k]; }); if (!c.ed) c.ed = { before: false, after: false }; return c; });
+                renderCases(); renderPhotos(); calc(); checkOverflow(); saveDraft();
+            }
+            window.DL = { onField: onField, fmtGoal: fmtGoal, pick: pick, setPhoto: setPhoto, addPhotos: addPhotos, removePhoto: removePhoto, cin: cin, setStage: setStage, runAI: runAI, recomposeForce: recomposeForce, nextDay: nextDay, getState: getState, setState: setState };
         })();
     </script>
+<script>
+/* TBM 저장용 상태 */
+window.TBMST = {
+  date: function () { return document.getElementById("input-date").value; },
+  get: async function () {
+    var ph = [];
+    for (var i = 0; i < 6; i++) ph.push(photos[i] ? await ST.shrink(photos[i], 1000, 0.72) : null);
+    return { date: this.date(), count: document.getElementById("input-count").value, desc: document.getElementById("input-desc").value, photos: ph };
+  },
+  set: function (o) {
+    document.getElementById("input-date").value = o.date || ""; document.getElementById("input-count").value = o.count || "110";
+    document.getElementById("input-desc").value = o.desc || ""; photos = (o.photos || []).concat([null, null, null, null, null, null]).slice(0, 6);
+    updateForm(); renderPhotos();
+  }
+};
+</script>
+<script>
+/* 저장·불러오기 (Vercel Blob, /api/doc) */
+(function () {
+  var CFG = {
+    tbm: { label: "TBM일지", mod: function () { return window.TBMST; } },
+    daily: { label: "일일안전보건점검일지", mod: function () { return { date: function () { return document.getElementById("dl-date").value; }, get: async function () { return window.DL.getState(); }, set: function (o) { window.DL.setState(o); } }; } },
+    patrol: { label: "순회점검일지", mod: function () { return { date: function () { return document.getElementById("pt-date").value; }, get: async function () { return window.PT.getState(); }, set: function (o) { window.PT.setState(o); } }; } }
+  };
+  var st = document.createElement("style");
+  st.textContent = "@media print{#st-dialog,#st-toast{display:none!important}}#st-dialog{position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:16px;font-family:'Noto Sans KR','Malgun Gothic',sans-serif}#st-dialog .box{background:#fff;border-radius:14px;max-width:460px;width:100%;max-height:80vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.35)}#st-dialog h3{margin:0;padding:14px 16px;font-size:15px;font-weight:700;color:#1e3a8a;border-bottom:1px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center}#st-dialog .lst{overflow:auto;padding:8px}#st-dialog .it{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:9px;border:1px solid #e5e7eb;margin:6px 0;font-size:13.5px}#st-dialog .it b{flex:1}#st-dialog .it small{color:#64748b}#st-dialog button{border:0;border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}#st-dialog .go{background:#2563eb;color:#fff}#st-dialog .rm{background:#fee2e2;color:#b91c1c}#st-dialog .cl{background:#f1f5f9;color:#334155}#st-toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;display:none;z-index:210;max-width:90vw;line-height:1.5}";
+  document.head.appendChild(st);
+  var dlg = document.createElement("div"); dlg.id = "st-dialog"; dlg.innerHTML = '<div class="box"><h3><span id="st-title"></span><button class="cl" onclick="ST.close()">닫기</button></h3><div class="lst" id="st-list"></div></div>';
+  var tt = document.createElement("div"); tt.id = "st-toast";
+  document.addEventListener("DOMContentLoaded", function () { document.body.appendChild(dlg); document.body.appendChild(tt); });
+  if (document.readyState !== "loading") { document.body.appendChild(dlg); document.body.appendChild(tt); }
+
+  function toast(m, ms) { tt.textContent = m; tt.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(function () { tt.style.display = "none"; }, ms || 4500); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function api(path, opt) {
+    return fetch(path, opt).then(function (r) { return r.text().then(function (t) {
+      var j; try { j = JSON.parse(t); } catch (e) { throw new Error("저장 서버가 아닌 곳에서 응답이 왔습니다(HTTP " + r.status + "). Vercel 주소로 접속했는지 확인하세요."); }
+      if (!r.ok) throw new Error(j.error || ("HTTP " + r.status)); return j; }); });
+  }
+  function shrink(url, max, q) {
+    return new Promise(function (res) {
+      var im = new Image(); im.onerror = function () { res(url); };
+      im.onload = function () {
+        var s = Math.min(1, max / Math.max(im.width, im.height)); if (s === 1 && url.length < 250000) return res(url);
+        var c = document.createElement("canvas"); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", q));
+      }; im.src = url;
+    });
+  }
+  function dow(d) { var p = d.split("-").map(Number); return "일월화수목금토"[new Date(p[0], p[1] - 1, p[2]).getDay()]; }
+  function fmtT(iso) { try { var d = new Date(iso); return (d.getMonth() + 1) + "/" + d.getDate() + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); } catch (e) { return ""; } }
+
+  var cur = null;
+  window.ST = {
+    shrink: shrink,
+    save: async function (type) {
+      var m = CFG[type].mod(), date = m.date();
+      if (!date) { toast("먼저 날짜를 입력하세요."); return; }
+      try {
+        toast("저장 중…", 20000);
+        var body = JSON.stringify({ type: type, date: date, data: await m.get() });
+        if (body.length > 4300000) { toast("사진 용량이 커서 저장할 수 없습니다. 사진 수를 줄여 다시 시도하세요."); return; }
+        var r = await api("/api/doc", { method: "POST", headers: { "content-type": "application/json" }, body: body });
+        toast(date + " " + CFG[type].label + " 저장 완료 (" + fmtT(r.savedAt) + ")");
+      } catch (e) { toast("저장 실패: " + e.message, 9000); }
+    },
+    open: async function (type) {
+      cur = type; dlg.style.display = "flex"; document.getElementById("st-title").textContent = CFG[type].label + " 저장된 목록";
+      var box = document.getElementById("st-list"); box.innerHTML = '<p style="padding:12px;color:#64748b">불러오는 중…</p>';
+      try {
+        var j = await api("/api/doc?type=" + type);
+        var items = (j.items || []).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+        box.innerHTML = items.length ? items.map(function (it) {
+          return '<div class="it"><b>' + esc(it.date) + ' (' + dow(it.date) + ')</b><small>' + esc(fmtT(it.savedAt)) + '</small><button class="go" onclick="ST.load(\'' + it.date + '\')">불러오기</button><button class="rm" onclick="ST.del(\'' + it.date + '\')">삭제</button></div>';
+        }).join("") : '<p style="padding:12px;color:#64748b">저장된 문서가 없습니다.</p>';
+      } catch (e) { box.innerHTML = '<p style="padding:12px;color:#b91c1c">' + esc(e.message) + '</p>'; }
+    },
+    load: async function (date) {
+      if (!confirm(date + " 저장본을 불러올까요?\n지금 화면의 내용은 바뀝니다.")) return;
+      try { var j = await api("/api/doc?type=" + cur + "&date=" + date); CFG[cur].mod().set(j.data); dlg.style.display = "none"; toast(date + " 불러왔습니다."); }
+      catch (e) { toast("불러오기 실패: " + e.message, 9000); }
+    },
+    del: async function (date) {
+      if (!confirm(date + " 저장본을 삭제할까요? 되돌릴 수 없습니다.")) return;
+      try { await api("/api/doc?type=" + cur + "&date=" + date, { method: "DELETE" }); ST.open(cur); } catch (e) { toast("삭제 실패: " + e.message, 9000); }
+    },
+    close: function () { dlg.style.display = "none"; }
+  };
+})();
+</script>
 <script>
 (function () {
     "use strict";
@@ -1879,6 +1985,19 @@
         d.addEventListener("drop", function (e) { e.preventDefault(); d.classList.remove("over"); addPhotos(e.dataTransfer.files); });
         inited = true;
     }
+    function getState() {
+        var o = { date: $("pt-date").value, man: MAN, f: {}, photos: P.map(function (p) { return p ? { url: p.url, state: p.state, place: p.place, res: p.res } : null; }) };
+        [].forEach.call(root.querySelectorAll("[data-k]"), function (e) { o.f[e.getAttribute("data-k")] = e.value; });
+        return o;
+    }
+    function setState(o) {
+        if (!inited) init();
+        $("pt-date").value = o.date || $("pt-date").value; MAN = o.man || {};
+        [].forEach.call(root.querySelectorAll("[data-k]"), function (e) { e.classList.remove("ai-on"); });
+        Object.keys(o.f || {}).forEach(function (k) { setF(k, o.f[k]); });
+        P = [0, 1].map(function (i) { var s = (o.photos || [])[i]; return s ? { url: s.url, state: s.state || "auto", place: s.place || "", res: s.res || null } : null; });
+        renderStatic(); renderCases(); saveDraft();
+    }
     window.openPatrolModal = function () {
         if (!inited) init();
         root.classList.add("open"); document.body.classList.add("pt-open"); document.body.style.overflow = "hidden";
@@ -1887,7 +2006,7 @@
     window.closePatrolModal = function () {
         root.classList.remove("open"); document.body.classList.remove("pt-open"); document.body.style.overflow = "";
     };
-    window.PT = { onField: onField, onDate: onDate, onVendor: onVendor, addPhotos: addPhotos, pick: pick, setPhoto: setPhoto, removePhoto: removePhoto, setState: setState, setPlace: setPlace, runAI: runAI, nextDay: nextDay, cardF: cardF, resetAll: resetAll };
+    window.PT = { onField: onField, onDate: onDate, onVendor: onVendor, addPhotos: addPhotos, pick: pick, setPhoto: setPhoto, removePhoto: removePhoto, setState: setState, setPlace: setPlace, runAI: runAI, nextDay: nextDay, cardF: cardF, resetAll: resetAll, getState: getState, setState: setState };
 })();
 
 </script>
