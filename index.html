@@ -325,60 +325,62 @@
             #daily-modal .dl-sheet .info input { border-bottom:0 !important; }
             #daily-modal .dl-sheet .ph .box .dl-empty { display:none !important; }
         }
-    
-        /* ===== 순회점검일지 모달 ===== */
-        #patrol-modal { display:none; position:fixed; inset:0; z-index:65; background:rgba(15,23,42,.65); overflow:auto; }
+/* ===== 작업장 순회점검일지 모달 ===== */
+        #patrol-modal { display:none; position:fixed; inset:0; z-index:60; background:rgba(15,23,42,.65); overflow:auto; }
         #patrol-modal.open { display:block; }
-        #patrol-modal .pt-card { background:#e8edf3; max-width:1320px; margin:14px auto; border-radius:16px; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,.35); font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif; color:#111; }
-        #patrol-modal .pt-bar { background:#1e3a8a; color:#fff; padding:12px 18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
-        #patrol-modal .pt-bar h3 { margin:0; font-size:16px; font-weight:700; }
-        #patrol-modal .pt-bar p { margin:2px 0 0; font-size:12px; color:#bfdbfe; }
-        #patrol-modal .pt-body { display:grid; grid-template-columns:410px 1fr; gap:16px; padding:16px; align-items:start; }
-        @media (max-width:1250px){ #patrol-modal .pt-body { grid-template-columns:1fr; } }
-        #patrol-modal .pt-panel { background:#fff; border-radius:12px; padding:14px 16px; box-shadow:0 1px 3px rgba(0,0,0,.12); margin-bottom:12px; }
-        #patrol-modal .pt-panel h4 { margin:0 0 8px; font-size:14px; font-weight:700; color:#1e3a8a; }
-        #patrol-modal .pt-panel label.f { display:block; font-size:11px; font-weight:700; color:#4a5a6a; margin:7px 0 2px; }
-        #patrol-modal .pt-panel input[type=text], #patrol-modal .pt-panel input[type=date], #patrol-modal .pt-panel textarea { width:100%; padding:7px 8px; border:1px solid #b9c4d0; border-radius:8px; font-size:12.5px; font-family:inherit; background:#fff; color:#111; box-sizing:border-box; }
-        #patrol-modal .pt-g2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-        #patrol-modal .pt-btn { padding:8px 12px; border-radius:9px; border:0; font-weight:700; font-size:12.5px; background:#2563eb; color:#fff; cursor:pointer; font-family:inherit; }
-        #patrol-modal .pt-btn.sub { background:#e6edf5; color:#1e3a8a; }
-        #patrol-modal .pt-btn.ai { background:#7a4fd6; }
-        #patrol-modal .pt-btn.white { background:#38bdf8; color:#082f49; }
-        #patrol-modal .pt-btn.ghost { background:rgba(255,255,255,.14); color:#fff; }
-        #patrol-modal .pt-btn:disabled { opacity:.5; cursor:wait; }
-        #patrol-modal .pt-drop { border:2px dashed #8fb0d1; background:#f3f8fd; border-radius:10px; padding:12px; text-align:center; font-size:12.5px; font-weight:700; color:#1e3a8a; cursor:pointer; }
-        #patrol-modal .pt-drop.over { background:#dcebf9; border-color:#2563eb; }
-        #patrol-modal .pt-slot { border:1px solid #cfd8e2; border-radius:10px; padding:10px; margin-top:10px; background:#fbfcfe; }
-        #patrol-modal .pt-slot-top { display:grid; grid-template-columns:108px 1fr; gap:10px; }
-        #patrol-modal .pt-thumb { aspect-ratio:4/3; border-radius:8px; background:#e9eef4 center/cover no-repeat; position:relative; display:flex; align-items:center; justify-content:center; font-size:11.5px; color:#64748b; cursor:pointer; border:1px solid #cfd8e2; }
-        #patrol-modal .pt-thumb .x { position:absolute; top:3px; right:3px; background:rgba(0,0,0,.65); color:#fff; border:0; border-radius:50%; width:20px; height:20px; line-height:20px; padding:0; cursor:pointer; }
+        @media (max-width:1250px){ #patrol-modal .dl-body { grid-template-columns:1fr; } }
+#patrol-modal .dl-card { background:#e8edf3; max-width:1320px; margin:14px auto; border-radius:16px; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,.35); font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif; color:#111; }#patrol-modal .dl-bar { background:#1e3a8a; color:#fff; padding:12px 18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }#patrol-modal .dl-bar h3 { margin:0; font-size:16px; font-weight:700; }#patrol-modal .dl-bar p { margin:2px 0 0; font-size:12px; color:#bfdbfe; }#patrol-modal .dl-body { display:grid; grid-template-columns:420px 1fr; gap:16px; padding:16px; align-items:start; }
+@media (max-width:1250px){#patrol-modal .dl-body { grid-template-columns:1fr; } }#patrol-modal .dl-side { min-width:0; }#patrol-modal .dl-panel { background:#fff; border-radius:12px; padding:14px 16px; box-shadow:0 1px 3px rgba(0,0,0,.12); margin-bottom:12px; }#patrol-modal .dl-panel h4 { margin:0 0 8px; font-size:14.5px; font-weight:700; color:#1e3a8a; }#patrol-modal .dl-panel label.f { display:block; font-size:11px; font-weight:700; color:#4a5a6a; margin:8px 0 2px; }#patrol-modal .dl-panel input[type=text], #patrol-modal .dl-panel input[type=date], #patrol-modal .dl-panel textarea { width:100%; padding:7px 8px; border:1px solid #b9c4d0; border-radius:8px; font-size:13px; font-family:inherit; background:#fff; color:#111; }#patrol-modal .dl-panel textarea { resize:vertical; line-height:1.45; }#patrol-modal .dl-g2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }#patrol-modal .dl-btn { padding:9px 13px; border-radius:9px; border:0; font-weight:700; font-size:13px; background:#2563eb; color:#fff; cursor:pointer; font-family:inherit; }#patrol-modal .dl-btn.sub { background:#e6edf5; color:#1e3a8a; }#patrol-modal .dl-btn.ai { background:#7a4fd6; }#patrol-modal .dl-btn.white { background:#38bdf8; color:#082f49; }#patrol-modal .dl-btn.ghost { background:rgba(255,255,255,.14); color:#fff; }#patrol-modal .dl-btn:disabled { opacity:.5; cursor:wait; }#patrol-modal .dl-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center; }#patrol-modal .dl-hint { font-size:11.5px; color:#5d6b7a; line-height:1.55; margin:6px 0 0; }#patrol-modal .dl-warn { font-size:11.5px; color:#8a4b00; background:#fff4e0; border:1px solid #f3cf93; border-radius:8px; padding:7px 9px; line-height:1.5; margin-top:8px; }#patrol-modal .dl-drop { border:2px dashed #8fb0d1; background:#f3f8fd; border-radius:10px; padding:12px; text-align:center; font-size:13px; font-weight:700; color:#1e3a8a; cursor:pointer; }#patrol-modal .dl-drop.over { background:#dcebf9; border-color:#2563eb; }#patrol-modal .dl-chk { display:flex; gap:6px; align-items:center; font-size:12px; margin-top:8px; }#patrol-modal .dl-tag { display:inline-block; font-size:10px; font-weight:800; border-radius:4px; padding:1px 6px; margin-left:4px; vertical-align:1px; }#patrol-modal .dl-tag.fact { background:#dcf5e6; color:#176b3a; }#patrol-modal .dl-tag.infer { background:#7a4fd6; color:#fff; }#patrol-modal .dl-cs { border:1px solid #cfd8e2; border-radius:10px; padding:10px; margin-top:10px; background:#fbfcfe; }#patrol-modal .dl-cs-h { display:flex; align-items:center; justify-content:space-between; font-size:13px; font-weight:800; color:#1e3a8a; margin-bottom:8px; }#patrol-modal .dl-seg { display:flex; gap:0; }#patrol-modal .dl-seg button { border:1px solid #b9c4d0; background:#fff; padding:4px 10px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit; color:#334155; }#patrol-modal .dl-seg button:first-child { border-radius:7px 0 0 7px; }#patrol-modal .dl-seg button:last-child { border-radius:0 7px 7px 0; border-left:0; }#patrol-modal .dl-seg button.on-before { background:#c0392b; color:#fff; border-color:#c0392b; }#patrol-modal .dl-seg button.on-after { background:#1a7f4b; color:#fff; border-color:#1a7f4b; }#patrol-modal .dl-cs-top { display:grid; grid-template-columns:118px 1fr; gap:10px; }#patrol-modal .dl-thumb { aspect-ratio:4/3; border-radius:8px; background:#e9eef4 center/cover no-repeat; position:relative; display:flex; align-items:center; justify-content:center; font-size:12px; color:#6b7a89; cursor:pointer; text-align:center; border:1px solid #cfd8e2; }#patrol-modal .dl-thumb .x { position:absolute; top:3px; right:3px; background:rgba(0,0,0,.65); color:#fff; border:0; border-radius:50%; width:20px; height:20px; font-size:12px; line-height:20px; padding:0; cursor:pointer; }#patrol-modal .dl-reason { font-size:11.5px; color:#475569; background:#f1f5f9; border-radius:7px; padding:6px 8px; margin-top:8px; line-height:1.5; }#patrol-modal .dl-cs textarea.infer { border-style:dashed; border-color:#7a4fd6; background:#faf7ff; }#pt-toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:#222; color:#fff; padding:10px 16px; border-radius:10px; font-size:13px; display:none; z-index:80; max-width:90vw; line-height:1.5; }#patrol-modal .dl-sheets { display:flex; flex-direction:column; gap:16px; align-items:center; overflow-x:auto; min-width:0; }#patrol-modal .dl-sheet { width:210mm; height:297mm; background:#fff; padding:10mm 12mm 0; position:relative; box-shadow:0 2px 8px rgba(0,0,0,.2); flex:0 0 auto; overflow:hidden; font-size:10px; color:#000; font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif; }#patrol-modal .dl-sheet table { border-collapse:collapse; width:100%; table-layout:fixed; }#patrol-modal .dl-sheet td, #patrol-modal .dl-sheet th { border:1px solid #000; padding:1px 2px; text-align:center; vertical-align:middle; font-size:10px; line-height:1.25; overflow:hidden; }#patrol-modal .dl-sheet th { font-weight:700; background:#fff; }#patrol-modal .dl-sheet td.l { text-align:left; padding-left:4px; }#patrol-modal .dl-sheet .blk { margin-top:2.6mm; }#patrol-modal .dl-sheet .blk th.side { font-size:10.5px; line-height:1.45; }#patrol-modal .dl-sheet .blk th.sm { font-size:9.5px; letter-spacing:-0.3px; }#patrol-modal .dl-sheet .cy { background:#cdf5f6; font-weight:700; font-size:11px; height:6.5mm; }#patrol-modal .dl-sheet input.c, #patrol-modal .dl-sheet textarea.c { width:100%; border:0; background:transparent; font:inherit; color:inherit; text-align:center; padding:0; outline:none; box-shadow:none; }#patrol-modal .dl-sheet input.c:focus, #patrol-modal .dl-sheet textarea.c:focus { background:#fff9d6; }#patrol-modal .dl-sheet textarea.c { text-align:left; resize:none; display:block; padding:1.5mm 2mm; line-height:1.65; font-size:10.5px; }#patrol-modal .dl-sheet textarea.c.ai-on { box-shadow:inset 0 0 0 2px #7a4fd6; background:#f8f5ff; }#patrol-modal .dl-sheet textarea.c.over { box-shadow:inset 0 0 0 2px #c0392b; }#patrol-modal .dl-sheet input.c.b { font-weight:700; }#patrol-modal .dl-sheet .un { text-decoration:underline; font-weight:700; }#patrol-modal .dl-sheet .hd { display:flex; justify-content:space-between; align-items:flex-start; }#patrol-modal .dl-sheet .logo { width:34mm; height:15mm; border:1px solid #000; display:flex; align-items:center; justify-content:center; }#patrol-modal .dl-sheet .logo img { max-width:30mm; max-height:12mm; width:auto; height:auto; }#patrol-modal .dl-sheet .ttl { flex:1; text-align:center; font-size:23px; font-weight:800; letter-spacing:1px; padding-top:3mm; padding-right:12mm; }#patrol-modal .dl-sheet table.appr { width:46mm; flex:0 0 auto; }#patrol-modal .dl-sheet .appr td, #patrol-modal .dl-sheet .appr th { font-size:9px; }#patrol-modal .dl-sheet .appr td { height:17mm; }#patrol-modal .dl-sheet .info { margin-top:3.5mm; font-size:11px; line-height:1.9; }#patrol-modal .dl-sheet .info .ln { display:flex; align-items:center; gap:2mm; }#patrol-modal .dl-sheet .info input { border:0; border-bottom:1px dotted #888; font:inherit; background:transparent; padding:0 2px; outline:none; color:#000; }#patrol-modal .dl-sheet .info input:focus { background:#fff9d6; }#patrol-modal .dl-sheet .info .gap { margin-left:12mm; }#patrol-modal .dl-sheet .ptitle { text-align:center; font-size:26px; letter-spacing:6px; padding:6mm 0 1.5mm; border-bottom:3px double #000; width:150mm; margin:8mm auto 6mm; }#patrol-modal .dl-sheet .ph { width:150mm; margin:0 auto 6mm; }#patrol-modal .dl-sheet .ph .box { height:92mm; border:2px solid #000; background:#fff center/contain no-repeat; display:flex; align-items:center; justify-content:center; color:#9aa5b1; font-size:12px; cursor:pointer; }#patrol-modal .dl-sheet .ph table { margin-top:2.2mm; }#patrol-modal .dl-sheet .ph td.t, #patrol-modal .dl-sheet .ph th.t { height:7mm; }#patrol-modal .dl-sheet .ph textarea.c { text-align:center; font-weight:700; font-size:10.5px; line-height:1.5; padding:1mm 2mm; height:14mm; }#patrol-modal .dl-sheet .plogo { position:absolute; right:14mm; bottom:19mm; height:9mm; width:auto; }#patrol-modal .dl-sheet .foot { position:absolute; left:12mm; right:12mm; bottom:8mm; display:flex; justify-content:space-between; font-size:9.5px; }#patrol-modal .dl-g2 > div, #patrol-modal .dl-cs-top > div { min-width:0; }#patrol-modal .dl-panel input, #patrol-modal .dl-panel textarea { box-sizing:border-box; max-width:100%; }
 
-        #patrol-modal .pt-sheets { display:flex; flex-direction:column; gap:16px; align-items:center; overflow-x:auto; min-width:0; }
-        #patrol-modal .pt-sheet { width:210mm; min-height:297mm; background:#fff; padding:10mm 11mm; box-shadow:0 2px 8px rgba(0,0,0,.2); flex:0 0 auto; color:#111; font-size:10px; box-sizing:border-box; }
-        #patrol-modal .pt-title { text-align:center; font-size:20px; font-weight:800; margin-top:4mm; }
-        #patrol-modal .pt-law { text-align:center; font-size:10.5px; margin:2mm 0 5mm; color:#222; }
-        #patrol-modal .pt-table { width:100%; border-collapse:collapse; table-layout:fixed; }
-        #patrol-modal .pt-table th, #patrol-modal .pt-table td { border:1px solid #111; padding:3px 4px; font-size:9.8px; vertical-align:middle; word-break:break-word; }
-        #patrol-modal .pt-table th { background:#f3f4f6; font-weight:700; text-align:center; }
-        #patrol-modal .pt-cell { width:100%; border:0; background:transparent; font:inherit; color:inherit; padding:0; outline:none; }
-        #patrol-modal .pt-cell.c { text-align:center; }
-        #patrol-modal .pt-ta { width:100%; border:0; background:transparent; font:inherit; color:inherit; resize:none; padding:2px; line-height:1.45; outline:none; display:block; }
-        #patrol-modal .pt-photo-card { border:1.5px solid #111; margin-top:4mm; }
-        #patrol-modal .pt-photo-box { height:76mm; background:#f8fafc center/contain no-repeat; display:flex; align-items:center; justify-content:center; color:#64748b; cursor:pointer; }
-
-        @page ptpage { size:A4 portrait; margin:6mm; }
+        @page ptpage { size:A4; margin:0; }
         @media print {
-            body.pt-open #tbm-auto-modal,
-            body.pt-open #daily-modal { display:none !important; }
+            body.pt-open #tbm-auto-modal { display:none !important; }
             body.pt-open #patrol-modal { position:static !important; display:block !important; background:#fff !important; overflow:visible !important; }
-            body.pt-open #patrol-modal .pt-card { max-width:none !important; margin:0 !important; border-radius:0 !important; box-shadow:none !important; background:#fff !important; }
-            body.pt-open #patrol-modal .pt-body { display:block !important; padding:0 !important; }
-            body.pt-open #patrol-modal .pt-sheets { display:block !important; overflow:visible !important; }
-            body.pt-open #patrol-modal .pt-sheet { page:ptpage; box-shadow:none !important; margin:0 !important; page-break-after:always; break-after:page; }
-            body.pt-open #patrol-modal .pt-sheet:last-child { page-break-after:auto; break-after:auto; }
-            #patrol-modal .pt-noprint { display:none !important; }
-            #patrol-modal .pt-photo-empty { display:none !important; }
+            body.pt-open #patrol-modal .dl-card { max-width:none !important; margin:0 !important; border-radius:0 !important; box-shadow:none !important; background:#fff !important; overflow:visible !important; }
+            body.pt-open #patrol-modal .dl-body { display:block !important; padding:0 !important; }
+            body.pt-open #patrol-modal .dl-sheets { display:block !important; overflow:visible !important; }
+            body.pt-open #patrol-modal .dl-sheet { page:ptpage; box-shadow:none !important; margin:0 !important; page-break-after:always; break-after:page; }
+            body.pt-open #patrol-modal .dl-sheet:last-child { page-break-after:auto; break-after:auto; }
+            #patrol-modal .dl-noprint, #pt-toast { display:none !important; }
+            #patrol-modal ::placeholder { color:transparent !important; }
+            #patrol-modal .dl-sheet textarea.c.ai-on, #patrol-modal .dl-sheet textarea.c.over { box-shadow:none !important; background:transparent !important; }
+            #patrol-modal .dl-sheet input.c:focus, #patrol-modal .dl-sheet textarea.c:focus, #patrol-modal .dl-sheet .info input:focus { background:transparent !important; }
+            #patrol-modal .dl-sheet .info input { border-bottom:0 !important; }
+            #patrol-modal .dl-sheet .ph .box .dl-empty { display:none !important; }
         }
+#patrol-modal .dl-sheet { padding:9mm 11mm 0; }
+#patrol-modal .pt-band { background:#c9daf0; border:2px solid #2b4a7a; text-align:center; padding:2.2mm 0 1.6mm; }
+#patrol-modal .pt-band b { display:block; font-size:22px; letter-spacing:1px; color:#16315c; }
+#patrol-modal .pt-band small { font-size:9.5px; font-weight:700; color:#16315c; }
+#patrol-modal .dl-sheet th.lb { background:#dde8f6; font-size:10.5px; letter-spacing:2px; }
+#patrol-modal .pt-info { margin-top:0; border-top:0; }
+#patrol-modal .pt-info td, #patrol-modal .pt-info th { height:8mm; font-size:10.5px; }
+#patrol-modal .pt-info td.l { padding-left:2.5mm; }
+#patrol-modal .pt-main { margin-top:1.5mm; }
+#patrol-modal .pt-main th { background:#dde8f6; height:8mm; font-size:10.5px; }
+#patrol-modal .pt-main td { height:21mm; padding:0; font-size:10.5px; }
+#patrol-modal .pt-main td.no { font-size:10px; }
+#patrol-modal .pt-main textarea.c { height:21mm; text-align:center; line-height:1.4; padding:1.5mm 2mm; display:flex; }
+#patrol-modal .pt-main input.c { height:21mm; }
+#patrol-modal .pt-main textarea.c, #patrol-modal .pt-main input.c, #patrol-modal .pt-sp textarea.c { box-sizing:border-box; }
+#patrol-modal .pt-main td.cell-wrap { vertical-align:middle; }
+#patrol-modal textarea.c.ctr { text-align:center; padding:1mm 2mm; overflow:hidden; }
+#patrol-modal .pt-sp { margin-top:1.5mm; }
+#patrol-modal .pt-sp th { width:7%; font-size:10.5px; letter-spacing:6px; writing-mode:horizontal-tb; line-height:1.9; background:#fff; }
+#patrol-modal .pt-sp td { height:50mm; padding:0; vertical-align:top; }
+#patrol-modal .pt-sp textarea.c { height:50mm; }
+#patrol-modal .pt-logo { position:absolute; right:12mm; bottom:15mm; height:8.5mm; width:auto; }
+#patrol-modal .pt-att { font-size:11px; font-weight:700; margin:9mm 0 0 2mm; }
+#patrol-modal .pt-ptitle { text-align:center; font-size:23px; font-weight:800; margin:2mm auto 6mm; }
+#patrol-modal .pt-ptitle span { border-bottom:3px double #000; padding:0 4mm 1mm; }
+#patrol-modal .pt-blk { margin:0 0 6mm; }
+#patrol-modal .pt-blk table { margin:0; border-width:2px; }
+#patrol-modal .pt-blk table th, #patrol-modal .pt-blk table td { height:8mm; font-size:10.5px; }
+#patrol-modal .pt-blk td.cap { text-align:left; padding-left:2.5mm; font-weight:700; white-space:pre-wrap; }
+#patrol-modal .pt-blk .box { height:93mm; border:2px solid #000; border-top:0; background:#fff center/contain no-repeat; display:flex; align-items:center; justify-content:center; color:#9aa5b1; font-size:12px; cursor:pointer; }
+#patrol-modal .dl-cs .dl-g2 input { width:100%; }
+#patrol-modal .dl-sheet .foot { bottom:7mm; }
+@media print { #patrol-modal .pt-empty { display:none !important; } body.pt-open #daily-modal, body.pt-open #tbm-auto-modal { display:none !important; } }
 
     </style>
 </head>
@@ -408,7 +410,7 @@
                         <span>사진으로 일일점검일지</span>
                     </button>
                     <button onclick="openPatrolModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-brand-50 text-brand-700 border border-brand-300 text-xs sm:text-sm font-semibold shadow-sm transition-colors">
-                        <i data-lucide="eye" class="w-4 h-4"></i>
+                        <i data-lucide="footprints" class="w-4 h-4"></i>
                         <span>사진으로 순회점검일지</span>
                     </button>
                     <div class="hidden lg:flex items-center gap-2 text-sm text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg">
@@ -825,6 +827,88 @@
         <div id="dl-toast"></div>
     </div>
 
+    <!-- 작업장 순회점검일지 자동완성 모달 -->
+    <div id="patrol-modal">
+        <div class="dl-card">
+            <div class="dl-bar dl-noprint">
+                <div>
+                    <h3>작업장 순회점검 일지 자동완성</h3>
+                    <p>사진 1장 = 점검 1건. 지적사항과 조치 및 개선사항을 한 쌍으로 작성해 일지와 사진대지(지적 및 조치사항)에 반영합니다.</p>
+                </div>
+                <div style="display:flex;gap:8px">
+                    <button type="button" class="dl-btn white" onclick="window.print()">출력하기</button>
+                    <button type="button" class="dl-btn ghost" onclick="closePatrolModal()">닫기 ✕</button>
+                </div>
+            </div>
+            <div class="dl-body">
+                <div class="dl-side dl-noprint">
+                    <div class="dl-panel">
+                        <h4>1. 사진으로 점검 건 작성</h4>
+                        <div class="dl-drop" id="pt-drop" onclick="document.getElementById('pt-files').click()">사진 1~2장을 끌어다 놓거나 클릭</div>
+                        <input type="file" id="pt-files" accept="image/*" multiple style="display:none" onchange="PT.addPhotos(this.files);this.value=''">
+                        <input type="file" id="pt-one" accept="image/*" style="display:none" onchange="PT.setPhoto(this.files[0]);this.value=''">
+                        <div id="pt-cases"></div>
+                        <div class="dl-row">
+                            <button type="button" class="dl-btn ai" id="pt-aiBtn" onclick="PT.runAI()">사진으로 지적·조치 작성</button>
+                        </div>
+                        <label class="dl-chk"><input type="checkbox" id="pt-overwrite"> 직접 고친 내용도 AI가 다시 쓰기</label>
+                        <label class="dl-chk"><input type="checkbox" id="pt-auto" checked> 사진을 넣으면 바로 자동 작성</label>
+                        <div class="dl-warn">사진이 <b>위험 상태</b>이면 조치는 AI가 제안한 지시·지도 내용이고, 사진이 <b>조치 완료</b> 상태이면 지적사항은 AI가 추정한 내용입니다(보라색 표시). 실제 현장에서 있었던 일과 다르면 고친 뒤 서명하세요. 업체·개선담당자는 사진으로 알 수 없으니 직접 선택하세요.</div>
+                    </div>
+                    <div class="dl-panel">
+                        <h4>2. 점검일 기본</h4>
+                        <div class="dl-g2">
+                            <div><label class="f">점검일자</label><input type="date" id="pt-date" oninput="PT.onDate()"></div>
+                            <div><label class="f">&nbsp;</label><button type="button" class="dl-btn sub" style="width:100%" onclick="PT.nextDay()">다음 점검일로(월·수·금)</button></div>
+                        </div>
+                        <div class="dl-row"><button type="button" class="dl-btn sub" onclick="PT.resetAll()">전부 초기화</button></div>
+                        <p class="dl-hint">3~7번 행도 직접 입력할 수 있습니다(사진 없이 적는 지적사항용). 점검자 문구는 날짜에 따라 자동으로 바뀝니다(2026-07-01 이전: 현장소장 단독 / 이후: 4인, 2026-10-07부터 근로자대표 김낙경). 2026년 5~11월 순회점검일지를 보고 정한 규칙이며, 오른쪽 양식에서 직접 고치면 그 값을 유지합니다. 시간(09-10시 / 13-15시), 조치기한(점검일), 조치확인도 같은 방식으로 자동 입력됩니다.</p>
+                    </div>
+                </div>
+                <div class="dl-sheets" id="pt-sheets">
+                    <div class="dl-sheet" id="pt-pageLog">
+                        <div class="pt-band"><b>작업장 순회점검 일지</b><small>[관련근거 : 산업안전보건법 제64조, 같은 법 시행규칙 제80조]</small></div>
+                        <table class="pt-info"><colgroup><col style="width:14%"><col style="width:86%"></colgroup>
+                            <tr><th class="lb">현 장 명</th><td class="l"><input class="c" style="text-align:left" data-k="site" oninput="PT.onField(this)"></td></tr>
+                            <tr><th class="lb">점 검 자</th><td class="l"><input class="c" style="text-align:left;font-size:10px" data-k="inspector" oninput="PT.onField(this)"></td></tr>
+                            <tr><th class="lb">점검일자</th><td class="l" id="pt-dateTxt"></td></tr></table>
+                        <table class="pt-main"><colgroup><col style="width:6%"><col style="width:9%"><col style="width:13%"><col style="width:26%"><col style="width:22%"><col style="width:10%"><col style="width:7%"><col style="width:7%"></colgroup>
+                            <tr><th>연번</th><th>시 간</th><th>업 체 명</th><th>지적사항</th><th>조치 및 개선사항</th><th>개선담당자</th><th style="font-size:9.5px">조치기한</th><th style="font-size:9.5px">조치확인</th></tr>
+                            <tr><td class="no">1</td><td><input class="c" data-k="r0_time" oninput="PT.onField(this)"></td><td><input class="c b" list="pt-vendors" data-k="r0_vendor" oninput="PT.onField(this)" onchange="PT.onVendor(0)"></td><td><textarea class="c ctr" data-k="r0_issue" oninput="PT.onField(this)"></textarea></td><td><textarea class="c ctr" data-k="r0_action" oninput="PT.onField(this)"></textarea></td><td><input class="c" list="pt-mg0" data-k="r0_mgr" oninput="PT.onField(this)"></td><td><input class="c" data-k="r0_due" oninput="PT.onField(this)"></td><td><input class="c" data-k="r0_conf" style="font-size:9.5px" oninput="PT.onField(this)"></td></tr>
+<tr><td class="no">2</td><td><input class="c" data-k="r1_time" oninput="PT.onField(this)"></td><td><input class="c b" list="pt-vendors" data-k="r1_vendor" oninput="PT.onField(this)" onchange="PT.onVendor(1)"></td><td><textarea class="c ctr" data-k="r1_issue" oninput="PT.onField(this)"></textarea></td><td><textarea class="c ctr" data-k="r1_action" oninput="PT.onField(this)"></textarea></td><td><input class="c" list="pt-mg1" data-k="r1_mgr" oninput="PT.onField(this)"></td><td><input class="c" data-k="r1_due" oninput="PT.onField(this)"></td><td><input class="c" data-k="r1_conf" style="font-size:9.5px" oninput="PT.onField(this)"></td></tr>
+<tr><td class="no">3</td><td><input class="c" data-k="r2_time" oninput="PT.onField(this)"></td><td><input class="c b" list="pt-vendors" data-k="r2_vendor" oninput="PT.onField(this)" onchange="PT.onVendor(2)"></td><td><textarea class="c ctr" data-k="r2_issue" oninput="PT.onField(this)"></textarea></td><td><textarea class="c ctr" data-k="r2_action" oninput="PT.onField(this)"></textarea></td><td><input class="c" list="pt-mg2" data-k="r2_mgr" oninput="PT.onField(this)"></td><td><input class="c" data-k="r2_due" oninput="PT.onField(this)"></td><td><input class="c" data-k="r2_conf" style="font-size:9.5px" oninput="PT.onField(this)"></td></tr>
+<tr><td class="no">4</td><td><input class="c" data-k="r3_time" oninput="PT.onField(this)"></td><td><input class="c b" list="pt-vendors" data-k="r3_vendor" oninput="PT.onField(this)" onchange="PT.onVendor(3)"></td><td><textarea class="c ctr" data-k="r3_issue" oninput="PT.onField(this)"></textarea></td><td><textarea class="c ctr" data-k="r3_action" oninput="PT.onField(this)"></textarea></td><td><input class="c" list="pt-mg3" data-k="r3_mgr" oninput="PT.onField(this)"></td><td><input class="c" data-k="r3_due" oninput="PT.onField(this)"></td><td><input class="c" data-k="r3_conf" style="font-size:9.5px" oninput="PT.onField(this)"></td></tr>
+<tr><td class="no">5</td><td><input class="c" data-k="r4_time" oninput="PT.onField(this)"></td><td><input class="c b" list="pt-vendors" data-k="r4_vendor" oninput="PT.onField(this)" onchange="PT.onVendor(4)"></td><td><textarea class="c ctr" data-k="r4_issue" oninput="PT.onField(this)"></textarea></td><td><textarea class="c ctr" data-k="r4_action" oninput="PT.onField(this)"></textarea></td><td><input class="c" list="pt-mg4" data-k="r4_mgr" oninput="PT.onField(this)"></td><td><input class="c" data-k="r4_due" oninput="PT.onField(this)"></td><td><input class="c" data-k="r4_conf" style="font-size:9.5px" oninput="PT.onField(this)"></td></tr>
+<tr><td class="no">6</td><td><input class="c" data-k="r5_time" oninput="PT.onField(this)"></td><td><input class="c b" list="pt-vendors" data-k="r5_vendor" oninput="PT.onField(this)" onchange="PT.onVendor(5)"></td><td><textarea class="c ctr" data-k="r5_issue" oninput="PT.onField(this)"></textarea></td><td><textarea class="c ctr" data-k="r5_action" oninput="PT.onField(this)"></textarea></td><td><input class="c" list="pt-mg5" data-k="r5_mgr" oninput="PT.onField(this)"></td><td><input class="c" data-k="r5_due" oninput="PT.onField(this)"></td><td><input class="c" data-k="r5_conf" style="font-size:9.5px" oninput="PT.onField(this)"></td></tr>
+<tr><td class="no">7</td><td><input class="c" data-k="r6_time" oninput="PT.onField(this)"></td><td><input class="c b" list="pt-vendors" data-k="r6_vendor" oninput="PT.onField(this)" onchange="PT.onVendor(6)"></td><td><textarea class="c ctr" data-k="r6_issue" oninput="PT.onField(this)"></textarea></td><td><textarea class="c ctr" data-k="r6_action" oninput="PT.onField(this)"></textarea></td><td><input class="c" list="pt-mg6" data-k="r6_mgr" oninput="PT.onField(this)"></td><td><input class="c" data-k="r6_due" oninput="PT.onField(this)"></td><td><input class="c" data-k="r6_conf" style="font-size:9.5px" oninput="PT.onField(this)"></td></tr>
+                        </table>
+                        <table class="pt-sp"><colgroup><col style="width:7%"><col style="width:93%"></colgroup>
+                            <tr><th>특<br>기<br>사<br>항</th><td><textarea class="c" data-k="special" oninput="PT.onField(this)"></textarea></td></tr></table>
+                        <img class="pt-logo" src="data:image/png;base64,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" alt="">
+                        <div class="foot"><span>LC-SHR-001-26(1/2)(Rev.1)</span><span>(주)라인건설</span><span>A4(210×297)</span></div>
+                    </div>
+                    <div class="dl-sheet" id="pt-pagePhoto">
+                        <div class="pt-att">첨부 1</div>
+                        <div class="pt-ptitle"><span>사진대지(지적 및 조치사항)</span></div>
+                        <div class="pt-blk"><table><colgroup><col style="width:14%"><col style="width:46%"><col style="width:14%"><col style="width:26%"></colgroup>
+<tr><th class="lb">현 장 명</th><td data-site2>청주농수산물 현대화사업 건축공사</td><th class="lb">점검일자</th><td class="pdate" style="font-weight:700"></td></tr>
+<tr><th class="lb">지적사항</th><td class="cap" colspan="3" id="pt-cap0"></td></tr></table>
+<div class="box" id="pt-box0" onclick="PT.pick(0)"><span class="pt-empty">사진 칸을 눌러 사진 추가</span></div></div>
+<div class="pt-blk"><table><colgroup><col style="width:14%"><col style="width:46%"><col style="width:14%"><col style="width:26%"></colgroup>
+<tr><th class="lb">현 장 명</th><td data-site2>청주농수산물 현대화사업 건축공사</td><th class="lb">점검일자</th><td class="pdate" style="font-weight:700"></td></tr>
+<tr><th class="lb">조치내용</th><td class="cap" colspan="3" id="pt-cap1"></td></tr></table>
+<div class="box" id="pt-box1" onclick="PT.pick(1)"><span class="pt-empty">사진 칸을 눌러 사진 추가</span></div></div>
+
+                        <div class="foot"><span>LC-SHR-001-27(2/2)(Rev.1)</span><span>(주)라인건설</span><span>A4(210×297)</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <datalist id="pt-vendors"></datalist>
+        <datalist id="pt-mg0"></datalist><datalist id="pt-mg1"></datalist><datalist id="pt-mg2"></datalist><datalist id="pt-mg3"></datalist><datalist id="pt-mg4"></datalist><datalist id="pt-mg5"></datalist><datalist id="pt-mg6"></datalist>
+        <div id="pt-toast"></div>
+    </div>
+
     <!-- 일반 서류 미리보기 모달 -->
     <div id="doc-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-sm no-print">
         <div class="min-h-screen px-4 py-8 flex items-center justify-center">
@@ -854,152 +938,6 @@
         </div>
     </div>
 
-
-    <!-- 순회점검일지(사진 2장 자동작성) 모달 -->
-    <div id="patrol-modal">
-        <div class="pt-card">
-            <div class="pt-bar pt-noprint">
-                <div>
-                    <h3>작업장 순회점검 일지 &amp; 사진대지(2장) 자동완성</h3>
-                    <p>사진 2장을 넣으면 지적사항·조치사항·사진대지가 자동으로 채워집니다.</p>
-                </div>
-                <div style="display:flex;gap:8px">
-                    <button type="button" class="pt-btn white" onclick="window.print()">출력하기</button>
-                    <button type="button" class="pt-btn ghost" onclick="closePatrolModal()">닫기 ✕</button>
-                </div>
-            </div>
-
-            <div class="pt-body">
-                <div class="pt-side pt-noprint">
-                    <div class="pt-panel">
-                        <h4>1. 점검 기본 정보</h4>
-                        <div class="pt-g2">
-                            <div><label class="f">점검일자</label><input type="date" id="pt-date" oninput="PT.sync()"></div>
-                            <div><label class="f">점검 시간대</label><input type="text" id="pt-time" value="09:00~15:00" oninput="PT.sync()"></div>
-                        </div>
-                        <label class="f">현장명</label>
-                        <input type="text" id="pt-site" value="청주 농수산물도매시장 시설현대화사업 건축공사" oninput="PT.sync()">
-                        <label class="f">점검자</label>
-                        <input type="text" id="pt-inspectors" value="현장소장 노경준 (인) , 공사차장 전성용 (인) , 안전관리자 정수영 (인) , 근로자대표 김낙경 (인)" oninput="PT.sync()">
-                    </div>
-
-                    <div class="pt-panel">
-                        <h4>2. 사진 2장 업로드 &amp; 자동 작성</h4>
-                        <div class="pt-drop" id="pt-drop" onclick="document.getElementById('pt-files').click()">
-                            사진 2장을 끌어다 놓거나 클릭해서 선택
-                        </div>
-                        <input type="file" id="pt-files" accept="image/*" multiple style="display:none" onchange="PT.addPhotos(this.files);this.value=''">
-                        <input type="file" id="pt-one" accept="image/*" style="display:none" onchange="PT.setOne(this.files[0]);this.value=''">
-
-                        <div id="pt-slots"></div>
-
-                        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-                            <button type="button" class="pt-btn ai" id="pt-autoBtn" onclick="PT.autoFill()">사진으로 자동 작성</button>
-                            <button type="button" class="pt-btn sub" onclick="PT.resetAll()">초기화</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="pt-sheets">
-                    <!-- 1페이지: 작업장 순회점검 일지 -->
-                    <div class="pt-sheet">
-                        <div class="pt-title">작업장 순회점검 일지</div>
-                        <div class="pt-law">(관련근거 : 산업안전보건법 제64조, 같은 법 시행규칙 제80조)</div>
-
-                        <table class="pt-table">
-                            <colgroup>
-                                <col style="width:12%"><col style="width:88%">
-                            </colgroup>
-                            <tr>
-                                <th>현 장 명</th>
-                                <td><input class="pt-cell" id="pt-o-site" oninput="PT.fromSheet('site',this.value)"></td>
-                            </tr>
-                            <tr>
-                                <th>점 검 자</th>
-                                <td><input class="pt-cell" id="pt-o-insp" oninput="PT.fromSheet('inspectors',this.value)"></td>
-                            </tr>
-                            <tr>
-                                <th>점검일자</th>
-                                <td><input class="pt-cell" id="pt-o-date" oninput="PT.fromSheet('dateText',this.value)"></td>
-                            </tr>
-                        </table>
-
-                        <table class="pt-table" style="margin-top:4mm">
-                            <colgroup>
-                                <col style="width:6%"><col style="width:11%"><col style="width:13%"><col style="width:25%"><col style="width:23%"><col style="width:9%"><col style="width:8%"><col style="width:5%">
-                            </colgroup>
-                            <thead>
-                                <tr>
-                                    <th style="height:24px">연번</th>
-                                    <th>시 간</th>
-                                    <th>업 체 명</th>
-                                    <th>지적사항</th>
-                                    <th>조치 및 개선사항</th>
-                                    <th>개선담당자</th>
-                                    <th>조치기한</th>
-                                    <th>조치확인</th>
-                                </tr>
-                            </thead>
-                            <tbody id="pt-rows"></tbody>
-                        </table>
-
-                        <table class="pt-table" style="margin-top:4mm">
-                            <colgroup><col style="width:10%"><col style="width:90%"></colgroup>
-                            <tr>
-                                <th style="line-height:1.5">특<br>기<br>사<br>항</th>
-                                <td style="padding:0"><textarea class="pt-ta" id="pt-special" rows="6" oninput="PT.save()"></textarea></td>
-                            </tr>
-                        </table>
-                    </div>
-
-                    <!-- 2페이지: 사진대지(2장) -->
-                    <div class="pt-sheet">
-                        <div style="font-size:10px;font-weight:700">첨부 1</div>
-                        <div style="text-align:center;font-size:17px;font-weight:800;margin:2mm 0 4mm">사진대지(지적 및 조치사항)</div>
-
-                        <div class="pt-photo-card">
-                            <table class="pt-table" style="border:0">
-                                <colgroup><col style="width:14%"><col style="width:46%"><col style="width:14%"><col style="width:26%"></colgroup>
-                                <tr>
-                                    <th>현 장 명</th>
-                                    <td><input class="pt-cell" id="pt-p0-site" readonly></td>
-                                    <th>점검일자</th>
-                                    <td><input class="pt-cell c" id="pt-p0-date" readonly></td>
-                                </tr>
-                                <tr>
-                                    <th>지적사항</th>
-                                    <td colspan="3"><input class="pt-cell" id="pt-p0-issue" oninput="PT.syncRowFromPhoto(0,'issue',this.value)"></td>
-                                </tr>
-                            </table>
-                            <div class="pt-photo-box" id="pt-box0" onclick="PT.pick(0)">
-                                <span class="pt-photo-empty">사진 1 칸 (클릭하여 사진 추가)</span>
-                            </div>
-                        </div>
-
-                        <div class="pt-photo-card">
-                            <table class="pt-table" style="border:0">
-                                <colgroup><col style="width:14%"><col style="width:46%"><col style="width:14%"><col style="width:26%"></colgroup>
-                                <tr>
-                                    <th>현 장 명</th>
-                                    <td><input class="pt-cell" id="pt-p1-site" readonly></td>
-                                    <th>조치일자</th>
-                                    <td><input class="pt-cell c" id="pt-p1-date" readonly></td>
-                                </tr>
-                                <tr>
-                                    <th>조치내용</th>
-                                    <td colspan="3"><input class="pt-cell" id="pt-p1-action" oninput="PT.syncRowFromPhoto(1,'action',this.value)"></td>
-                                </tr>
-                            </table>
-                            <div class="pt-photo-box" id="pt-box1" onclick="PT.pick(1)">
-                                <span class="pt-photo-empty">사진 2 칸 (클릭하여 사진 추가)</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <input type="file" id="single-file-input" accept="image/*" style="display:none" onchange="loadSinglePhoto(this.files[0])">
 
     <script>
@@ -1011,7 +949,7 @@
         var DOCUMENTS = [
             { id: 'd-01', category: 'daily', title: 'TBM일지', law: '건진법 시행령 제103조 · 산안법 제29조', desc: '사진(6장)과 인원수만 넣으면 교육일지와 사진대지가 A4 2장으로 출력됩니다.', checklist: ['교육일자 및 참석 인원 확인', '위험성평가 및 당일 공종 위험요인 전파', '개인보호구 착용 확인 및 현장 사진 6장 배치'] },
             { id: 'd-02', category: 'daily', title: '일일안전보건점검일지', law: '산업안전보건기준에 관한 규칙', desc: '현장 사진 1~2장을 올리면 건별로 조치 전·조치 후 내용을 세트로 작성하고, 엑셀 양식 그대로 일지와 사진대지로 출력합니다.', checklist: ['사진별 조치 전/조치 후 판단 확인', 'AI 추정(보라색) 내용이 실제와 일치하는지 확인', '출력인원·교육·선임현황 입력 후 출력'] },
-            { id: 'd-03', category: 'daily', title: '순회점검일지', law: '산업안전보건법 제64조', desc: '월요일·수요일·금요일에 순회점검을 실시하고 점검 결과 및 개선조치 사항을 기록합니다. (주 3회)', checklist: ['현장 주요 작업장 및 공종별 순회점검', '위험요인 및 지적사항 기록', '개선 담당자·조치기한 지정 및 완료 확인'] },
+            { id: 'd-03', category: 'daily', title: '순회점검일지', law: '산업안전보건법 제64조', desc: '사진 1~2장을 올리면 지적사항과 조치 및 개선사항을 한 쌍으로 작성해 순회점검일지와 사진대지(지적 및 조치사항) A4 2장으로 출력합니다. (월·수·금)', checklist: ['현장 주요 작업장 및 공종별 순회점검', '위험요인 및 지적사항 기록', '개선 담당자·조치기한 지정 및 완료 확인'] },
 
             { id: 'm-01', category: 'monthly', title: '월간 정기 안전보건교육 일지', law: '산업안전보건법 제29조', desc: '매월 정기적으로 실시하는 근로자 안전보건교육의 대상, 시간, 내용을 기록합니다.', checklist: ['월간 법정 교육시간 충족 여부', '교육 참석자 서명 및 사진 증빙', '법령·재해사례 교육 내용 반영'] },
             { id: 'm-02', category: 'monthly', title: '산업안전보건관리비 사용내역서', law: '건설업 산업안전보건관리비 계상 및 사용기준', desc: '월별 산업안전보건관리비 집행 항목과 증빙서류를 정산·관리합니다.', checklist: ['항목별 사용금액 및 증빙 영수증 대조', '목적 외 사용 항목 여부 검토', '누계 집행률 및 잔액 확인'] },
@@ -1215,8 +1153,7 @@
                             items.map(function(doc) {
                                 var isChecked = checkedIds.includes(doc.id);
                                 var isTbmAuto = doc.id === "d-01";
-                                var isDaily = doc.id === "d-02";
-                                var isPatrol = doc.id === "d-03";
+                                var isDaily = doc.id === "d-02"; var isPatrol = doc.id === "d-03";
                                 return (
                                     '<div class="bg-white rounded-2xl border ' + (isChecked ? 'border-brand-300 bg-brand-50/20' : 'border-slate-200') + ' p-5 shadow-sm hover:border-brand-400 transition-all flex flex-col justify-between">' +
                                         '<div>' +
@@ -1235,11 +1172,11 @@
                                         '<div class="flex items-center gap-2 pt-3 border-t border-slate-100">' +
                                             (isTbmAuto
                                                 ? '<button type="button" onclick="openTbmAutoModal()" class="flex-1 py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold transition-colors">사진 넣고 자동작성</button>'
-                                                : isDaily ? '<button type="button" onclick="openDailyModal()" class="flex-1 py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold transition-colors">사진 넣고 자동작성</button>'
                                                 : isPatrol ? '<button type="button" onclick="openPatrolModal()" class="flex-1 py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold transition-colors">사진 넣고 자동작성</button>'
+                                                : isDaily ? '<button type="button" onclick="openDailyModal()" class="flex-1 py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold transition-colors">사진 넣고 자동작성</button>'
                                                 : '<button type="button" onclick="openDocModal(\'' + doc.id + '\')" class="flex-1 py-2 px-3 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs sm:text-sm font-semibold transition-colors">항목 보기</button>'
                                             ) +
-                                            ((isTbmAuto || isDaily || isPatrol) ? '<button type="button" onclick="' + (isDaily ? 'openDailyModal()' : isPatrol ? 'openPatrolModal()' : 'openTbmAutoModal()') + '" class="py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium">인쇄하기</button>' : '<button type="button" disabled class="py-2 px-3 rounded-xl border border-slate-100 bg-slate-50 text-slate-400 text-xs sm:text-sm font-medium cursor-not-allowed">양식 준비중</button>') +
+                                            ((isTbmAuto || isDaily || isPatrol) ? '<button type="button" onclick="' + (isPatrol ? 'openPatrolModal()' : isDaily ? 'openDailyModal()' : 'openTbmAutoModal()') + '" class="py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium">인쇄하기</button>' : '<button type="button" disabled class="py-2 px-3 rounded-xl border border-slate-100 bg-slate-50 text-slate-400 text-xs sm:text-sm font-medium cursor-not-allowed">양식 준비중</button>') +
                                         '</div>' +
                                     '</div>'
                                 );
@@ -1704,290 +1641,272 @@
             };
             window.DL = { onField: onField, fmtGoal: fmtGoal, pick: pick, setPhoto: setPhoto, addPhotos: addPhotos, removePhoto: removePhoto, cin: cin, setStage: setStage, runAI: runAI, recomposeForce: recomposeForce, nextDay: nextDay };
         })();
-    
-        /* =====================================================================
-           순회점검일지 자동완성 모듈
-           ===================================================================== */
-        (function () {
-            var PT_KEY = "safetybuild_patrol_v1";
-            var ptInited = false, ptSlot = 0;
-            var ptItems = [
-                { img: null, hint: "", company: "삼정토건", time: "09-10시", issue: "", action: "", manager: "", due: "", check: "조치확인" },
-                { img: null, hint: "", company: "화신공영", time: "13-15시", issue: "", action: "", manager: "", due: "", check: "조치확인" }
-            ];
-            var extraRows = [3, 4, 5, 6, 7].map(function (n) {
-                return { no: n, time: "", company: "", issue: "", action: "", manager: "", due: "", check: "" };
-            });
-
-            function $(id) { return document.getElementById(id); }
-            function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-            function fmtKoreanDate(iso) {
-                if (!iso) return "";
-                var p = iso.split("-");
-                return p.length === 3 ? (p[0] + "년 " + (+p[1]) + "월 " + (+p[2]) + "일") : iso;
-            }
-
-            function buildRows() {
-                var html = "";
-                [0, 1].forEach(function (idx) {
-                    var it = ptItems[idx];
-                    html += '<tr>' +
-                        '<td style="text-align:center;font-weight:700">' + (idx + 1) + '</td>' +
-                        '<td><input class="pt-cell c" value="' + esc(it.time) + '" oninput="PT.editItem(' + idx + ',\'time\',this.value)"></td>' +
-                        '<td><input class="pt-cell c" value="' + esc(it.company) + '" oninput="PT.editItem(' + idx + ',\'company\',this.value)"></td>' +
-                        '<td><input class="pt-cell" value="' + esc(it.issue) + '" oninput="PT.editItem(' + idx + ',\'issue\',this.value)"></td>' +
-                        '<td><input class="pt-cell" value="' + esc(it.action) + '" oninput="PT.editItem(' + idx + ',\'action\',this.value)"></td>' +
-                        '<td><input class="pt-cell c" value="' + esc(it.manager) + '" oninput="PT.editItem(' + idx + ',\'manager\',this.value)"></td>' +
-                        '<td><input class="pt-cell c" value="' + esc(it.due) + '" oninput="PT.editItem(' + idx + ',\'due\',this.value)"></td>' +
-                        '<td><input class="pt-cell c" value="' + esc(it.check) + '" oninput="PT.editItem(' + idx + ',\'check\',this.value)"></td>' +
-                    '</tr>';
-                });
-                extraRows.forEach(function (r, rIdx) {
-                    html += '<tr>' +
-                        '<td style="text-align:center">' + r.no + '</td>' +
-                        '<td><input class="pt-cell c" value="' + esc(r.time) + '" oninput="PT.editExtra(' + rIdx + ',\'time\',this.value)"></td>' +
-                        '<td><input class="pt-cell c" value="' + esc(r.company) + '" oninput="PT.editExtra(' + rIdx + ',\'company\',this.value)"></td>' +
-                        '<td><input class="pt-cell" value="' + esc(r.issue) + '" oninput="PT.editExtra(' + rIdx + ',\'issue\',this.value)"></td>' +
-                        '<td><input class="pt-cell" value="' + esc(r.action) + '" oninput="PT.editExtra(' + rIdx + ',\'action\',this.value)"></td>' +
-                        '<td><input class="pt-cell c" value="' + esc(r.manager) + '" oninput="PT.editExtra(' + rIdx + ',\'manager\',this.value)"></td>' +
-                        '<td><input class="pt-cell c" value="' + esc(r.due) + '" oninput="PT.editExtra(' + rIdx + ',\'due\',this.value)"></td>' +
-                        '<td><input class="pt-cell c" value="' + esc(r.check) + '" oninput="PT.editExtra(' + rIdx + ',\'check\',this.value)"></td>' +
-                    '</tr>';
-                });
-                $("pt-rows").innerHTML = html;
-            }
-
-            function renderSlots() {
-                var h = "";
-                ptItems.forEach(function (it, i) {
-                    h += '<div class="pt-slot">' +
-                        '<div style="font-size:12px;font-weight:800;color:#1e3a8a;margin-bottom:6px">사진 ' + (i + 1) + ' (' + (i === 0 ? '지적/현황 사진' : '조치/개선 사진') + ')</div>' +
-                        '<div class="pt-slot-top">' +
-                            '<div class="pt-thumb" style="' + (it.img ? 'background-image:url(' + it.img + ')' : '') + '" onclick="PT.pick(' + i + ')">' +
-                                (it.img ? '<button type="button" class="x" onclick="PT.removePhoto(' + i + ',event)">×</button>' : '사진 추가') +
-                            '</div>' +
-                            '<div>' +
-                                '<label class="f">업체명</label><input type="text" value="' + esc(it.company) + '" oninput="PT.editItem(' + i + ',\'company\',this.value)">' +
-                                '<label class="f">현장/작업 메모 (선택)</label><input type="text" placeholder="예: 개구부 난간, 자재 적재" value="' + esc(it.hint) + '" oninput="PT.editItem(' + i + ',\'hint\',this.value)">' +
-                            '</div>' +
-                        '</div>' +
-                        '<label class="f">지적사항</label><input type="text" value="' + esc(it.issue) + '" oninput="PT.editItem(' + i + ',\'issue\',this.value)">' +
-                        '<label class="f">조치 및 개선사항</label><input type="text" value="' + esc(it.action) + '" oninput="PT.editItem(' + i + ',\'action\',this.value)">' +
-                    '</div>';
-                });
-                $("pt-slots").innerHTML = h;
-            }
-
-            function renderPhotoBoxes() {
-                [0, 1].forEach(function (i) {
-                    var box = $("pt-box" + i);
-                    var img = ptItems[i].img;
-                    box.style.backgroundImage = img ? "url(" + img + ")" : "none";
-                    box.querySelector(".pt-photo-empty").style.display = img ? "none" : "block";
-                });
-            }
-
-            function sync(skipRebuild) {
-                var site = $("pt-site").value;
-                var insp = $("pt-inspectors").value;
-                var dText = fmtKoreanDate($("pt-date").value);
-                $("pt-o-site").value = site;
-                $("pt-o-insp").value = insp;
-                $("pt-o-date").value = dText;
-                $("pt-p0-site").value = site;
-                $("pt-p1-site").value = site;
-                $("pt-p0-date").value = dText;
-                $("pt-p1-date").value = dText;
-                $("pt-p0-issue").value = ptItems[0].issue;
-                $("pt-p1-action").value = ptItems[1].action || ptItems[0].action;
-                if (!skipRebuild) buildRows();
-                renderPhotoBoxes();
-                save();
-            }
-
-            function fromSheet(field, val) {
-                if (field === "site") $("pt-site").value = val;
-                if (field === "inspectors") $("pt-inspectors").value = val;
-                if (field === "dateText") $("pt-o-date").value = val;
-                sync(true);
-            }
-
-            function editItem(idx, key, val) {
-                ptItems[idx][key] = val;
-                if (key === "company" || key === "time" || key === "issue" || key === "action") {
-                    sync(false);
-                    if (key === "issue" || key === "action") renderSlots();
-                } else {
-                    save();
-                }
-            }
-
-            function editExtra(rIdx, key, val) {
-                extraRows[rIdx][key] = val;
-                save();
-            }
-
-            function syncRowFromPhoto(idx, field, val) {
-                if (field === "issue") ptItems[idx].issue = val;
-                if (field === "action") ptItems[idx].action = val;
-                buildRows();
-                renderSlots();
-                save();
-            }
-
-            function readFile(file) {
-                return new Promise(function (resolve, reject) {
-                    var fr = new FileReader();
-                    fr.onload = function () { resolve(fr.result); };
-                    fr.onerror = reject;
-                    fr.readAsDataURL(file);
-                });
-            }
-
-            function draftFromHint(hint, idx) {
-                var h = (hint || "").trim();
-                if (idx === 0) {
-                    return {
-                        issue: h ? (h + " 작업구간 안전조치 미흡 우려") : "작업구간 안전난간 및 통로 정리정돈 상태 점검 필요",
-                        action: h ? (h + " 현장 안전조치 및 위험요인 제거 완료") : "안전시설 보완 및 작업자 주의사항 전파 완료"
-                    };
-                }
-                return {
-                    issue: h ? (h + " 자재·장비 주변 동선 혼잡 우려") : "자재 적치 및 장비 이동구간 충돌·전도 위험 점검 필요",
-                    action: h ? (h + " 조치 완료 및 안전상태 유지 확인") : "조치 완료 및 현장 순회점검 이상 없음 확인"
-                };
-            }
-
-            async function autoFill() {
-                var hasImg = ptItems.some(function (x) { return !!x.img; });
-                if (!hasImg) { alert("먼저 사진 1장 이상을 넣어주세요."); return; }
-                var btn = $("pt-autoBtn");
-                btn.disabled = true;
-                btn.textContent = "자동 작성 중...";
-                try {
-                    var payloadPhotos = ptItems.map(function (it, i) {
-                        return it.img ? { image: it.img, hint: it.hint, place: it.company, index: i + 1 } : null;
-                    }).filter(Boolean);
-
-                    var res = await fetch("/api/analyze", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ mode: "patrol", photos: payloadPhotos })
-                    });
-                    if (res.ok) {
-                        var data = await res.json();
-                        (data.cases || []).forEach(function (c, i) {
-                            if (!ptItems[i]) return;
-                            if (c.before && !ptItems[i].issue) ptItems[i].issue = c.before;
-                            if (c.after && !ptItems[i].action) ptItems[i].action = c.after;
-                            if (c.place && !ptItems[i].company) ptItems[i].company = c.place;
-                        });
-                    }
-                } catch (e) {}
-
-                ptItems.forEach(function (it, i) {
-                    if (!it.img) return;
-                    var fb = draftFromHint(it.hint, i);
-                    if (!it.issue.trim()) it.issue = fb.issue;
-                    if (!it.action.trim()) it.action = fb.action;
-                    if (!it.due.trim()) it.due = $("pt-date").value.slice(5);
-                });
-
-                renderSlots();
-                sync(false);
-                btn.disabled = false;
-                btn.textContent = "사진으로 자동 작성";
-            }
-
-            function pick(i) { ptSlot = i; $("pt-one").click(); }
-            async function setOne(file) {
-                if (!file) return;
-                ptItems[ptSlot].img = await readFile(file);
-                await autoFill();
-            }
-            async function addPhotos(files) {
-                var list = Array.prototype.slice.call(files || []).filter(function (f) { return /^image\//.test(f.type); });
-                for (var k = 0; k < list.length && k < 2; k++) {
-                    ptItems[k].img = await readFile(list[k]);
-                }
-                renderSlots();
-                renderPhotoBoxes();
-                if (list.length > 0) await autoFill();
-            }
-            function removePhoto(i, ev) {
-                ev.stopPropagation();
-                ptItems[i].img = null;
-                renderSlots();
-                renderPhotoBoxes();
-                save();
-            }
-
-            function save() {
-                try {
-                    localStorage.setItem(PT_KEY, JSON.stringify({
-                        date: $("pt-date").value,
-                        time: $("pt-time").value,
-                        site: $("pt-site").value,
-                        inspectors: $("pt-inspectors").value,
-                        special: $("pt-special").value,
-                        items: ptItems.map(function (x) { return { hint: x.hint, company: x.company, time: x.time, issue: x.issue, action: x.action, manager: x.manager, due: x.due, check: x.check }; }),
-                        extraRows: extraRows
-                    }));
-                } catch (e) {}
-            }
-
-            function resetAll() {
-                localStorage.removeItem(PT_KEY);
-                ptItems = [
-                    { img: null, hint: "", company: "삼정토건", time: "09-10시", issue: "", action: "", manager: "", due: "", check: "조치확인" },
-                    { img: null, hint: "", company: "화신공영", time: "13-15시", issue: "", action: "", manager: "", due: "", check: "조치확인" }
-                ];
-                extraRows = [3, 4, 5, 6, 7].map(function (n) { return { no: n, time: "", company: "", issue: "", action: "", manager: "", due: "", check: "" }; });
-                $("pt-special").value = "";
-                renderSlots();
-                sync(false);
-            }
-
-            function initPatrol() {
-                var now = new Date();
-                $("pt-date").value = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
-                try {
-                    var saved = JSON.parse(localStorage.getItem(PT_KEY) || "null");
-                    if (saved) {
-                        if (saved.date) $("pt-date").value = saved.date;
-                        if (saved.time) $("pt-time").value = saved.time;
-                        if (saved.site) $("pt-site").value = saved.site;
-                        if (saved.inspectors) $("pt-inspectors").value = saved.inspectors;
-                        if (saved.special) $("pt-special").value = saved.special;
-                        if (Array.isArray(saved.items)) {
-                            saved.items.forEach(function (s, i) { if (ptItems[i]) Object.assign(ptItems[i], s); });
-                        }
-                        if (Array.isArray(saved.extraRows)) extraRows = saved.extraRows;
-                    }
-                } catch (e) {}
-                renderSlots();
-                sync(false);
-                var drop = $("pt-drop");
-                drop.addEventListener("dragover", function (e) { e.preventDefault(); drop.classList.add("over"); });
-                drop.addEventListener("dragleave", function () { drop.classList.remove("over"); });
-                drop.addEventListener("drop", function (e) { e.preventDefault(); drop.classList.remove("over"); addPhotos(e.dataTransfer.files); });
-                ptInited = true;
-            }
-
-            window.openPatrolModal = function () {
-                if (!ptInited) initPatrol();
-                $("patrol-modal").classList.add("open");
-                document.body.classList.add("pt-open");
-                document.body.style.overflow = "hidden";
-            };
-            window.closePatrolModal = function () {
-                $("patrol-modal").classList.remove("open");
-                document.body.classList.remove("pt-open");
-                document.body.style.overflow = "";
-            };
-            window.PT = { sync: sync, fromSheet: fromSheet, editItem: editItem, editExtra: editExtra, syncRowFromPhoto: syncRowFromPhoto, pick: pick, setOne: setOne, addPhotos: addPhotos, removePhoto: removePhoto, autoFill: autoFill, resetAll: resetAll, save: save };
-        })();
-
     </script>
+<script>
+(function () {
+    "use strict";
+    var ANALYZE_URL = "/api/patrol";
+    var MAX_SIDE = 1280;
+    var DRAFT_KEY = "safetybuild_patrol_v1";
+    var SITE = "청주 농수산물도매시장 시설현대화사업 건축공사";
+    // 7개월(2026-05~11) 순회점검일지 176행에서 뽑은 업체 → 개선담당자 (최근·자주 나온 순)
+    var VENDORS = {
+                "라인건설": ["정수영", "전성용"],
+                "부창건업": ["윤병철"],
+                "삼정토건": ["하갑수", "김지윤", "이재현"],
+                "신현건설": ["송준철", "안의성", "정수영", "장진근"],
+                "영진미방": ["노원영", "이용헌"],
+                "화신공영": ["최강호", "백승제", "최동준", "정수영"],
+                "성지제강": ["김영수", "신호선"],
+                "대양엔지니어링": ["오승우"],
+                "티알피건설": ["홍희식"],
+                "삼화건설": ["남기억"],
+                "현광건업": ["홍태경", "정수영"],
+                "대한유리": ["박화성"],
+                "관급자재": ["담당소장", "정수영"],
+                "이삭": ["박명수"],
+                "진보산업": ["김진"],
+                "선린건설": ["백승제"],
+                "빛가람조경": ["홍태원"]
+            };
+    var TIMES = ["09-10시", "13-15시"];
+    var root, inited = false, saveT = null;
+    var P = [null, null];      // {url, state:"auto|hazard|fixed", place, res:{state,reason,issueTag,actionTag}}
+    var pickSlot = -1, MAN = {};
+
+    function $(id) { return document.getElementById(id); }
+    function toast(m) { var t = $("pt-toast"); t.textContent = m; t.style.display = "block"; clearTimeout(t._t); t._t = setTimeout(function () { t.style.display = "none"; }, 4200); }
+    function field(k) { return root.querySelector('[data-k="' + k + '"]'); }
+    function setF(k, v) { var e = field(k); if (e) e.value = v; }
+    function getF(k) { var e = field(k); return e ? e.value : ""; }
+
+    function inspectorFor(ds) {
+        if (!ds) return "";
+        if (ds < "2026-07-01") return "현장소장 노경준(인)";
+        var wr = ds < "2026-10-07" ? "박원철" : "김낙경";
+        return "현장소장 노경준(인), 공사차장 전성용(인), 안전관리자 정수영(인), 근로자대표 " + wr + "(인)";
+    }
+    function dateKo(ds) {
+        if (!ds) return "";
+        var p = ds.split("-").map(Number), d = new Date(p[0], p[1] - 1, p[2]);
+        return p[0] + "年 " + p[1] + "月 " + p[2] + "日 " + "일월화수목금토"[d.getDay()] + "요일";
+    }
+    function dateKo2(ds) { if (!ds) return ""; var p = ds.split("-").map(Number); return p[0] + "년 " + p[1] + "월 " + p[2] + "일"; }
+    function dateKoFull(ds) { if (!ds) return ""; var p = ds.split("-").map(Number), d = new Date(p[0], p[1] - 1, p[2]); return p[0] + "년 " + p[1] + "월 " + p[2] + "일 " + "일월화수목금토"[d.getDay()] + "요일"; }
+    function md(ds) { if (!ds) return ""; var p = ds.split("-").map(Number); return p[1] + "/" + p[2]; }
+    function today() { var n = new Date(); return n.getFullYear() + "-" + ("0" + (n.getMonth() + 1)).slice(-2) + "-" + ("0" + n.getDate()).slice(-2); }
+
+    // 자동값: 사용자가 직접 고친 칸(MAN)은 건드리지 않는다
+    function autoFill() {
+        var ds = $("pt-date").value;
+        if (!MAN.site) setF("site", SITE);
+        if (!MAN.inspector) setF("inspector", inspectorFor(ds));
+        for (var i = 0; i < 2; i++) {
+            if (!MAN["r" + i + "_time"]) setF("r" + i + "_time", TIMES[i]);
+            if (!MAN["r" + i + "_due"]) setF("r" + i + "_due", md(ds));
+            if (!MAN["r" + i + "_conf"]) setF("r" + i + "_conf", "조치확인");
+        }
+    }
+    function renderStatic() {
+        var ds = $("pt-date").value;
+        $("pt-dateTxt").textContent = dateKoFull(ds);
+        [].forEach.call(root.querySelectorAll(".pdate"), function (e) { e.textContent = dateKo2(ds); });
+        for (var i = 0; i < 2; i++) {
+            $("pt-cap" + i).textContent = getF("r" + i + "_action");
+            var box = $("pt-box" + i);
+            box.style.backgroundImage = P[i] ? "url(" + P[i].url + ")" : "none";
+            var em = box.querySelector(".pt-empty"); if (em) em.style.display = P[i] ? "none" : "";
+        }
+        var dl = $("pt-vendors"); if (!dl.children.length) dl.innerHTML = Object.keys(VENDORS).map(function (v) { return '<option value="' + v + '">'; }).join("");
+        for (var j = 0; j < 7; j++) {
+            var v = getF("r" + j + "_vendor").trim(), l = VENDORS[v] || [];
+            $("pt-mg" + j).innerHTML = l.map(function (m) { return '<option value="' + m + '">'; }).join("");
+        }
+        for (var c = 0; c < 2; c++) {
+            var cv = $("pt-cv" + c), cm = $("pt-cm" + c);
+            if (cv && document.activeElement !== cv) cv.value = getF("r" + c + "_vendor");
+            if (cm && document.activeElement !== cm) cm.value = getF("r" + c + "_mgr");
+        }
+        checkOverflow();
+    }
+    function checkOverflow() {
+        // 지적사항·조치 칸은 위아래 가운데 정렬(줄 수에 맞춰 위 여백 계산)
+        [].forEach.call(root.querySelectorAll(".dl-sheet textarea.ctr"), function (t) {
+            t.style.paddingTop = "0px"; t.style.paddingBottom = "0px";
+            var H = t.clientHeight; if (!H) return;
+            t.style.height = "1px"; var sh = t.scrollHeight; t.style.height = ""; var lh = parseFloat(getComputedStyle(t).lineHeight) || 15;
+            var lines = Math.max(1, Math.round(sh / lh)), pad = Math.max(0, (H - lines * lh) / 2);
+            t.style.paddingTop = pad + "px";
+        });
+        [].forEach.call(root.querySelectorAll(".dl-sheet textarea.c"), function (t) { t.classList.toggle("over", t.scrollHeight > t.clientHeight + 2 && t.clientHeight > 0); });
+    }
+    function onField(el) {
+        var k = el.getAttribute("data-k");
+        MAN[k] = true;
+        if (/_(issue|action)$/.test(k)) el.classList.remove("ai-on");
+        renderStatic(); saveDraft();
+    }
+    function onDate() {
+        // 날짜가 바뀌면 자동값이 따라간다(직접 고친 칸 제외)
+        autoFill(); renderStatic(); saveDraft();
+    }
+    function onVendor(i) {
+        var v = getF("r" + i + "_vendor").trim(), l = VENDORS[v];
+        if (l && l.length && !MAN["r" + i + "_mgr"]) setF("r" + i + "_mgr", l[0]);
+        renderStatic(); saveDraft();
+    }
+
+    // ---- 사진 ----
+    function readFile(f) {
+        return new Promise(function (res, rej) {
+            var fr = new FileReader();
+            fr.onload = function () {
+                var im = new Image();
+                im.onload = function () {
+                    var s = Math.min(1, MAX_SIDE / Math.max(im.width, im.height)), c = document.createElement("canvas");
+                    c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+                    c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+                    res(c.toDataURL("image/jpeg", 0.82));
+                };
+                im.onerror = function () { rej(new Error("이미지를 열 수 없습니다")); };
+                im.src = fr.result;
+            };
+            fr.onerror = function () { rej(new Error("파일을 읽을 수 없습니다")); };
+            fr.readAsDataURL(f);
+        });
+    }
+    function newP(url) { return { url: url, state: "auto", place: "", res: null }; }
+    function addPhotos(files) {
+        var arr = [].slice.call(files || []).filter(function (f) { return /^image\//.test(f.type); });
+        if (!arr.length) return;
+        var slots = [0, 1].filter(function (i) { return !P[i]; });
+        if (arr.length > slots.length) toast("사진은 최대 2장입니다. 빈 칸 수만큼만 넣었습니다.");
+        arr = arr.slice(0, slots.length);
+        Promise.all(arr.map(readFile)).then(function (urls) {
+            urls.forEach(function (u, n) { P[slots[n]] = newP(u); });
+            renderStatic(); renderCases(); autoRun();
+        }).catch(function (e) { toast(e.message); });
+    }
+    function pick(i) { pickSlot = i; $("pt-one").click(); }
+    function setPhoto(f) {
+        if (!f || pickSlot < 0) return;
+        var i = pickSlot;
+        readFile(f).then(function (u) { P[i] = newP(u); renderStatic(); renderCases(); autoRun(); }).catch(function (e) { toast(e.message); });
+    }
+    function cardF(i, s, v) { var k = "r" + i + "_" + s; setF(k, v); MAN[k] = true; renderStatic(); saveDraft(); }
+    function resetAll() {
+        if (!confirm("입력한 내용과 사진을 모두 지울까요?")) return;
+        try { localStorage.removeItem(DRAFT_KEY); } catch (e) { }
+        P = [null, null]; MAN = {};
+        [].forEach.call(root.querySelectorAll("[data-k]"), function (e) { e.value = ""; e.classList.remove("ai-on"); });
+        $("pt-date").value = today(); autoFill(); renderStatic(); renderCases();
+    }
+    function autoRun() { if ($("pt-auto") && $("pt-auto").checked && location.protocol !== "file:") runAI(); }
+    function removePhoto(i) { P[i] = null; renderStatic(); renderCases(); }
+    function setState(i, s) { if (P[i]) { P[i].state = s; renderCases(); } }
+    function setPlace(i, v) { if (P[i]) P[i].place = v; }
+
+    function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+    function renderCases() {
+        var h = "";
+        for (var i = 0; i < 2; i++) {
+            var p = P[i]; if (!p) continue;
+            var r = p.res, tag = "";
+            if (r) {
+                var st = r.state === "hazard" ? "위험 상태로 판단" : r.state === "fixed" ? "조치 완료 상태로 판단" : "판단 불확실";
+                tag = '<div class="dl-reason"><b>' + st + '</b> — ' + esc(r.reason || "") +
+                    (r.state === "hazard" ? '<br><span class="dl-tag fact">지적사항: 사진에서 확인</span><span class="dl-tag infer">조치: AI 제안</span>' :
+                        r.state === "fixed" ? '<br><span class="dl-tag infer">지적사항: AI 추정</span><span class="dl-tag fact">조치: 사진에서 확인</span>' :
+                            '<br>위 버튼에서 사진 상태를 골라 다시 작성하세요.') + '</div>';
+            }
+            var sb = function (v, t) { return '<button type="button" class="' + (p.state === v ? (v === "fixed" ? "on-after" : "on-before") : "") + '" onclick="PT.setState(' + i + ",'" + v + "')\"" + '>' + t + '</button>'; };
+            h += '<div class="dl-cs"><div class="dl-cs-h"><span>' + (i + 1) + '번 건 (' + (i === 0 ? "지적사항" : "조치내용") + ' 사진란)</span>' +
+                '<span class="dl-seg">' + sb("auto", "자동판단").replace('class=""', 'style=""') + sb("hazard", "위험 상태") + sb("fixed", "조치 완료") + '</span></div>' +
+                '<div class="dl-cs-top" style="grid-template-columns:108px 1fr"><div class="dl-thumb" style="background-image:url(' + p.url + ')" onclick="PT.pick(' + i + ')"><button type="button" class="x" onclick="event.stopPropagation();PT.removePhoto(' + i + ')">×</button></div>' +
+                '<div><label class="f" style="margin-top:0">업체명</label><input type="text" id="pt-cv' + i + '" list="pt-vendors" value="' + esc(getF("r" + i + "_vendor")) + '" oninput="PT.cardF(' + i + ',\'vendor\',this.value)" onchange="PT.onVendor(' + i + ')"><label class="f">개선담당자</label><input type="text" id="pt-cm' + i + '" list="pt-mg' + i + '" value="' + esc(getF("r" + i + "_mgr")) + '" oninput="PT.cardF(' + i + ',\'mgr\',this.value)"><label class="f">장소 힌트(선택)</label><input type="text" value="' + esc(p.place) + '" placeholder="예) 관리동 2층 계단실" oninput="PT.setPlace(' + i + ',this.value)"></div></div>' + tag + '</div>';
+        }
+        $("pt-cases").innerHTML = h;
+    }
+    function rowsBy(i) { return { issue: "r" + i + "_issue", action: "r" + i + "_action" }; }
+    function put(k, v, ai, over) {
+        var e = field(k); if (!e) return;
+        if (MAN[k] && !over) return;
+        e.value = v; if (over) MAN[k] = false;
+        e.classList.toggle("ai-on", !!(ai && v));
+    }
+    function runAI() {
+        var idx = [0, 1].filter(function (i) { return P[i]; });
+        if (!idx.length) { toast("먼저 사진을 넣어 주세요."); return; }
+        if (location.protocol === "file:") { toast("서버 주소(http://localhost:3000)로 열어야 AI가 동작합니다. 파일을 직접 연 상태입니다."); return; }
+        var btn = $("pt-aiBtn"); btn.disabled = true; btn.textContent = "작성 중…";
+        var over = $("pt-overwrite").checked;
+        fetch(ANALYZE_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ photos: idx.map(function (i) { return { image: P[i].url, forceState: P[i].state === "auto" ? undefined : P[i].state, place: P[i].place || undefined }; }) }) })
+            .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || ("HTTP " + r.status)); return j; }); })
+            .then(function (j) {
+                (j.cases || []).forEach(function (c) {
+                    var i = idx[(c.photo || 1) - 1]; if (i === undefined) return;
+                    P[i].res = { state: c.state, reason: c.stateReason };
+                    if (c.state === "unclear") return;
+                    put("r" + i + "_issue", c.issue, true, over);
+                    put("r" + i + "_action", c.action, true, over);
+                });
+                renderStatic(); renderCases(); saveDraft();
+                var un = (j.cases || []).filter(function (c) { return c.state === "unclear"; }).length;
+                toast(un ? "사진 " + un + "장은 상태가 불확실해 비워 두었습니다. '위험 상태/조치 완료'를 골라 다시 눌러 주세요." : "작성했습니다. 보라색 칸은 AI 작성이니 확인 후 고쳐 주세요. 업체·담당자는 직접 선택하세요.");
+            })
+            .catch(function (e) { toast("AI 오류: " + e.message); })
+            .then(function () { btn.disabled = false; btn.textContent = "사진으로 지적·조치 작성"; });
+    }
+    function nextDay() {
+        var ds = $("pt-date").value || today(), p = ds.split("-").map(Number), d = new Date(p[0], p[1] - 1, p[2]);
+        do { d.setDate(d.getDate() + 1); } while ([1, 3, 5].indexOf(d.getDay()) < 0);
+        $("pt-date").value = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+        P = [null, null];
+        for (var i = 0; i < 7; i++) ["vendor", "mgr", "issue", "action", "time", "due", "conf"].forEach(function (s) { var k = "r" + i + "_" + s; setF(k, ""); MAN[k] = false; var e = field(k); if (e) e.classList.remove("ai-on"); });
+        setF("special", "");
+        autoFill(); renderStatic(); renderCases(); saveDraft();
+        toast("다음 점검일로 넘겼습니다. 점검자·기한은 날짜에 맞춰 자동 변경됩니다.");
+    }
+    function saveDraft() {
+        clearTimeout(saveT);
+        saveT = setTimeout(function () {
+            try {
+                var o = { date: $("pt-date").value, man: MAN, f: {} };
+                [].forEach.call(root.querySelectorAll("[data-k]"), function (e) { o.f[e.getAttribute("data-k")] = e.value; });
+                localStorage.setItem(DRAFT_KEY, JSON.stringify(o));
+            } catch (e) { }
+        }, 300);
+    }
+    function loadDraft() {
+        try {
+            var o = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+            if (!o) return false;
+            $("pt-date").value = o.date || today(); MAN = o.man || {};
+            Object.keys(o.f || {}).forEach(function (k) { setF(k, o.f[k]); });
+            return true;
+        } catch (e) { return false; }
+    }
+    function init() {
+        root = $("patrol-modal");
+        $("pt-date").value = today();
+        loadDraft(); autoFill(); renderStatic(); renderCases();
+        var d = $("pt-drop");
+        d.addEventListener("dragover", function (e) { e.preventDefault(); d.classList.add("over"); });
+        d.addEventListener("dragleave", function () { d.classList.remove("over"); });
+        d.addEventListener("drop", function (e) { e.preventDefault(); d.classList.remove("over"); addPhotos(e.dataTransfer.files); });
+        inited = true;
+    }
+    window.openPatrolModal = function () {
+        if (!inited) init();
+        root.classList.add("open"); document.body.classList.add("pt-open"); document.body.style.overflow = "hidden";
+        root.scrollTop = 0; renderStatic();
+    };
+    window.closePatrolModal = function () {
+        root.classList.remove("open"); document.body.classList.remove("pt-open"); document.body.style.overflow = "";
+    };
+    window.PT = { onField: onField, onDate: onDate, onVendor: onVendor, addPhotos: addPhotos, pick: pick, setPhoto: setPhoto, removePhoto: removePhoto, setState: setState, setPlace: setPlace, runAI: runAI, nextDay: nextDay, cardF: cardF, resetAll: resetAll };
+})();
+
+</script>
 </body>
 </html>
