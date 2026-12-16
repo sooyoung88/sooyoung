@@ -387,6 +387,73 @@
 #patrol-modal .dl-sheet .foot { bottom:7mm; }
 @media print { #patrol-modal .pt-empty { display:none !important; } body.pt-open #daily-modal, body.pt-open #tbm-auto-modal { display:none !important; } }
 
+/* ===== 특별 안전보건교육 모달 ===== */
+        #special-modal { display:none; position:fixed; inset:0; z-index:60; background:rgba(15,23,42,.65); overflow:auto; }
+        #special-modal.open { display:block; }
+        @media (max-width:1250px){ #special-modal .dl-body { grid-template-columns:1fr; } }
+#special-modal .dl-card { background:#e8edf3; max-width:1320px; margin:14px auto; border-radius:16px; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,.35); font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif; color:#111; }#special-modal .dl-bar { background:#1e3a8a; color:#fff; padding:12px 18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }#special-modal .dl-bar h3 { margin:0; font-size:16px; font-weight:700; }#special-modal .dl-bar p { margin:2px 0 0; font-size:12px; color:#bfdbfe; }#special-modal .dl-body { display:grid; grid-template-columns:420px 1fr; gap:16px; padding:16px; align-items:start; }
+@media (max-width:1250px){#special-modal .dl-body { grid-template-columns:1fr; } }#special-modal .dl-side { min-width:0; }#special-modal .dl-panel { background:#fff; border-radius:12px; padding:14px 16px; box-shadow:0 1px 3px rgba(0,0,0,.12); margin-bottom:12px; }#special-modal .dl-panel h4 { margin:0 0 8px; font-size:14.5px; font-weight:700; color:#1e3a8a; }#special-modal .dl-panel label.f { display:block; font-size:11px; font-weight:700; color:#4a5a6a; margin:8px 0 2px; }#special-modal .dl-panel input[type=text], #special-modal .dl-panel input[type=date], #special-modal .dl-panel textarea { width:100%; padding:7px 8px; border:1px solid #b9c4d0; border-radius:8px; font-size:13px; font-family:inherit; background:#fff; color:#111; }#special-modal .dl-panel textarea { resize:vertical; line-height:1.45; }#special-modal .dl-g2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }#special-modal .dl-btn { padding:9px 13px; border-radius:9px; border:0; font-weight:700; font-size:13px; background:#2563eb; color:#fff; cursor:pointer; font-family:inherit; }#special-modal .dl-btn.sub { background:#e6edf5; color:#1e3a8a; }#special-modal .dl-btn.ai { background:#7a4fd6; }#special-modal .dl-btn.white { background:#38bdf8; color:#082f49; }#special-modal .dl-btn.ghost { background:rgba(255,255,255,.14); color:#fff; }#special-modal .dl-btn:disabled { opacity:.5; cursor:wait; }#special-modal .dl-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center; }#special-modal .dl-hint { font-size:11.5px; color:#5d6b7a; line-height:1.55; margin:6px 0 0; }#special-modal .dl-warn { font-size:11.5px; color:#8a4b00; background:#fff4e0; border:1px solid #f3cf93; border-radius:8px; padding:7px 9px; line-height:1.5; margin-top:8px; }#special-modal .dl-drop { border:2px dashed #8fb0d1; background:#f3f8fd; border-radius:10px; padding:12px; text-align:center; font-size:13px; font-weight:700; color:#1e3a8a; cursor:pointer; }#special-modal .dl-drop.over { background:#dcebf9; border-color:#2563eb; }#special-modal .dl-chk { display:flex; gap:6px; align-items:center; font-size:12px; margin-top:8px; }#special-modal .dl-tag { display:inline-block; font-size:10px; font-weight:800; border-radius:4px; padding:1px 6px; margin-left:4px; vertical-align:1px; }#special-modal .dl-tag.fact { background:#dcf5e6; color:#176b3a; }#special-modal .dl-tag.infer { background:#7a4fd6; color:#fff; }#special-modal .dl-cs { border:1px solid #cfd8e2; border-radius:10px; padding:10px; margin-top:10px; background:#fbfcfe; }#special-modal .dl-cs-h { display:flex; align-items:center; justify-content:space-between; font-size:13px; font-weight:800; color:#1e3a8a; margin-bottom:8px; }#special-modal .dl-seg { display:flex; gap:0; }#special-modal .dl-seg button { border:1px solid #b9c4d0; background:#fff; padding:4px 10px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit; color:#334155; }#special-modal .dl-seg button:first-child { border-radius:7px 0 0 7px; }#special-modal .dl-seg button:last-child { border-radius:0 7px 7px 0; border-left:0; }#special-modal .dl-seg button.on-before { background:#c0392b; color:#fff; border-color:#c0392b; }#special-modal .dl-seg button.on-after { background:#1a7f4b; color:#fff; border-color:#1a7f4b; }#special-modal .dl-cs-top { display:grid; grid-template-columns:118px 1fr; gap:10px; }#special-modal .dl-thumb { aspect-ratio:4/3; border-radius:8px; background:#e9eef4 center/cover no-repeat; position:relative; display:flex; align-items:center; justify-content:center; font-size:12px; color:#6b7a89; cursor:pointer; text-align:center; border:1px solid #cfd8e2; }#special-modal .dl-thumb .x { position:absolute; top:3px; right:3px; background:rgba(0,0,0,.65); color:#fff; border:0; border-radius:50%; width:20px; height:20px; font-size:12px; line-height:20px; padding:0; cursor:pointer; }#special-modal .dl-reason { font-size:11.5px; color:#475569; background:#f1f5f9; border-radius:7px; padding:6px 8px; margin-top:8px; line-height:1.5; }#special-modal .dl-cs textarea.infer { border-style:dashed; border-color:#7a4fd6; background:#faf7ff; }#sp-toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:#222; color:#fff; padding:10px 16px; border-radius:10px; font-size:13px; display:none; z-index:80; max-width:90vw; line-height:1.5; }#special-modal .dl-sheets { display:flex; flex-direction:column; gap:16px; align-items:center; overflow-x:auto; min-width:0; }#special-modal .dl-sheet { width:210mm; height:297mm; background:#fff; padding:10mm 12mm 0; position:relative; box-shadow:0 2px 8px rgba(0,0,0,.2); flex:0 0 auto; overflow:hidden; font-size:10px; color:#000; font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif; }#special-modal .dl-sheet table { border-collapse:collapse; width:100%; table-layout:fixed; }#special-modal .dl-sheet td, #special-modal .dl-sheet th { border:1px solid #000; padding:1px 2px; text-align:center; vertical-align:middle; font-size:10px; line-height:1.25; overflow:hidden; }#special-modal .dl-sheet th { font-weight:700; background:#fff; }#special-modal .dl-sheet td.l { text-align:left; padding-left:4px; }#special-modal .dl-sheet .blk { margin-top:2.6mm; }#special-modal .dl-sheet .blk th.side { font-size:10.5px; line-height:1.45; }#special-modal .dl-sheet .blk th.sm { font-size:9.5px; letter-spacing:-0.3px; }#special-modal .dl-sheet .cy { background:#cdf5f6; font-weight:700; font-size:11px; height:6.5mm; }#special-modal .dl-sheet input.c, #special-modal .dl-sheet textarea.c { width:100%; border:0; background:transparent; font:inherit; color:inherit; text-align:center; padding:0; outline:none; box-shadow:none; }#special-modal .dl-sheet input.c:focus, #special-modal .dl-sheet textarea.c:focus { background:#fff9d6; }#special-modal .dl-sheet textarea.c { text-align:left; resize:none; display:block; padding:1.5mm 2mm; line-height:1.65; font-size:10.5px; }#special-modal .dl-sheet textarea.c.ai-on { box-shadow:inset 0 0 0 2px #7a4fd6; background:#f8f5ff; }#special-modal .dl-sheet textarea.c.over { box-shadow:inset 0 0 0 2px #c0392b; }#special-modal .dl-sheet input.c.b { font-weight:700; }#special-modal .dl-sheet .un { text-decoration:underline; font-weight:700; }#special-modal .dl-sheet .hd { display:flex; justify-content:space-between; align-items:flex-start; }#special-modal .dl-sheet .logo { width:34mm; height:15mm; border:1px solid #000; display:flex; align-items:center; justify-content:center; }#special-modal .dl-sheet .logo img { max-width:30mm; max-height:12mm; width:auto; height:auto; }#special-modal .dl-sheet .ttl { flex:1; text-align:center; font-size:23px; font-weight:800; letter-spacing:1px; padding-top:3mm; padding-right:12mm; }#special-modal .dl-sheet table.appr { width:46mm; flex:0 0 auto; }#special-modal .dl-sheet .appr td, #special-modal .dl-sheet .appr th { font-size:9px; }#special-modal .dl-sheet .appr td { height:17mm; }#special-modal .dl-sheet .info { margin-top:3.5mm; font-size:11px; line-height:1.9; }#special-modal .dl-sheet .info .ln { display:flex; align-items:center; gap:2mm; }#special-modal .dl-sheet .info input { border:0; border-bottom:1px dotted #888; font:inherit; background:transparent; padding:0 2px; outline:none; color:#000; }#special-modal .dl-sheet .info input:focus { background:#fff9d6; }#special-modal .dl-sheet .info .gap { margin-left:12mm; }#special-modal .dl-sheet .ptitle { text-align:center; font-size:26px; letter-spacing:6px; padding:6mm 0 1.5mm; border-bottom:3px double #000; width:150mm; margin:8mm auto 6mm; }#special-modal .dl-sheet .ph { width:150mm; margin:0 auto 6mm; }#special-modal .dl-sheet .ph .box { box-sizing:border-box; padding:3mm; background-origin:content-box !important; height:92mm; border:2px solid #000; background:#fff center/contain no-repeat; display:flex; align-items:center; justify-content:center; color:#9aa5b1; font-size:12px; cursor:pointer; }#special-modal .dl-sheet .ph table { margin-top:2.2mm; }#special-modal .dl-sheet .ph td.t, #special-modal .dl-sheet .ph th.t { height:7mm; }#special-modal .dl-sheet .ph textarea.c { text-align:center; font-weight:700; font-size:10.5px; line-height:1.5; padding:1mm 2mm; height:14mm; }#special-modal .dl-sheet .plogo { position:absolute; right:14mm; bottom:19mm; height:9mm; width:auto; }#special-modal .dl-sheet .foot { position:absolute; left:12mm; right:12mm; bottom:8mm; display:flex; justify-content:space-between; font-size:9.5px; }#special-modal .dl-g2 > div, #special-modal .dl-cs-top > div { min-width:0; }#special-modal .dl-panel input, #special-modal .dl-panel textarea { box-sizing:border-box; max-width:100%; }
+
+        @page sppage { size:A4; margin:0; }
+        @media print {
+            body.sp-open #tbm-auto-modal { display:none !important; }
+            body.sp-open #special-modal { position:static !important; display:block !important; background:#fff !important; overflow:visible !important; }
+            body.sp-open #special-modal .dl-card { max-width:none !important; margin:0 !important; border-radius:0 !important; box-shadow:none !important; background:#fff !important; overflow:visible !important; }
+            body.sp-open #special-modal .dl-body { display:block !important; padding:0 !important; }
+            body.sp-open #special-modal .dl-sheets { display:block !important; overflow:visible !important; }
+            body.sp-open #special-modal .dl-sheet { page:sppage; box-shadow:none !important; margin:0 !important; page-break-after:always; break-after:page; }
+            body.sp-open #special-modal .dl-sheet:last-child { page-break-after:auto; break-after:auto; }
+            #special-modal .dl-noprint, #sp-toast { display:none !important; }
+            #special-modal ::placeholder { color:transparent !important; }
+            #special-modal .dl-sheet textarea.c.ai-on, #special-modal .dl-sheet textarea.c.over { box-shadow:none !important; background:transparent !important; }
+            #special-modal .dl-sheet input.c:focus, #special-modal .dl-sheet textarea.c:focus, #special-modal .dl-sheet .info input:focus { background:transparent !important; }
+            #special-modal .dl-sheet .info input { border-bottom:0 !important; }
+            #special-modal .dl-sheet .ph .box .dl-empty { display:none !important; }
+        }
+#special-modal .dl-sheet { padding:10mm 12mm 0; }
+#special-modal .sp-hd { display:flex; justify-content:space-between; align-items:stretch; gap:6mm; }
+#special-modal .sp-ttlbox { flex:1; border:2px solid #000; display:flex; align-items:center; justify-content:center; height:20mm; }
+#special-modal .sp-ttlbox b { font-size:24px; letter-spacing:1px; }
+#special-modal table.sp-appr { width:48mm; flex:0 0 auto; }
+#special-modal .sp-appr th { font-size:8.5px; line-height:1.3; height:8mm; }
+#special-modal .sp-appr td { height:12mm; }
+#special-modal .sp-head2 { margin:1.5mm 0 0; text-align:center; }
+#special-modal .sp-head2 textarea.c { text-align:center; font-size:10.5px; height:6.5mm; padding:0; line-height:1.4; overflow:hidden; }
+#special-modal .sp-site { margin:4mm 0 3mm; font-size:11.5px; font-weight:700; }
+#special-modal .sp-site input { border:0; background:transparent; font:inherit; outline:none; }
+#special-modal .dl-sheet th.lb { background:#fff; font-size:10.5px; letter-spacing:1px; }
+#special-modal .sp-info td, #special-modal .sp-info th { height:9.5mm; font-size:11px; }
+#special-modal .sp-info input.c { height:9mm; }
+#special-modal textarea.c.ctrr { text-align:left; font-size:10.5px; line-height:1.4; padding:0 0 0 2mm; height:19mm; overflow:hidden; box-sizing:border-box; display:block; }
+#special-modal .sp-body { margin-top:2mm; }
+#special-modal .sp-body th.lb { height:9mm; }
+#special-modal .sp-body td { padding:0; }
+#special-modal .sp-body textarea.c { box-sizing:border-box; font-size:10px; line-height:1.5; padding:2mm 3mm; display:block; width:100%; overflow:hidden; }
+#special-modal .sp-body textarea.sp-l { height:172mm; }
+#special-modal .sp-body textarea.sp-r { height:118mm; }
+#special-modal .sp-body textarea.sp-ref { height:54mm; padding-top:0; }
+#special-modal .sp-logo { position:absolute; right:12mm; bottom:15mm; height:8.5mm; width:auto; }
+#special-modal .dl-sheet .foot { bottom:7mm; }
+#special-modal .sp-ptitle { text-align:center; font-size:23px; font-weight:800; margin:6mm auto 8mm; }
+#special-modal .sp-ptitle span { border-bottom:3px double #000; padding:0 14mm 1mm; display:inline-block; }
+#special-modal .sp-blk { margin:0 0 6mm; border:2px solid #000; }
+#special-modal .sp-blk .box { box-sizing:border-box; padding:3mm; gap:1.2mm; background-origin:content-box !important; height:100mm; background:#fff center/contain no-repeat; display:flex; align-items:center; justify-content:center; color:#9aa5b1; font-size:12px; cursor:pointer; }
+#special-modal .sp-blk table { margin:0; }
+#special-modal .sp-blk table tr:first-child th, #special-modal .sp-blk table tr:first-child td { border-top:1px solid #000; }
+#special-modal .sp-blk table tr > :first-child { border-left:0; }
+#special-modal .sp-blk table tr > :last-child { border-right:0; }
+#special-modal .sp-blk table tr:last-child th, #special-modal .sp-blk table tr:last-child td { border-bottom:0; }
+#special-modal .sp-blk th, #special-modal .sp-blk td { height:7.5mm; font-size:10.5px; }
+#special-modal .dl-cs .dl-g2 input { width:100%; }
+#special-modal .sp-vr { display:grid; grid-template-columns:1.1fr 1.1fr 56px 26px; gap:6px; margin-top:6px; }
+#special-modal .sp-vr input { width:100%; box-sizing:border-box; padding:6px 7px; border:1px solid #b9c4d0; border-radius:8px; font-size:12.5px; font-family:inherit; }
+@media print { #special-modal .sp-empty { display:none !important; } body.sp-open #daily-modal, body.sp-open #tbm-auto-modal, body.sp-open #patrol-modal { display:none !important; } }
+#special-modal .sp-blk table [rowspan] { border-bottom:0; }
+#special-modal .sp-cell { background:#fff center/contain no-repeat; min-width:0; min-height:0; }
+#special-modal .sp-th { display:grid; grid-template-columns:repeat(auto-fill,minmax(62px,1fr)); gap:5px; margin-top:6px; }
+#special-modal .sp-t { aspect-ratio:1; background:#e9eef4 center/cover no-repeat; border-radius:6px; position:relative; border:1px solid #cfd8e2; }
+#special-modal .sp-t .x { position:absolute; top:2px; right:2px; background:rgba(0,0,0,.65); color:#fff; border:0; border-radius:50%; width:18px; height:18px; font-size:11px; line-height:18px; padding:0; cursor:pointer; }
+
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-900">
@@ -417,6 +484,10 @@
                     <button onclick="openPatrolModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-brand-50 text-brand-700 border border-brand-300 text-xs sm:text-sm font-semibold shadow-sm transition-colors">
                         <i data-lucide="footprints" class="w-4 h-4"></i>
                         <span>사진으로 순회점검일지</span>
+                    </button>
+                    <button onclick="openSpecialModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-brand-50 text-brand-700 border border-brand-300 text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+                        <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                        <span>특별안전보건교육</span>
                     </button>
                     <div class="hidden lg:flex items-center gap-2 text-sm text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg">
                         <i data-lucide="building-2" class="w-4 h-4 text-brand-600"></i>
@@ -492,12 +563,12 @@
             <button data-category="all" class="tab-btn active flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-brand-600 text-white shadow-sm shadow-brand-600/20">
                 <i data-lucide="layers" class="w-4 h-4"></i>
                 <span>전체 서류</span>
-                <span class="count-badge ml-1 px-2 py-0.5 text-xs rounded-full bg-white/20 text-white">6</span>
+                <span class="count-badge ml-1 px-2 py-0.5 text-xs rounded-full bg-white/20 text-white">7</span>
             </button>
             <button data-category="daily" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 border border-slate-200 hover:bg-brand-50 hover:text-brand-700 hover:border-brand-200">
                 <i data-lucide="calendar-clock" class="w-4 h-4 text-brand-600"></i>
                 <span>일일안전서류</span>
-                <span class="count-badge ml-1 px-2 py-0.5 text-xs rounded-full bg-slate-100 text-slate-600">3</span>
+                <span class="count-badge ml-1 px-2 py-0.5 text-xs rounded-full bg-slate-100 text-slate-600">4</span>
             </button>
             <button data-category="monthly" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 border border-slate-200 hover:bg-brand-50 hover:text-brand-700 hover:border-brand-200">
                 <i data-lucide="calendar" class="w-4 h-4 text-indigo-600"></i>
@@ -882,6 +953,93 @@
         <div id="pt-toast"></div>
     </div>
 
+    <!-- 특별 안전보건교육 일지 모달 -->
+    <div id="special-modal">
+        <div class="dl-card">
+            <div class="dl-bar dl-noprint">
+                <div>
+                    <h3>특별 안전보건교육 일지 + 사진대지</h3>
+                    <p>작업종류(굴착기·타설/MSDS·크레인)를 고르고 업체별 인원을 넣으면 일지 문구가 채워집니다. 근로자 얼굴·신분증/교육증 사진을 장수 제한 없이 넣어 사진대지까지 A4 2장으로 출력합니다.</p>
+                </div>
+                <div style="display:flex;gap:8px">
+                    <button type="button" class="dl-btn sub" onclick="ST.save('special')">저장</button><button type="button" class="dl-btn sub" onclick="ST.open('special')">저장된 목록</button><button type="button" class="dl-btn white" onclick="window.print()">출력하기</button>
+                    <button type="button" class="dl-btn ghost" onclick="closeSpecialModal()">닫기 ✕</button>
+                </div>
+            </div>
+            <div class="dl-body">
+                <div class="dl-side dl-noprint">
+                    <div class="dl-panel">
+                        <h4>1. 작업종류·일자</h4>
+                        <label class="f">작업종류 (법정 특별교육 대상)</label>
+                        <select id="sp-type" onchange="SP.onType()" style="width:100%;padding:7px 8px;border:1px solid #b9c4d0;border-radius:8px;font-size:13px;font-family:inherit">
+                            <option value="exc">굴착기 — 19. 굴착면 2m 이상 지반 굴착작업</option>
+                            <option value="msds">타설·포장 등 — 35. 허가·관리대상 유해물질 취급(MSDS)</option>
+                            <option value="crane">크레인·스카이 — 14. 1톤 이상 크레인 사용작업</option>
+                        </select>
+                        <div class="dl-g2">
+                            <div><label class="f">교육일자</label><input type="date" id="sp-date" oninput="SP.onDate()"></div>
+                            <div><label class="f">교육시간</label><input type="text" data-k="time" oninput="SP.onField(this)" placeholder="13 : 30 ~ 15 : 30"></div>
+                        </div>
+                        <div id="sp-matrow"><label class="f">취급물질 (35번만, 제목 뒤에 붙음)</label><input type="text" data-k="mat" list="sp-mats" oninput="SP.onField(this)" placeholder="포틀랜트시멘트 / 아스콘"></div>
+                        <div class="dl-g2">
+                            <div><label class="f">관리감독자(원청)</label><input type="text" data-k="own1" oninput="SP.onField(this)"></div>
+                            <div><label class="f">관리감독자(하청)</label><input type="text" data-k="own2" oninput="SP.onField(this)"></div>
+                        </div>
+                    </div>
+                    <div class="dl-panel">
+                        <h4>2. 업체별 참석 인원</h4>
+                        <p class="dl-hint" style="margin-top:0">한 줄 = 업체 1곳. 합계와 "13명(가스2,보도블럭10,용역1)" 형태의 대상인원, "성산,삼정,라인" 형태의 업체명이 자동으로 만들어집니다.</p>
+                        <div id="sp-vrows"></div>
+                        <div class="dl-row"><button type="button" class="dl-btn sub" onclick="SP.nextDay()">다음 교육 건으로(날짜+1일·업체 비우기)</button><button type="button" class="dl-btn sub" onclick="SP.resetAll()">전부 초기화</button></div>
+                    </div>
+                    <div class="dl-panel">
+                        <h4>3. 사진 (사진대지)</h4>
+                        <div id="sp-photos"></div>
+                        <input type="file" id="sp-one" accept="image/*" multiple style="display:none" onchange="SP.addPhotos(this.files);this.value=''">
+                        <p class="dl-hint">1번 칸 = 근로자 얼굴(단체 1장이든 10장이든), 2번 칸 = 신분증+기초안전보건교육증(1장~20장). 한 번에 여러 장 선택 가능하며, 장수에 맞춰 칸 높이와 바둑판 배열·크기가 자동 조절됩니다. AI 분석은 쓰지 않으므로 사진 비용이 들지 않습니다.</p>
+                        <div class="dl-warn">교육내용·교육실시내용은 올려주신 12개 양식의 문구 그대로입니다. 35번(MSDS)·14번(크레인)은 양식에 1번 항목만 있어 그대로 두었으니, 법정 교육항목이 더 필요하면 오른쪽 양식에서 직접 추가하세요. 날짜·인원·교육자는 실제와 맞는지 확인 후 출력하세요.</div>
+                    </div>
+                </div>
+                <div class="dl-sheets" id="sp-sheets">
+                    <div class="dl-sheet" id="sp-pageLog">
+                        <div class="sp-hd">
+                            <div class="sp-ttlbox"><input class="c b" id="sp-title" data-k="title" style="font-size:24px;font-weight:800;letter-spacing:1px;text-align:center" oninput="SP.onField(this)"></div>
+                            <table class="sp-appr"><tr><th rowspan="2" style="width:7mm">결<br>재</th><th>안전관리자<br>(팀장)</th><th>안전보건<br>총괄책임자</th></tr><tr><td></td><td></td></tr></table>
+                        </div>
+                        <div class="sp-head2"><textarea class="c" rows="1" data-k="heading" oninput="SP.onField(this)"></textarea></div>
+                        <div class="sp-site">현 장 명 : <input class="c" style="text-align:left;width:150mm" data-k="site" oninput="SP.onField(this)"></div>
+                        <table class="sp-info"><colgroup><col style="width:17%"><col style="width:33%"><col style="width:17%"><col style="width:33%"></colgroup>
+                            <tr><th class="lb">교 육 일 자</th><td id="sp-dateTxt"></td><th class="lb">교 육 시 간</th><td id="sp-timeTxt"></td></tr>
+                            <tr><th class="lb">대 상 인 원</th><td><input class="c b" data-k="target" oninput="SP.onField(this)"></td><th class="lb">교 육 장 소</th><td><input class="c b" data-k="place" oninput="SP.onField(this)"></td></tr>
+                            <tr><th class="lb">교 육 인 원</th><td><input class="c b" data-k="people" oninput="SP.onField(this)"></td><th class="lb" rowspan="2">교&nbsp;&nbsp;&nbsp;육&nbsp;&nbsp;&nbsp;자</th><td rowspan="2"><textarea class="c ctrr" data-k="trainers" oninput="SP.onField(this)"></textarea></td></tr>
+                            <tr><th class="lb">업 체 명</th><td><input class="c b" data-k="vendors" oninput="SP.onField(this)"></td></tr></table>
+                        <table class="sp-body"><colgroup><col style="width:50%"><col style="width:50%"></colgroup>
+                            <tr><th class="lb">교 육 내 용</th><th class="lb">교 육 실 시 내 용</th></tr>
+                            <tr><td style="vertical-align:top"><textarea class="c sp-l" data-k="content" oninput="SP.onField(this)"></textarea></td>
+                                <td style="vertical-align:top"><textarea class="c sp-r" data-k="done" oninput="SP.onField(this)"></textarea><textarea class="c sp-ref" data-k="ref" oninput="SP.onField(this)"></textarea></td></tr></table>
+                        <img class="sp-logo" src="data:image/png;base64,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" alt="">
+                        <div class="foot"><span>LC-SHP-202-11(1/2)(Rev.1)</span><span>(주)라인건설</span><span>A4(210×297)</span></div>
+                    </div>
+                    <div class="dl-sheet" id="sp-pagePhoto">
+                        <div class="sp-ptitle"><span>사 진 대 지(특별 안전보건교육)</span></div>
+                        <div class="sp-blk"><div class="box" id="sp-box0" onclick="SP.pick(0)"></div>
+                            <table><colgroup><col style="width:12%"><col style="width:46%"><col style="width:12%"><col style="width:30%"></colgroup>
+                                <tr><th rowspan="2" class="lb">사진<br>설명</th><td rowspan="2"><input class="c b" data-k="cap0" oninput="SP.onField(this)"></td><th class="lb">장소</th><td><input class="c b" data-k="place0" oninput="SP.onField(this)"></td></tr>
+                                <tr><th class="lb">일자</th><td class="sdate" style="font-weight:700"></td></tr></table></div>
+                        <div class="sp-blk"><div class="box" id="sp-box1" onclick="SP.pick(1)"></div>
+                            <table><colgroup><col style="width:12%"><col style="width:46%"><col style="width:12%"><col style="width:30%"></colgroup>
+                                <tr><th rowspan="2" class="lb">사진<br>설명</th><td rowspan="2"><input class="c b" data-k="cap1" oninput="SP.onField(this)"></td><th class="lb">장소</th><td><input class="c b" data-k="place1" oninput="SP.onField(this)"></td></tr>
+                                <tr><th class="lb">일자</th><td class="sdate" style="font-weight:700"></td></tr></table></div>
+                        <img class="sp-logo" src="data:image/png;base64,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" alt="">
+                        <div class="foot"><span>LC-SHP-202-11(2/2)(Rev.1)</span><span>(주)라인건설</span><span>A4(210×297)</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <datalist id="sp-vendors"></datalist><datalist id="sp-mats"><option value="포틀랜트시멘트"><option value="아스콘"></datalist>
+        <div id="sp-toast"></div>
+    </div>
+
     <!-- 일반 서류 미리보기 모달 -->
     <div id="doc-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-sm no-print">
         <div class="min-h-screen px-4 py-8 flex items-center justify-center">
@@ -923,6 +1081,7 @@
             { id: 'd-01', category: 'daily', title: 'TBM일지', law: '건진법 시행령 제103조 · 산안법 제29조', desc: '사진(6장)과 인원수만 넣으면 교육일지와 사진대지가 A4 2장으로 출력됩니다.', checklist: ['교육일자 및 참석 인원 확인', '위험성평가 및 당일 공종 위험요인 전파', '개인보호구 착용 확인 및 현장 사진 6장 배치'] },
             { id: 'd-02', category: 'daily', title: '일일안전보건점검일지', law: '산업안전보건기준에 관한 규칙', desc: '현장 사진 1~2장을 올리면 건별로 조치 전·조치 후 내용을 세트로 작성하고, 엑셀 양식 그대로 일지와 사진대지로 출력합니다.', checklist: ['사진별 조치 전/조치 후 판단 확인', 'AI 추정(보라색) 내용이 실제와 일치하는지 확인', '출력인원·교육·선임현황 입력 후 출력'] },
             { id: 'd-03', category: 'daily', title: '순회점검일지', law: '산업안전보건법 제64조', desc: '사진 1~2장을 올리면 지적사항과 조치 및 개선사항을 한 쌍으로 작성해 순회점검일지와 사진대지(지적 및 조치사항) A4 2장으로 출력합니다. (월·수·금)', checklist: ['현장 주요 작업장 및 공종별 순회점검', '위험요인 및 지적사항 기록', '개선 담당자·조치기한 지정 및 완료 확인'] },
+            { id: 'd-04', category: 'daily', title: '특별 안전보건교육 일지', law: '산업안전보건법 제29조 · 시행규칙 별표5', desc: '작업종류(굴착기·타설/MSDS·크레인)와 업체별 인원을 넣고 사진 2장을 올리면 교육일지와 사진대지가 A4 2장으로 출력됩니다.', checklist: ['작업종류(법정 특별교육 대상) 확인', '교육일자·시간·업체별 인원·교육자 확인', '교육 장면·이수증 사진 확인'] },
 
             { id: 'm-01', category: 'monthly', title: '월간 정기 안전보건교육 일지', law: '산업안전보건법 제29조', desc: '매월 정기적으로 실시하는 근로자 안전보건교육의 대상, 시간, 내용을 기록합니다.', checklist: ['월간 법정 교육시간 충족 여부', '교육 참석자 서명 및 사진 증빙', '법령·재해사례 교육 내용 반영'] },
             { id: 'm-02', category: 'monthly', title: '산업안전보건관리비 사용내역서', law: '건설업 산업안전보건관리비 계상 및 사용기준', desc: '월별 산업안전보건관리비 집행 항목과 증빙서류를 정산·관리합니다.', checklist: ['항목별 사용금액 및 증빙 영수증 대조', '목적 외 사용 항목 여부 검토', '누계 집행률 및 잔액 확인'] },
@@ -1126,7 +1285,7 @@
                             items.map(function(doc) {
                                 var isChecked = checkedIds.includes(doc.id);
                                 var isTbmAuto = doc.id === "d-01";
-                                var isDaily = doc.id === "d-02"; var isPatrol = doc.id === "d-03";
+                                var isDaily = doc.id === "d-02"; var isPatrol = doc.id === "d-03"; var isSpecial = doc.id === "d-04";
                                 return (
                                     '<div class="bg-white rounded-2xl border ' + (isChecked ? 'border-brand-300 bg-brand-50/20' : 'border-slate-200') + ' p-5 shadow-sm hover:border-brand-400 transition-all flex flex-col justify-between">' +
                                         '<div>' +
@@ -1145,11 +1304,12 @@
                                         '<div class="flex items-center gap-2 pt-3 border-t border-slate-100">' +
                                             (isTbmAuto
                                                 ? '<button type="button" onclick="openTbmAutoModal()" class="flex-1 py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold transition-colors">사진 넣고 자동작성</button>'
+                                                : isSpecial ? '<button type="button" onclick="openSpecialModal()" class="flex-1 py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold transition-colors">사진 넣고 자동작성</button>'
                                                 : isPatrol ? '<button type="button" onclick="openPatrolModal()" class="flex-1 py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold transition-colors">사진 넣고 자동작성</button>'
                                                 : isDaily ? '<button type="button" onclick="openDailyModal()" class="flex-1 py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold transition-colors">사진 넣고 자동작성</button>'
                                                 : '<button type="button" onclick="openDocModal(\'' + doc.id + '\')" class="flex-1 py-2 px-3 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs sm:text-sm font-semibold transition-colors">항목 보기</button>'
                                             ) +
-                                            ((isTbmAuto || isDaily || isPatrol) ? '<button type="button" onclick="' + (isPatrol ? 'openPatrolModal()' : isDaily ? 'openDailyModal()' : 'openTbmAutoModal()') + '" class="py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium">인쇄하기</button>' : '<button type="button" disabled class="py-2 px-3 rounded-xl border border-slate-100 bg-slate-50 text-slate-400 text-xs sm:text-sm font-medium cursor-not-allowed">양식 준비중</button>') +
+                                            ((isTbmAuto || isDaily || isPatrol || isSpecial) ? '<button type="button" onclick="' + (isSpecial ? 'openSpecialModal()' : isPatrol ? 'openPatrolModal()' : isDaily ? 'openDailyModal()' : 'openTbmAutoModal()') + '" class="py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium">인쇄하기</button>' : '<button type="button" disabled class="py-2 px-3 rounded-xl border border-slate-100 bg-slate-50 text-slate-400 text-xs sm:text-sm font-medium cursor-not-allowed">양식 준비중</button>') +
                                         '</div>' +
                                     '</div>'
                                 );
@@ -1652,6 +1812,7 @@ window.TBMST = {
   var CFG = {
     tbm: { label: "TBM일지", mod: function () { return window.TBMST; } },
     daily: { label: "일일안전보건점검일지", mod: function () { return { date: function () { return document.getElementById("dl-date").value; }, get: async function () { return window.DL.getState(); }, set: function (o) { window.DL.setState(o); } }; } },
+    special: { label: "특별안전보건교육일지", mod: function () { return { date: function () { return document.getElementById("sp-date").value; }, get: async function () { var o = window.SP.getState(); var tot = o.photos[0].length + o.photos[1].length, side = tot <= 4 ? 1000 : tot <= 10 ? 720 : tot <= 20 ? 560 : 440; o.photos = await Promise.all(o.photos.map(function (L) { return Promise.all(L.map(async function (p) { return { url: await ST.shrink(p.url, side, 0.7), ar: p.ar }; })); })); return o; }, set: function (o) { window.SP.setState(o); } }; } },
     patrol: { label: "순회점검일지", mod: function () { return { date: function () { return document.getElementById("pt-date").value; }, get: async function () { return window.PT.getState(); }, set: function (o) { window.PT.setState(o); } }; } }
   };
   var st = document.createElement("style");
@@ -1996,6 +2157,202 @@ window.TBMST = {
         root.classList.remove("open"); document.body.classList.remove("pt-open"); document.body.style.overflow = "";
     };
     window.PT = { onField: onField, onDate: onDate, onVendor: onVendor, addPhotos: addPhotos, pick: pick, setPhoto: setPhoto, removePhoto: removePhoto, setState: setState, setPlace: setPlace, runAI: runAI, nextDay: nextDay, cardF: cardF, resetAll: resetAll, getState: getState, setState: setState };
+})();
+
+</script>
+<script>
+(function () {
+    "use strict";
+    var DRAFT_KEY = "safetybuild_special_v1";
+    var MAX_SIDE = 1280;
+    var SITE = "청주 농수산물 도매시장 시설현대화사업 건축공사";
+    var VENDOR_NAMES = ["삼정", "화신", "라인", "성산", "삼화", "지아이", "빛가람", "대양"];
+    var REF = "◈ 교재 : 한국산업안전보건공단(kosha.or.kr)\n     ○ 안전보건정보\n      - 법령정보(법령,규칙), 산업안전보건기준(고시)\n      - 안전보건기술지침\n      - 산업재해 사례 및 통계\n      - 업종별, 직종별-주제별, 매체별 안전보건자료\n      - 기타";
+    var DONE_BASE = "1. 산업안전보건법 제 29조 (근로자에 대한 안전보건교육)\n\n2. 건설기계 작업계획서 및 사전작업허가서 관한사항\n\n3. 안전보건관리규정 사항 및 현장안전보건관리방침\n및 목표 관한 사항\n\n4. 협력공정 안전보건 가이드라인에 관한 사항 전파\n\n5. 당사 및 타사 사고사례에 관한 사항 전파\n\n6. 고용노동부 중대재해 사이렌 내용에 관한 사항\n\n7. 물질안전보건자료(MSDS)에 관한 사항\n\n8. 위험성평가에 관한 사항 및 A등급사항 전파\n\n9. 산업안전보건법 제52조 근로자의 작업중지권에 \n관한 사항\n\n10. 안전조회 및 TBM(Tool BoX meeting)관련 사항\n\n";
+    var DONE_A = DONE_BASE + "11. 각 공정 대상교육별 기타 주의 관련 사항\n\n*특별안전보건교육자료 참고 (교육자료 별첨)";
+    var DONE_B = DONE_BASE + "11. 기후별 안전수칙 중점사항 전파\n\n*특별안전보건교육자료 참고 (교육자료 별첨)";
+    var EXC = "1. 지반의 형태·구조 및 굴착 요령에 관한 사항\n\n2. 지반의 붕괴재해 예방에 관한 사항\n\n3. 붕괴 방지용 구조물 설치 및 작업방법에 관한 사항\n\n4. 보호구의 종류 및 사용에 관한 사항\n\n5. 그 밖에 안전·보건관리에 필요한 사항\n\n상기와 같은 법에 규정된 교육 내용외 필요 시 하기와 같은\n내용을 추가한다.\n\n6. 산업안전(보건) 및 사고예방(직업병) 예방에 관한 사항\n\n7. 산업안전보건법령 및 산업재해보상보험 제도에 관한 사항\n\n8. 직무스트레스 예방 및 관리에 관한 사항\n\n9. 직장 내 괴롭힘, 고객의 폭언 등으로 인한 건강장해 예방\n및 관리에 관한 사항\n\n10. 기계·기구의 위험성과 작업의 순서 및 동선에 관한 사항\n\n11. 작업 개시 전 점검, 정리정돈 및 청소에 관한 사항\n\n12. 사고 발생 시 긴급조치 및 MSDS에 관한 사항\n\n13. 안전보건경영시스템 관련 교육 및 전파 등";
+    // 12개 엑셀(2026-11-10~25)에서 추출한 종류별 문구
+    var TYPES = {
+        exc:   { title: "특별 안전보건교육 일지", heading: "[19. 굴착면의 높이가 2m 이상이 되는 지반 굴착작업]", time: "13 : 30 ~ 15 : 30", own1: "서찬식", own2: "김지윤", content: EXC, done: DONE_A, mat: false },
+        msds:  { title: "특별 안전보건교육 일지(MSDS)", heading: "[35. 허가 및 관리 대상 유해물질의 제조 또는 취급작업] ", time: "07 : 30 ~ 09 : 30", own1: "전성용", own2: "하갑수", content: " 1. 취급물질의 성질 및 상태에 관한 사항", done: DONE_B, mat: true },
+        crane: { title: "특별 안전보건교육 일지", heading: "[14. 1톤 이상 크레인 사용 작업 또는 1톤 미만 크레인 또는 호이스트 5대 보유 작업]", time: "09 : 10 ~ 11 : 10", own1: "정다운", own2: "최강호", content: " 1. 방호장치의 종류, 기능 및 취급에 관한 사항", done: DONE_A, mat: false }
+    };
+    var NV = 5;
+    var root, inited = false, saveT = null, MAN = {};
+    var P = [[], []], pickSlot = -1;
+
+    function $(id) { return document.getElementById(id); }
+    function toast(m) { var t = $("sp-toast"); t.textContent = m; t.style.display = "block"; clearTimeout(t._t); t._t = setTimeout(function () { t.style.display = "none"; }, 4200); }
+    function field(k) { return root.querySelector('[data-k="' + k + '"]'); }
+    function setF(k, v) { var e = field(k); if (e) e.value = v; }
+    function getF(k) { var e = field(k); return e ? e.value : ""; }
+    function today() { var n = new Date(); return n.getFullYear() + "-" + ("0" + (n.getMonth() + 1)).slice(-2) + "-" + ("0" + n.getDate()).slice(-2); }
+    function slash(ds) { if (!ds) return ""; var p = ds.split("-"); return p[1] + "/" + p[2] + "/" + p[0]; }
+    function typ() { return TYPES[$("sp-type").value] || TYPES.exc; }
+
+    function buildRows() {
+        var h = "";
+        for (var i = 0; i < NV; i++) h += '<div class="sp-vr"><input list="sp-vendors" data-k="v' + i + '_name" placeholder="업체(삼정)" oninput="SP.onField(this)"><input data-k="v' + i + '_trade" placeholder="공종(굴착기)" oninput="SP.onField(this)"><input type="number" min="0" data-k="v' + i + '_n" placeholder="명" oninput="SP.onField(this)"><span></span></div>';
+        $("sp-vrows").innerHTML = h;
+        $("sp-vendors").innerHTML = VENDOR_NAMES.map(function (v) { return '<option value="' + v + '">'; }).join("");
+    }
+    function composed() {
+        var tot = 0, parts = [], names = [];
+        for (var i = 0; i < NV; i++) {
+            var n = parseInt(getF("v" + i + "_n"), 10) || 0, v = getF("v" + i + "_name").trim(), t = getF("v" + i + "_trade").trim();
+            if (!n && !v && !t) continue;
+            tot += n; parts.push((t || v) + (n || "")); if (v && names.indexOf(v) < 0) names.push(v);
+        }
+        return { total: tot, text: tot ? tot + "명(" + parts.join(",") + ")" : "", names: names.join(",") };
+    }
+    function autoFill(forceType) {
+        var T = typ(), ds = $("sp-date").value, c = composed();
+        var A = function (k, v) { if (forceType || !MAN[k]) { setF(k, v); if (forceType) MAN[k] = false; } };
+        A("title", T.title); A("site", SITE); A("place", "안전교육장"); A("place0", "안전교육장"); A("place1", "안전교육장");
+        A("cap0", "특별안전보건교육"); A("cap1", "특별안전보건교육"); A("ref", REF);
+        A("time", T.time); A("own1", T.own1); A("own2", T.own2); A("content", T.content); A("done", T.done);
+        if (!MAN.mat && forceType) setF("mat", T.mat ? "포틀랜트시멘트" : "");
+        $("sp-matrow").style.display = T.mat ? "" : "none";
+        A("heading", T.heading + (T.mat ? getF("mat") : ""));
+        A("target", c.text); A("people", c.text); A("vendors", c.names);
+        A("trainers", "안전관리자-정수영\n관리감독자(원청)-" + getF("own1") + "\n관리감독자(하청)-" + getF("own2"));
+    }
+    function renderStatic() {
+        var ds = $("sp-date").value, p = ds ? ds.split("-").map(Number) : null;
+        $("sp-dateTxt").textContent = ds ? slash(ds) : "";
+        $("sp-timeTxt").textContent = getF("time");
+        [].forEach.call(root.querySelectorAll(".sdate"), function (e) { e.textContent = slash(ds); });
+        layoutBoxes();
+        renderPhotos();
+        [].forEach.call(root.querySelectorAll(".dl-sheet textarea.c"), function (t) { t.classList.toggle("over", t.scrollHeight > t.clientHeight + 2 && t.clientHeight > 0); });
+        [].forEach.call(root.querySelectorAll("textarea.ctrr"), function (t) { t.style.paddingTop = "0px"; var H = t.clientHeight; if (!H) return; t.style.height = "1px"; var sh = t.scrollHeight; t.style.height = ""; var lh = parseFloat(getComputedStyle(t).lineHeight) || 14; var lines = Math.max(1, Math.round(sh / lh)); t.style.paddingTop = Math.max(0, (H - lines * lh) / 2) + "px"; });
+    }
+    function renderPhotos() {
+        var h = "";
+        for (var i = 0; i < 2; i++) {
+            var L = P[i];
+            h += '<div class="dl-cs" style="margin-top:6px"><div class="dl-cs-h"><span>' + (i + 1) + '번 칸 (' + (i === 0 ? "근로자 얼굴" : "신분증+기초안전보건교육증") + ') — ' + L.length + '장</span><span><button type="button" class="dl-btn sub" style="padding:4px 9px" onclick="SP.pick(' + i + ')">+ 사진 추가</button> ' + (L.length ? '<button type="button" class="dl-btn sub" style="padding:4px 9px" onclick="SP.clearSlot(' + i + ')">비우기</button>' : "") + '</span></div>' +
+                '<div class="sp-th">' + L.map(function (p, n) { return '<div class="sp-t" style="background-image:url(' + p.url + ')"><button type="button" class="x" onclick="SP.removePhoto(' + i + ',' + n + ')">×</button></div>'; }).join("") + (L.length ? "" : '<div class="dl-hint" style="grid-column:1/-1">여러 장을 한 번에 선택해서 넣을 수 있습니다.</div>') + '</div></div>';
+        }
+        var el = $("sp-photos"); if (el.getAttribute("data-h") !== h) { el.innerHTML = h; el.setAttribute("data-h", h); }
+    }
+    // 사진 수에 맞춰 칸 높이와 격자(열×행)를 자동으로 정한다
+    var BW = 170, TOTAL = 205; // mm: 사진칸 폭, 두 칸 합계 높이
+    function bestGrid(L, w, h) {
+        var n = L.length, ar = 0; L.forEach(function (p) { ar += p.ar; }); ar = ar / n;
+        var best = { c: 1, s: 0 };
+        for (var c = 1; c <= n; c++) {
+            var r = Math.ceil(n / c), cw = w / c, ch = h / r, s = Math.min(cw, ch * ar);
+            if (s > best.s + 1e-6) best = { c: c, s: s };
+        }
+        return best.c;
+    }
+    function layoutBoxes() {
+        var n0 = P[0].length, n1 = P[1].length, h0 = TOTAL / 2;
+        if (n0 + n1) { var w0 = Math.max(1, n0), w1 = Math.max(1, n1); h0 = Math.min(TOTAL - 55, Math.max(55, TOTAL * Math.pow(w0, 0.7) / (Math.pow(w0, 0.7) + Math.pow(w1, 0.7)))); }
+        for (var i = 0; i < 2; i++) {
+            var box = $("sp-box" + i), L = P[i], H = i === 0 ? h0 : TOTAL - h0;
+            box.style.height = H + "mm"; box.style.backgroundImage = "none";
+            if (!L.length) { box.innerHTML = '<span class="sp-empty">사진 칸을 눌러 사진 추가 (여러 장 가능)</span>'; box.style.display = "flex"; box.style.alignItems = "center"; box.style.justifyContent = "center"; continue; }
+            var cols = bestGrid(L, BW - 6, H - 6), rows = Math.ceil(L.length / cols);
+            box.style.display = "grid"; box.style.alignItems = "stretch"; box.style.justifyContent = "stretch"; box.style.gridTemplateColumns = "repeat(" + cols + ",1fr)"; box.style.gridTemplateRows = "repeat(" + rows + ",1fr)";
+            box.innerHTML = L.map(function (p) { return '<div class="sp-cell" style="background-image:url(' + p.url + ')"></div>'; }).join("");
+        }
+    }
+    function readFile(f) {
+        return new Promise(function (res, rej) {
+            var fr = new FileReader();
+            fr.onload = function () {
+                var im = new Image();
+                im.onload = function () {
+                    var s = Math.min(1, MAX_SIDE / Math.max(im.width, im.height)), c = document.createElement("canvas");
+                    c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+                    c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); res({ url: c.toDataURL("image/jpeg", 0.8), ar: c.width / c.height });
+                };
+                im.onerror = function () { rej(new Error("이미지를 열 수 없습니다")); }; im.src = fr.result;
+            };
+            fr.onerror = function () { rej(new Error("파일을 읽을 수 없습니다")); }; fr.readAsDataURL(f);
+        });
+    }
+    function pick(i) { pickSlot = i; $("sp-one").click(); }
+    function addPhotos(files) {
+        if (pickSlot < 0) return; var i = pickSlot;
+        var arr = [].slice.call(files || []).filter(function (f) { return /^image\//.test(f.type); });
+        arr.sort(function (a, b) { return a.name < b.name ? -1 : a.name > b.name ? 1 : 0; });
+        if (!arr.length) return;
+        toast("사진 " + arr.length + "장 처리 중…");
+        Promise.all(arr.map(readFile)).then(function (rs) { P[i] = P[i].concat(rs); renderStatic(); saveDraft(); toast(i === 0 ? "얼굴 사진 " + P[i].length + "장" : "신분증·교육증 사진 " + P[i].length + "장 — 크기를 자동 조절했습니다."); }).catch(function (e) { toast(e.message); });
+    }
+    function removePhoto(i, n) { P[i].splice(n, 1); renderStatic(); saveDraft(); }
+    function clearSlot(i) { P[i] = []; renderStatic(); saveDraft(); }
+
+    var COMPOSED = { target: 1, people: 1, vendors: 1 };
+    function onField(el) {
+        var k = el.getAttribute("data-k");
+        if (/^v\d_/.test(k)) { autoFill(); }
+        else {
+            MAN[k] = true;
+            if (k === "own1" || k === "own2") MAN.trainers = false;
+            if (k === "mat") MAN.heading = false;
+            if (k === "own1" || k === "own2" || k === "mat") autoFill();
+        }
+        renderStatic(); saveDraft();
+    }
+    function onType() { autoFill(true); MAN = {}; autoFill(true); renderStatic(); saveDraft(); toast("작업종류에 맞춰 제목·교육내용·시간·교육자를 바꿨습니다."); }
+    function onDate() { renderStatic(); saveDraft(); }
+    function nextDay() {
+        var ds = $("sp-date").value || today(), p = ds.split("-").map(Number), d = new Date(p[0], p[1] - 1, p[2]); d.setDate(d.getDate() + 1);
+        $("sp-date").value = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+        for (var i = 0; i < NV; i++) ["name", "trade", "n"].forEach(function (s) { setF("v" + i + "_" + s, ""); });
+        MAN.target = MAN.people = MAN.vendors = false; P = [[], []];
+        autoFill(); renderStatic(); saveDraft(); toast("다음 건으로 넘겼습니다. 업체·인원·사진을 새로 넣어 주세요.");
+    }
+    function resetAll() {
+        if (!confirm("입력한 내용과 사진을 모두 지울까요?")) return;
+        try { localStorage.removeItem(DRAFT_KEY); } catch (e) { }
+        P = [[], []]; MAN = {};
+        [].forEach.call(root.querySelectorAll("[data-k]"), function (e) { e.value = ""; });
+        $("sp-type").value = "exc"; $("sp-date").value = today(); autoFill(true); renderStatic();
+    }
+    function saveDraft() {
+        clearTimeout(saveT);
+        saveT = setTimeout(function () {
+            try { var o = { date: $("sp-date").value, type: $("sp-type").value, man: MAN, f: {} }; [].forEach.call(root.querySelectorAll("[data-k]"), function (e) { o.f[e.getAttribute("data-k")] = e.value; }); localStorage.setItem(DRAFT_KEY, JSON.stringify(o)); } catch (e) { }
+        }, 300);
+    }
+    function applyObj(o) {
+        $("sp-date").value = o.date || $("sp-date").value; if (o.type) $("sp-type").value = o.type; MAN = o.man || {};
+        Object.keys(o.f || {}).forEach(function (k) { setF(k, o.f[k]); });
+    }
+    function init() {
+        root = $("special-modal"); buildRows();
+        $("sp-date").value = today();
+        var ok = false;
+        try { var o = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); if (o) { applyObj(o); ok = true; } } catch (e) { }
+        if (!ok) autoFill(true); else autoFill();
+        $("sp-matrow").style.display = typ().mat ? "" : "none";
+        renderStatic(); inited = true;
+    }
+    function getState() {
+        var o = { date: $("sp-date").value, type: $("sp-type").value, man: MAN, f: {}, photos: P.map(function (L) { return L.map(function (p) { return { url: p.url, ar: p.ar }; }); }) };
+        [].forEach.call(root.querySelectorAll("[data-k]"), function (e) { o.f[e.getAttribute("data-k")] = e.value; });
+        return o;
+    }
+    function setState(o) {
+        if (!inited) init();
+        applyObj(o);
+        P = [0, 1].map(function (i) { var s = (o.photos || [])[i]; if (!s) return []; if (!Array.isArray(s)) s = [s]; return s.map(function (p) { return { url: p.url, ar: p.ar || 1.33 }; }); });
+        $("sp-matrow").style.display = typ().mat ? "" : "none";
+        renderStatic(); saveDraft();
+    }
+    window.openSpecialModal = function () {
+        if (!inited) init();
+        root.classList.add("open"); document.body.classList.add("sp-open"); document.body.style.overflow = "hidden";
+        root.scrollTop = 0; renderStatic();
+    };
+    window.closeSpecialModal = function () { root.classList.remove("open"); document.body.classList.remove("sp-open"); document.body.style.overflow = ""; };
+    window.SP = { onField: onField, onType: onType, onDate: onDate, pick: pick, addPhotos: addPhotos, clearSlot: clearSlot, removePhoto: removePhoto, nextDay: nextDay, resetAll: resetAll, getState: getState, setState: setState };
 })();
 
 </script>
