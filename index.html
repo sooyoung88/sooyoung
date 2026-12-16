@@ -4,18 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>안전서류(SafetyBuild) - 건설안전관리 서류 통합 포털</title>
-    <script>
-/* 접속 코드: /api/ 호출에 x-app-code 헤더를 붙이고, 401이면 코드를 다시 묻습니다 */
-(function(){var f=window.fetch;window.fetch=function(u,o){
- if(typeof u==="string"&&u.indexOf("/api/")===0){o=o||{};o.headers=Object.assign({},o.headers||{});
-  var c="";try{c=sessionStorage.getItem("sb_code")||"";}catch(e){}
-  if(c)o.headers["x-app-code"]=c;
-  return f(u,o).then(function(r){if(r.status!==401)return r;
-   var n=prompt("접속 코드를 입력하세요");if(!n)return r;try{sessionStorage.setItem("sb_code",n);}catch(e){}
-   o.headers["x-app-code"]=n;return f(u,o);});}
- return f(u,o);};})();
-</script>
-<script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
