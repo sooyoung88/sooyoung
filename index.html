@@ -445,7 +445,7 @@
 #special-modal .sp-blk table tr:last-child th, #special-modal .sp-blk table tr:last-child td { border-bottom:0; }
 #special-modal .sp-blk th, #special-modal .sp-blk td { height:7.5mm; font-size:10.5px; }
 #special-modal .dl-cs .dl-g2 input { width:100%; }
-#special-modal .sp-vr { display:grid; grid-template-columns:1.1fr 1.1fr 56px 26px; gap:6px; margin-top:6px; }
+#special-modal .sp-vr { display:grid; grid-template-columns:1fr 80px; gap:6px; margin-top:6px; }
 #special-modal .sp-vr input { width:100%; box-sizing:border-box; padding:6px 7px; border:1px solid #b9c4d0; border-radius:8px; font-size:12.5px; font-family:inherit; }
 @media print { #special-modal .sp-empty { display:none !important; } body.sp-open #daily-modal, body.sp-open #tbm-auto-modal, body.sp-open #patrol-modal { display:none !important; } }
 #special-modal .sp-blk table [rowspan] { border-bottom:0; }
@@ -988,7 +988,7 @@
                     </div>
                     <div class="dl-panel">
                         <h4>2. 업체별 참석 인원</h4>
-                        <p class="dl-hint" style="margin-top:0">한 줄 = 업체 1곳. 합계와 "13명(가스2,보도블럭10,용역1)" 형태의 대상인원, "성산,삼정,라인" 형태의 업체명이 자동으로 만들어집니다.</p>
+                        <p class="dl-hint" style="margin-top:0">한 줄 = 업체 1곳(업체명 + 인원). 합계와 "6명(삼정2,화신4)" 형태의 대상인원, "삼정,화신" 형태의 업체명이 자동으로 만들어집니다.</p>
                         <div id="sp-vrows"></div>
                         <div class="dl-row"><button type="button" class="dl-btn sub" onclick="SP.nextDay()">다음 교육 건으로(날짜+1일·업체 비우기)</button><button type="button" class="dl-btn sub" onclick="SP.resetAll()">전부 초기화</button></div>
                     </div>
@@ -2188,21 +2188,21 @@ window.TBMST = {
     function setF(k, v) { var e = field(k); if (e) e.value = v; }
     function getF(k) { var e = field(k); return e ? e.value : ""; }
     function today() { var n = new Date(); return n.getFullYear() + "-" + ("0" + (n.getMonth() + 1)).slice(-2) + "-" + ("0" + n.getDate()).slice(-2); }
-    function slash(ds) { if (!ds) return ""; var p = ds.split("-"); return p[1] + "/" + p[2] + "/" + p[0]; }
+    function slash(ds) { if (!ds) return ""; var p = ds.split("-").map(Number); return p[0] + "년 " + p[1] + "월 " + p[2] + "일"; }
     function typ() { return TYPES[$("sp-type").value] || TYPES.exc; }
 
     function buildRows() {
         var h = "";
-        for (var i = 0; i < NV; i++) h += '<div class="sp-vr"><input list="sp-vendors" data-k="v' + i + '_name" placeholder="업체(삼정)" oninput="SP.onField(this)"><input data-k="v' + i + '_trade" placeholder="공종(굴착기)" oninput="SP.onField(this)"><input type="number" min="0" data-k="v' + i + '_n" placeholder="명" oninput="SP.onField(this)"><span></span></div>';
+        for (var i = 0; i < NV; i++) h += '<div class="sp-vr"><input list="sp-vendors" data-k="v' + i + '_name" placeholder="업체(삼정)" oninput="SP.onField(this)"><input type="number" min="0" data-k="v' + i + '_n" placeholder="명" oninput="SP.onField(this)"><span></span></div>';
         $("sp-vrows").innerHTML = h;
         $("sp-vendors").innerHTML = VENDOR_NAMES.map(function (v) { return '<option value="' + v + '">'; }).join("");
     }
     function composed() {
         var tot = 0, parts = [], names = [];
         for (var i = 0; i < NV; i++) {
-            var n = parseInt(getF("v" + i + "_n"), 10) || 0, v = getF("v" + i + "_name").trim(), t = getF("v" + i + "_trade").trim();
-            if (!n && !v && !t) continue;
-            tot += n; parts.push((t || v) + (n || "")); if (v && names.indexOf(v) < 0) names.push(v);
+            var n = parseInt(getF("v" + i + "_n"), 10) || 0, v = getF("v" + i + "_name").trim();
+            if (!n && !v) continue;
+            tot += n; parts.push(v + (n || "")); if (v && names.indexOf(v) < 0) names.push(v);
         }
         return { total: tot, text: tot ? tot + "명(" + parts.join(",") + ")" : "", names: names.join(",") };
     }
@@ -2304,7 +2304,7 @@ window.TBMST = {
     function nextDay() {
         var ds = $("sp-date").value || today(), p = ds.split("-").map(Number), d = new Date(p[0], p[1] - 1, p[2]); d.setDate(d.getDate() + 1);
         $("sp-date").value = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
-        for (var i = 0; i < NV; i++) ["name", "trade", "n"].forEach(function (s) { setF("v" + i + "_" + s, ""); });
+        for (var i = 0; i < NV; i++) ["name", "n"].forEach(function (s) { setF("v" + i + "_" + s, ""); });
         MAN.target = MAN.people = MAN.vendors = false; P = [[], []];
         autoFill(); renderStatic(); saveDraft(); toast("다음 건으로 넘겼습니다. 업체·인원·사진을 새로 넣어 주세요.");
     }
