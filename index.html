@@ -529,12 +529,12 @@
                     <span class="font-medium hidden sm:inline">청주 농수산물 도매시장 시설현대화사업 건축공사</span>
                     <span class="font-medium sm:hidden">청주 농수산물 도매시장</span>
                 </div>
-                <span id="header-progress-text" class="hidden"></span>
+                <span id="header-progress-text" class="hidden" style="display:none"></span>
             </div>
         </div>
     </header>
 
-    <div id="hero-dropzone" class="hidden"></div>
+    <div id="hero-dropzone" class="hidden" style="display:none"></div>
 
     <!-- 메인 영역 -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 no-print">
@@ -2223,12 +2223,12 @@ window.TBMST = {
     // 12개 엑셀(2026-11-10~25)에서 추출한 종류별 문구
     var TYPES = {
         exc:   { title: "특별 안전보건교육 일지", heading: "[19. 굴착면의 높이가 2m 이상이 되는 지반 굴착작업]", time: "13 : 30 ~ 15 : 30", own1: "서찬식", own2: "김지윤", content: EXC, done: DONE_A, mat: false },
-        msds:  { title: "특별 안전보건교육 일지(MSDS)", heading: "[35. 허가 및 관리 대상 유해물질의 제조 또는 취급작업] ", time: "07 : 30 ~ 09 : 30", own1: "전성용", own2: "하갑수", content: " 1. 취급물질의 성질 및 상태에 관한 사항", done: DONE_B, mat: true },
-        scaf:  { title: "특별 안전보건교육 일지", heading: "[26. 비계의 조립·해체 또는 변경작업]", time: "13 : 30 ~ 15 : 30", own1: "전성용", own2: "송준철", content: " 1. 비계의 조립순서 및 방법에 관한 사항", done: DONE_A, mat: false },
-        form:  { title: "특별 안전보건교육 일지", heading: "[25. 거푸집 동바리의 조립 또는 해체작업]", time: "07 : 30 ~ 09 : 30", own1: "정다운", own2: "황준호", content: " 1. 동바리의 조립방법 및 작업 절차에 관한 사항", done: DONE_A, mat: false },
-        lift:  { title: "특별 안전보건교육 일지", heading: "[13. 운반용 하역기계를 5대 이상 보유한 사업장에서 해당 기계로 하는 작업]", time: "09 : 00 ~ 11 : 00", own1: "정다운", own2: "이재현", content: " 1. 운반하역기계 및 부속설비의 점검에 관한 사항", done: DONE_A, mat: false },
-        fire:  { title: "특별 안전보건교육 일지", heading: "[38. 가연물이 있는 장소에서 하는 화재위험작업]", time: "07 : 30 ~ 09 : 30", own1: "정다운", own2: "윤중구", content: " 1. 작업준비 및 작업절차에 관한 사항", done: FIRE_DONE, mat: false },
-        crane: { title: "특별 안전보건교육 일지", heading: "[14. 1톤 이상 크레인 사용 작업 또는 1톤 미만 크레인 또는 호이스트 5대 보유 작업]", time: "09 : 10 ~ 11 : 10", own1: "정다운", own2: "최강호", content: " 1. 방호장치의 종류, 기능 및 취급에 관한 사항", done: DONE_A, mat: false }
+        msds:  { title: "특별 안전보건교육 일지(MSDS)", heading: "[35. 허가 및 관리 대상 유해물질의 제조 또는 취급작업] ", time: "07 : 30 ~ 09 : 30", own1: "전성용", own2: "하갑수", content: " 1. 취급물질의 성질 및 상태에 관한 사항\n\n 2. 유해물질이 인체에 미치는 영향\n\n 3. 국소배기장치 및 안전설비에 관한 사항\n\n 4. 안전작업방법 및 보호구 사용에 관한 사항\n\n 5. 그 밖에 안전·보건관리에 필요한 사항\n\n 상기와 같은 법에 규정된 교육 내용외 필요 시 하기와 같은\n 내용을 추가한다.\n\n 6. 산업안전(보건) 및 사고예방(직업병) 예방에 관한 사항\n\n 7. 산업안전보건법령 및 산업재해보상보험 제도에 관한 사항\n\n 8. 직무스트레스 예방 및 관리에 관한 사항\n\n 9. 직장 내 괴롭힘, 고객의 폭언 등으로 인한 건강장해 예방\n     및 관리에 관한 사항\n\n10. 기계·기구의 위험성과 작업의 순서 및 동선에 관한 사항\n\n11. 작업 개시 전 점검, 정리정돈 및 청소에 관한 사항\n\n12. 사고 발생 시 긴급조치 및 MSDS에 관한 사항\n\n13. 안전보건경영시스템 관련 교육 및 전파 등", done: DONE_B, mat: true },
+        scaf:  { title: "특별 안전보건교육 일지", heading: "[26. 비계의 조립·해체 또는 변경작업]", time: "13 : 30 ~ 15 : 30", own1: "전성용", own2: "송준철", content: " 1. 비계의 조립순서 및 방법에 관한 사항\n\n 2. 비계작업의 재료 취급 및 설치에 관한 사항\n\n 3. 추락재해 방지에 관한 사항\n\n 4. 보호구 착용에 관한 사항\n\n 5. 비계상부 작업 시 최대 적재하중에 관한 사항\n\n 6. 그 밖에 안전·보건관리에 필요한 사항\n\n 상기와 같은 법에 규정된 교육 내용외 필요 시 하기와 같은\n 내용을 추가한다.\n\n 7. 산업안전(보건) 및 사고예방(직업병) 예방에 관한 사항\n\n 8. 산업안전보건법령 및 산업재해보상보험 제도에 관한 사항\n\n 9. 직무스트레스 예방 및 관리에 관한 사항\n\n10. 직장 내 괴롭힘, 고객의 폭언 등으로 인한 건강장해 예방\n     및 관리에 관한 사항\n\n11. 기계·기구의 위험성과 작업의 순서 및 동선에 관한 사항\n\n12. 작업 개시 전 점검, 정리정돈 및 청소에 관한 사항\n\n13. 사고 발생 시 긴급조치 및 MSDS에 관한 사항\n\n14. 안전보건경영시스템 관련 교육 및 전파 등", done: DONE_A, mat: false },
+        form:  { title: "특별 안전보건교육 일지", heading: "[25. 거푸집 동바리의 조립 또는 해체작업]", time: "07 : 30 ~ 09 : 30", own1: "정다운", own2: "황준호", content: " 1. 동바리의 조립방법 및 작업 절차에 관한 사항\n\n 2. 조립재료의 취급방법 및 설치기준에 관한 사항\n\n 3. 조립 해체 시의 사고 예방에 관한 사항\n\n 4. 보호구 착용 및 점검에 관한 사항\n\n 5. 그 밖에 안전·보건관리에 필요한 사항\n\n 상기와 같은 법에 규정된 교육 내용외 필요 시 하기와 같은\n 내용을 추가한다.\n\n 6. 산업안전(보건) 및 사고예방(직업병) 예방에 관한 사항\n\n 7. 산업안전보건법령 및 산업재해보상보험 제도에 관한 사항\n\n 8. 직무스트레스 예방 및 관리에 관한 사항\n\n 9. 직장 내 괴롭힘, 고객의 폭언 등으로 인한 건강장해 예방\n     및 관리에 관한 사항\n\n10. 기계·기구의 위험성과 작업의 순서 및 동선에 관한 사항\n\n11. 작업 개시 전 점검, 정리정돈 및 청소에 관한 사항\n\n12. 사고 발생 시 긴급조치 및 MSDS에 관한 사항\n\n13. 안전보건경영시스템 관련 교육 및 전파 등", done: DONE_A, mat: false },
+        lift:  { title: "특별 안전보건교육 일지", heading: "[13. 운반용 하역기계를 5대 이상 보유한 사업장에서 해당 기계로 하는 작업]", time: "09 : 00 ~ 11 : 00", own1: "정다운", own2: "이재현", content: " 1. 운반하역기계 및 부속설비의 점검에 관한 사항\n\n 2. 작업순서와 방법에 관한 사항\n\n 3. 안전운전방법에 관한 사항\n\n 4. 화물의 취급 및 작업신호에 관한 사항\n\n 5. 그 밖에 안전·보건관리에 필요한 사항\n\n 상기와 같은 법에 규정된 교육 내용외 필요 시 하기와 같은\n 내용을 추가한다.\n\n 6. 산업안전(보건) 및 사고예방(직업병) 예방에 관한 사항\n\n 7. 산업안전보건법령 및 산업재해보상보험 제도에 관한 사항\n\n 8. 직무스트레스 예방 및 관리에 관한 사항\n\n 9. 직장 내 괴롭힘, 고객의 폭언 등으로 인한 건강장해 예방\n    및 관리에 관한 사항\n\n10. 기계·기구의 위험성과 작업의 순서 및 동선에 관한 사항\n\n11. 작업 개시 전 점검, 정리정돈 및 청소에 관한 사항\n\n12. 사고 발생 시 긴급조치 및 MSDS에 관한 사항\n\n13. 안전보건경영시스템 관련 교육 및 전파 등", done: DONE_A, mat: false },
+        fire:  { title: "특별 안전보건교육 일지", heading: "[38. 가연물이 있는 장소에서 하는 화재위험작업]", time: "07 : 30 ~ 09 : 30", own1: "정다운", own2: "윤중구", content: " 1. 작업준비 및 작업절차에 관한 사항\n\n 2. 작업장 내 위험물, 가연물의 사용·보관·설치 현황에 관한\n    사항\n\n 3. 화재위험작업에 따른 인근 인화성 액체에 대한 방호조치에\n    관한 사항\n\n 4. 화재위험작업으로 인한 불꽃, 불티 등의 흩날림 방지 조치에\n    관한 사항\n\n 5. 인화성 액체의 증기가 남아 있지 않도록 환기 등의 조치에\n    관한 사항\n\n 6. 화재감시자의 직무 및 피난교육 등 비상조치에 관한 사항\n\n 7. 그 밖에 안전·보건관리에 필요한 사항\n\n 상기와 같은 법에 규정된 교육 내용외 필요 시 하기와 같은\n 내용을 추가한다.\n\n 8. 산업안전(보건) 및 사고예방(직업병) 예방에 관한 사항\n\n 9. 산업안전보건법령 및 산업재해보상보험 제도에 관한 사항\n\n10. 직무스트레스 예방 및 관리, 직장 내 괴롭힘, 고객의 폭언\n     등으로 인한 건강장해 예방 및 관리에 관한 사항\n\n11. 작업 개시 전 점검, 정리정돈 및 청소에 관한 사항\n\n12. 사고 발생 시 긴급조치 및 MSDS에 관한 사항\n\n13. 안전보건경영시스템 관련 교육 및 전파 등", done: FIRE_DONE, mat: false },
+        crane: { title: "특별 안전보건교육 일지", heading: "[14. 1톤 이상 크레인 사용 작업 또는 1톤 미만 크레인 또는 호이스트 5대 보유 작업]", time: "09 : 10 ~ 11 : 10", own1: "정다운", own2: "최강호", content: " 1. 방호장치의 종류, 기능 및 취급에 관한 사항\n\n 2. 걸고리·와이어로프 및 비상정지장치 등 기계·기구의 점검에 관한 사항\n\n 3. 화물의 취급 및 작업방법에 관한 사항\n\n 4. 신호방법 및 공동작업에 관한 사항\n\n 5. 그 밖에 안전·보건관리에 필요한 사항\n\n 상기와 같은 법에 규정된 교육 내용외 필요 시 하기와 같은\n 내용을 추가한다.\n\n 6. 산업안전(보건) 및 사고예방(직업병) 예방에 관한 사항\n\n 7. 산업안전보건법령 및 산업재해보상보험 제도에 관한 사항\n\n 8. 직무스트레스 예방 및 관리에 관한 사항\n\n 9. 직장 내 괴롭힘, 고객의 폭언 등으로 인한 건강장해 예방\n     및 관리에 관한 사항\n\n10. 기계·기구의 위험성과 작업의 순서 및 동선에 관한 사항\n\n11. 작업 개시 전 점검, 정리정돈 및 청소에 관한 사항\n\n12. 사고 발생 시 긴급조치 및 MSDS에 관한 사항\n\n13. 안전보건경영시스템 관련 교육 및 전파 등", done: DONE_A, mat: false }
     };
     var REG_LEFT = [" 1. 산업안전 및 사고예방에 관한 사항", " 2. 산업보건 및 직업병 예방에 관한 사항", " 3. 위험성 평가에 관한 사항", " 4. 건강증진 및 질병 예방에 관한 사항", " 5. 유해·위험 작업환경 관리에 관한 사항", " 6. 산업안전보건법령 및 산업재해보상보험 제도에 관한 사항", " 7. 직무스트레스 예방 및 관리에 관한 사항", " 8. 직장 내 괴롭힘, 고객의 폭언 등으로 인한 건강장해 예방\n    및 관리에 관한 사항", " 9. 폭염·한파에 작업함에 따라 발생하는 건강장해 예방 및\n    응급조치에 관한 사항", "10. 화재 ·폭발 시 대피에 관한 사항", " 상기와 같은 법에 규정된 교육 내용외 필요 시 하기와\n같은 내용을 추가한다.", "11. 안전보건경영시스템 관련 교육 및 전파\n   - 본사 및 현장 안전관리방침 및  목표\n   - TBM활동 / 위험성평가 협의체 회의\n   - 사업주간 협의체회의 / 노사합동점검\n   - 안전교육 / 안전점검", "12. 표준안전작업에 관한 사항", "13. 보호구 및 안전장치 취급과 사용에 관한 사항", "14. 현장 안전보건관리규정에 관한 사항", "15. 기타 안전관리에 필요한 사항"].join("\n\n");
     var REG_ACC = "타사 사고사례 전파(울산 화력발전소 붕괴사고)";
@@ -2303,7 +2303,7 @@ window.TBMST = {
         var h = "";
         for (var i = 0; i < 2; i++) {
             var L = P[i];
-            h += '<div class="dl-cs" style="margin-top:6px"><div class="dl-cs-h"><span>' + (i + 1) + '번 칸 (' + (MODE === "regular" ? (i === 0 ? "교육 장면" : "교육 장면(이어서)") : (i === 0 ? "근로자 얼굴" : "신분증+기초안전보건교육증")) + ') — ' + L.length + '장</span><span><button type="button" class="dl-btn sub" style="padding:4px 9px" onclick="SP.pick(' + i + ')">+ 사진 추가</button> ' + (L.length ? '<button type="button" class="dl-btn sub" style="padding:4px 9px" onclick="SP.clearSlot(' + i + ')">비우기</button>' : "") + '</span></div>' +
+            h += '<div class="dl-cs" style="margin-top:6px"><div class="dl-cs-h"><span>' + (i + 1) + '번 칸 (' + (MODE === "regular" ? (i === 0 ? "교육 장면" : "교육 장면(이어서)") : (i === 0 ? "근로자 얼굴" : "신분증+기초안전보건교육증")) + ') — ' + L.length + '장</span><span><button type="button" class="dl-btn sub" style="padding:4px 9px" onclick="SP.pick(' + i + ')">+ 사진 추가</button> ' + (L.length && i === 1 && MODE !== "regular" ? '<button type="button" class="dl-btn ai" style="padding:4px 9px" onclick="SP.cropIds()">AI로 신분증만 자르기</button> ' + (L.some(function (p) { return p.orig; }) ? '<button type="button" class="dl-btn sub" style="padding:4px 9px" onclick="SP.uncropIds()">원본으로</button> ' : "") : "") + (L.length ? '<button type="button" class="dl-btn sub" style="padding:4px 9px" onclick="SP.clearSlot(' + i + ')">비우기</button>' : "") + '</span></div>' +
                 '<div class="sp-th">' + L.map(function (p, n) { return '<div class="sp-t" style="background-image:url(' + p.url + ')"><button type="button" class="x" onclick="SP.removePhoto(' + i + ',' + n + ')">×</button></div>'; }).join("") + (L.length ? "" : '<div class="dl-hint" style="grid-column:1/-1">여러 장을 한 번에 선택해서 넣을 수 있습니다.</div>') + '</div></div>';
         }
         var el = $("sp-photos"); if (el.getAttribute("data-h") !== h) { el.innerHTML = h; el.setAttribute("data-h", h); }
@@ -2321,7 +2321,7 @@ window.TBMST = {
     }
     function layoutBoxes() {
         var n0 = P[0].length, n1 = P[1].length, h0 = TOTAL / 2;
-        if (n0 + n1) { var w0 = Math.max(1, n0), w1 = Math.max(1, n1); h0 = Math.min(TOTAL - 55, Math.max(55, TOTAL * Math.pow(w0, 0.7) / (Math.pow(w0, 0.7) + Math.pow(w1, 0.7)))); }
+        // 양식대로 위·아래 칸을 절반씩 고정(사진 수와 상관없음)
         for (var i = 0; i < 2; i++) {
             var box = $("sp-box" + i), L = P[i], H = i === 0 ? h0 : TOTAL - h0;
             box.style.height = H + "mm"; box.style.backgroundImage = "none";
@@ -2355,6 +2355,25 @@ window.TBMST = {
         toast("사진 " + arr.length + "장 처리 중…");
         Promise.all(arr.map(readFile)).then(function (rs) { P[i] = P[i].concat(rs); renderStatic(); saveDraft(); toast(i === 0 ? "얼굴 사진 " + P[i].length + "장" : "신분증·교육증 사진 " + P[i].length + "장 — 크기를 자동 조절했습니다."); }).catch(function (e) { toast(e.message); });
     }
+    function loadImg(u) { return new Promise(function (res, rej) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { rej(new Error("이미지 오류")); }; im.src = u; }); }
+    async function cropIds() {
+        var L = P[1], ok = 0, no = 0, fail = 0; if (!L.length) return;
+        for (var n = 0; n < L.length; n++) {
+            var p = L[n]; if (p.orig) { ok++; continue; }
+            toast("신분증 부분 찾는 중… " + (n + 1) + "/" + L.length);
+            try {
+                var r = await fetch("/api/crop", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ image: p.url }) });
+                var j = await r.json().catch(function () { return {}; }); if (!r.ok) throw new Error(j.error || r.status);
+                if (!j.found) { no++; continue; }
+                var im = await loadImg(p.url), b = j.box, sx = Math.round(b.x * im.width), sy = Math.round(b.y * im.height), sw = Math.round(b.w * im.width), sh = Math.round(b.h * im.height);
+                var c = document.createElement("canvas"); c.width = sw; c.height = sh; c.getContext("2d").drawImage(im, sx, sy, sw, sh, 0, 0, sw, sh);
+                p.orig = p.url; p.origAr = p.ar; p.url = c.toDataURL("image/jpeg", 0.88); p.ar = sw / sh; ok++;
+            } catch (e) { fail++; }
+        }
+        renderStatic(); saveDraft();
+        toast("자르기 완료 " + ok + "장" + (no ? " · 못 찾음 " + no + "장(원본 유지)" : "") + (fail ? " · 실패 " + fail + "장(원본 유지)" : "") + " — 이상하면 [원본으로]");
+    }
+    function uncropIds() { P[1].forEach(function (p) { if (p.orig) { p.url = p.orig; p.ar = p.origAr; delete p.orig; delete p.origAr; } }); renderStatic(); saveDraft(); }
     function removePhoto(i, n) { P[i].splice(n, 1); renderStatic(); saveDraft(); }
     function clearSlot(i) { P[i] = []; renderStatic(); saveDraft(); }
 
@@ -2452,7 +2471,7 @@ window.TBMST = {
     window.openSpecialModal = function () { openMode("special"); };
     window.openRegularModal = function () { openMode("regular"); };
     window.closeSpecialModal = function () { root.classList.remove("open"); document.body.classList.remove("sp-open"); document.body.style.overflow = ""; };
-    window.SP = { mode: function () { return MODE; }, addMonthly: addMonthly, onField: onField, onType: onType, onDate: onDate, pick: pick, addPhotos: addPhotos, clearSlot: clearSlot, removePhoto: removePhoto, nextDay: nextDay, resetAll: resetAll, getState: getState, setState: setState };
+    window.SP = { cropIds: cropIds, uncropIds: uncropIds, mode: function () { return MODE; }, addMonthly: addMonthly, onField: onField, onType: onType, onDate: onDate, pick: pick, addPhotos: addPhotos, clearSlot: clearSlot, removePhoto: removePhoto, nextDay: nextDay, resetAll: resetAll, getState: getState, setState: setState };
 })();
 
 </script>
