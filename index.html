@@ -520,106 +520,26 @@
                     </div>
                     <div>
                         <span class="text-lg font-bold text-slate-900 tracking-tight">안전서류(SafetyBuild)</span>
-                        <span class="hidden sm:inline-block ml-2 text-xs font-medium px-2 py-0.5 bg-brand-50 text-brand-700 rounded-md border border-brand-200">건설안전 서류 포털</span>
+                        <span class="hidden md:inline-block ml-2 text-xs font-medium px-2 py-0.5 bg-brand-50 text-brand-700 rounded-md border border-brand-200">건설안전보건관리 서류 통합 포털</span>
                     </div>
                 </div>
 
-                <div class="flex items-center gap-3 sm:gap-4">
-                    <button onclick="openTbmAutoModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
-                        <i data-lucide="camera" class="w-4 h-4"></i>
-                        <span>사진만 넣고 TBM 자동완성</span>
-                    </button>
-                    <button onclick="openDailyModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-brand-50 text-brand-700 border border-brand-300 text-xs sm:text-sm font-semibold shadow-sm transition-colors">
-                        <i data-lucide="clipboard-check" class="w-4 h-4"></i>
-                        <span>사진으로 일일점검일지</span>
-                    </button>
-                    <button onclick="openPatrolModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-brand-50 text-brand-700 border border-brand-300 text-xs sm:text-sm font-semibold shadow-sm transition-colors">
-                        <i data-lucide="footprints" class="w-4 h-4"></i>
-                        <span>사진으로 순회점검일지</span>
-                    </button>
-                    <button onclick="openSpecialModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-brand-50 text-brand-700 border border-brand-300 text-xs sm:text-sm font-semibold shadow-sm transition-colors">
-                        <i data-lucide="graduation-cap" class="w-4 h-4"></i>
-                        <span>특별안전보건교육</span>
-                    </button>
-                    <button onclick="openRegularModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-brand-50 text-brand-700 border border-brand-300 text-xs sm:text-sm font-semibold shadow-sm transition-colors">
-                        <i data-lucide="calendar-check" class="w-4 h-4"></i>
-                        <span>정기안전보건교육</span>
-                    </button>
-                    <button onclick="openFeeModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-brand-50 text-brand-700 border border-brand-300 text-xs sm:text-sm font-semibold shadow-sm transition-colors">
-                        <i data-lucide="wallet" class="w-4 h-4"></i>
-                        <span>산업안전보건관리비</span>
-                    </button>
-                    <div class="hidden lg:flex items-center gap-2 text-sm text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg">
-                        <i data-lucide="building-2" class="w-4 h-4 text-brand-600"></i>
-                        <span class="font-medium">청주 농수산물 도매시장 시설현대화사업 건축공사</span>
-                    </div>
-                    <div class="flex items-center gap-2 text-sm">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-50 text-brand-700 font-semibold border border-brand-200">
-                            <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600"></i>
-                            <span>완료율 <span id="header-progress-text">0%</span></span>
-                        </span>
-                    </div>
+                <div class="flex items-center gap-2 text-sm text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg">
+                    <i data-lucide="building-2" class="w-4 h-4 text-brand-600"></i>
+                    <span class="font-medium hidden sm:inline">청주 농수산물 도매시장 시설현대화사업 건축공사</span>
+                    <span class="font-medium sm:hidden">청주 농수산물 도매시장</span>
                 </div>
+                <span id="header-progress-text" class="hidden"></span>
             </div>
         </div>
     </header>
 
-    <!-- 히어로 배너 -->
-    <section class="bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 text-white py-10 sm:py-12 relative overflow-hidden no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-                <div class="max-w-2xl">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-brand-100 text-xs font-medium mb-3">
-                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sky-300"></i>
-                        <span>일일 · 월별 안전서류 관리</span>
-                    </div>
-                    <h1 class="text-2xl sm:text-4xl font-bold tracking-tight mb-3 leading-tight">
-                        건설안전보건관리 서류 통합 포털
-                    </h1>
-                    <p class="text-brand-100 text-sm sm:text-base mb-6 leading-relaxed">
-                        현장 안전서류를 한곳에서 조회하고 이행 현황을 점검하세요. 작업 전 안전보건교육 일지는 사진 6장을 넣으면 즉시 완성되어 A4 2장으로 출력됩니다.
-                    </p>
-
-                    <div class="relative max-w-xl">
-                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                            <i data-lucide="search" class="w-5 h-5 text-slate-400"></i>
-                        </div>
-                        <input
-                            type="text"
-                            id="search-input"
-                            placeholder="서류명, 관련 법령, 또는 키워드 검색 (예: TBM, 위험성평가, 안전관리비...)"
-                            class="w-full pl-11 pr-24 py-3 bg-white text-slate-900 placeholder-slate-400 rounded-xl shadow-lg focus:outline-none focus:ring-4 focus:ring-brand-400/40 text-sm"
-                        >
-                        <button
-                            id="clear-search-btn"
-                            class="hidden absolute inset-y-0 right-2 my-auto h-8 px-3 text-xs font-medium text-slate-500 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
-                        >
-                            초기화
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 빠른 사진 드롭존 -->
-                <div
-                    id="hero-dropzone"
-                    onclick="openTbmAutoModal()"
-                    class="w-full lg:w-96 bg-white/10 hover:bg-white/15 backdrop-blur-md border-2 border-dashed border-sky-300/80 rounded-2xl p-6 text-center cursor-pointer transition-all shadow-xl"
-                >
-                    <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-brand-500/30 border border-sky-200/40 flex items-center justify-center">
-                        <i data-lucide="image-plus" class="w-6 h-6 text-sky-200"></i>
-                    </div>
-                    <p class="text-base font-bold text-white mb-1">여기에 사진 놓기 / 클릭해서 자동완성</p>
-                    <p class="text-xs text-brand-100 leading-relaxed">
-                        교육 현장 사진(최대 6장)을 넣으면 TBM 일지와 사진대지가 바로 채워집니다.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+    <div id="hero-dropzone" class="hidden"></div>
 
     <!-- 메인 영역 -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 no-print">
-        <div class="flex overflow-x-auto pb-2 mb-6 gap-2" id="category-tabs">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 no-print">
+        <div class="flex flex-col lg:flex-row lg:items-center gap-3 mb-5">
+        <div class="flex overflow-x-auto pb-1 gap-2 lg:flex-1" id="category-tabs">
             <button data-category="all" class="tab-btn active flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-brand-600 text-white shadow-sm shadow-brand-600/20">
                 <i data-lucide="layers" class="w-4 h-4"></i>
                 <span>전체 서류</span>
@@ -635,6 +555,12 @@
                 <span>월별안전서류</span>
                 <span class="count-badge ml-1 px-2 py-0.5 text-xs rounded-full bg-slate-100 text-slate-600">3</span>
             </button>
+        </div>
+        <div class="relative w-full lg:w-96 shrink-0">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><i data-lucide="search" class="w-4 h-4 text-slate-400"></i></div>
+            <input type="text" id="search-input" placeholder="서류 검색 (예: TBM, 위험성평가, 안전관리비)" class="w-full pl-9 pr-16 py-2.5 bg-white text-slate-900 placeholder-slate-400 border border-slate-200 rounded-xl shadow-sm focus:outline-none focus:ring-4 focus:ring-brand-400/30 text-sm">
+            <button id="clear-search-btn" class="hidden absolute inset-y-0 right-2 my-auto h-7 px-2 text-xs font-medium text-slate-500 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">초기화</button>
+        </div>
         </div>
 
         <div id="documents-container" class="space-y-10"></div>
@@ -1202,7 +1128,7 @@
             { id: 'd-04', category: 'daily', title: '특별 안전보건교육 일지', law: '산업안전보건법 제29조 · 시행규칙 별표5', desc: '작업종류(굴착기·타설/MSDS·크레인)와 업체별 인원을 넣고 사진 2장을 올리면 교육일지와 사진대지가 A4 2장으로 출력됩니다.', checklist: ['작업종류(법정 특별교육 대상) 확인', '교육일자·시간·업체별 인원·교육자 확인', '교육 장면·이수증 사진 확인'] },
 
             { id: 'm-01', category: 'monthly', title: '월간 정기 안전보건교육 일지', law: '산업안전보건법 제29조', desc: '교육일자와 업체별 인원을 넣고 교육 사진을 올리면 정기교육 일지와 사진대지가 A4 2장으로 출력됩니다.', checklist: ['월간 법정 교육시간 충족 여부', '교육 참석자 서명 및 사진 증빙', '법령·재해사례 교육 내용 반영'] },
-            { id: 'm-02', category: 'monthly', title: '산업안전보건관리비 사용내역서', law: '건설업 산업안전보건관리비 계상 및 사용기준', desc: '그 달 엑셀을 불러오고 협력사 스캔(내역서+실적집계표)을 올리면 AI가 읽어 모든 시트에 연동해 입력합니다.', checklist: ['항목별 사용금액 및 증빙 영수증 대조', '목적 외 사용 항목 여부 검토', '누계 집행률 및 잔액 확인'] },
+            { id: 'm-02', category: 'monthly', title: '산업안전보건관리비 사용내역서', law: '건설업 산업안전보건관리비 계상 및 사용기준', desc: '전달 엑셀을 불러오면 전월누계·날짜가 자동으로 이월되고, 라인건설·협력사 스캔을 올리면 AI가 읽어 모든 시트에 연동해 입력합니다.', checklist: ['항목별 사용금액 및 증빙 영수증 대조', '목적 외 사용 항목 여부 검토', '누계 집행률 및 잔액 확인'] },
             { id: 'm-03', category: 'monthly', title: '월간 합동안전보건점검 결과보고서', law: '산업안전보건법 제64조', desc: '도급인·수급인 합동점검 실시 결과 및 시정조치 이행 현황을 보고합니다.', checklist: ['합동점검 참여자 및 점검 구역 기록', '지적사항별 조치기한 및 완료 여부', '반복 지적 공종 개선대책 수립'] }
         ];
 
