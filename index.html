@@ -1133,12 +1133,21 @@
                         <div id="fee-xinfo" class="dl-hint">파일은 서버로 올라가지 않고 이 브라우저 안에서만 읽습니다(파일이 커도 됩니다).</div>
                     </div>
                     <div class="dl-panel">
-                        <h4>2. 협력사 스캔본 읽기</h4>
-                        <div class="dl-drop" id="fee-sdrop" onclick="document.getElementById('fee-sfile').click()">스캔 PDF 또는 사진(여러 개 가능)</div>
-                        <input type="file" id="fee-sfile" accept="application/pdf,image/*" multiple style="display:none" onchange="FEE.addScans(this.files);this.value=''">
+                        <h4>2. 라인건설 명세서+계산서 스캔본 읽기</h4>
+                        <div class="dl-drop" onclick="document.getElementById('fee-ofile').click()">라인건설 거래명세서·세금계산서 (PDF 또는 사진)</div>
+                        <input type="file" id="fee-ofile" accept="application/pdf,image/*" multiple style="display:none" onchange="FEE.addScans(this.files,'own');this.value=''">
+                        <div id="fee-olist"></div>
+                        <div class="dl-row"><button type="button" class="dl-btn ai" id="fee-readOwn" onclick="FEE.read('own')">AI로 읽기</button><button type="button" class="dl-btn sub" onclick="FEE.clearScans('own')">목록 비우기</button></div>
+                        <div class="dl-hint">읽은 줄은 항목별 사용내역에서 <b>라인건설 줄로 맨 위쪽</b>(항목마다 협력사보다 먼저)에 들어갑니다. 금액은 부가세 제외 공급가액 기준입니다.</div>
+                    </div>
+                    <div class="dl-panel">
+                        <h4>3. 협력사 스캔본 읽기</h4>
+                        <div class="dl-drop" onclick="document.getElementById('fee-sfile').click()">협력사 스캔 PDF 또는 사진(여러 개 가능)</div>
+                        <input type="file" id="fee-sfile" accept="application/pdf,image/*" multiple style="display:none" onchange="FEE.addScans(this.files,'vendor');this.value=''">
                         <div id="fee-slist"></div>
-                        <div class="dl-row"><button type="button" class="dl-btn ai" id="fee-readBtn" onclick="FEE.read()">AI로 읽기</button><button type="button" class="dl-btn sub" onclick="FEE.clearScans()">스캔 목록 비우기</button></div>
-                        <div class="dl-warn">AI가 숫자를 잘못 읽을 수 있습니다. 읽은 결과는 오른쪽에서 <b>종이와 눈으로 대조</b>한 뒤 내려받으세요. 줄 합계와 종이 합계가 다르면 빨간 경고가 뜹니다. 한 번에 많은 쪽을 읽으면 시간·비용이 늘어나므로, 내역서·실적집계표가 있는 쪽 번호를 적어 주세요.</div>
+                        <div class="dl-row"><button type="button" class="dl-btn ai" id="fee-readBtn" onclick="FEE.read('vendor')">AI로 읽기</button><button type="button" class="dl-btn sub" onclick="FEE.clearScans('vendor')">목록 비우기</button></div>
+                        <div class="dl-hint">협력사 줄은 라인건설 줄 <b>다음에</b> 들어갑니다. 내역서·실적집계표가 있는 쪽 번호를 적어 주세요.</div>
+                        <div class="dl-warn">AI가 숫자를 잘못 읽을 수 있습니다. 읽은 결과는 오른쪽에서 <b>종이와 눈으로 대조</b>한 뒤 내려받으세요. 줄 합계와 종이 합계가 다르면 빨간 경고가 뜹니다. 한 번에 많은 쪽을 읽으면 시간·비용이 늘어납니다.</div>
                     </div>
                 </div>
                 <div class="dl-sheets" id="fee-view" style="align-items:stretch;overflow-x:auto">
@@ -2906,16 +2915,17 @@ window.TBMST = {
             var im = new Image(); im.onload = function () { var k = Math.min(1, maxSide / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", 0.82)); }; im.onerror = function () { rej(new Error("이미지를 열 수 없습니다")); }; im.src = src;
         });
     }
-    function addScans(files) {
-        Array.prototype.forEach.call(files, function (f) { S.scans.push({ file: f, name: f.name, pdf: /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name), range: "" }); });
+    function addScans(files, group) {
+        Array.prototype.forEach.call(files, function (f) { S.scans.push({ file: f, group: group || "vendor", name: f.name, pdf: /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name), range: "" }); });
         renderScans();
     }
-    function clearScans() { S.scans = []; renderScans(); }
+    function clearScans(group) { S.scans = S.scans.filter(function (s) { return s.group !== group; }); renderScans(); }
     function renderScans() {
-        $("fee-slist").innerHTML = S.scans.map(function (s, i) {
+        ["own", "vendor"].forEach(function (g) { $(g === "own" ? "fee-olist" : "fee-slist").innerHTML = S.scans.map(function (s, i) { return s.group === g ? scanCard(s, i) : ""; }).join(""); });
+    }
+    function scanCard(s, i) {
             return '<div class="fee-doc"><h5><span>' + esc(s.name) + '</span><button type="button" class="dl-btn sub" style="padding:2px 8px" onclick="FEE.delScan(' + i + ')">삭제</button></h5>' +
                 (s.pdf ? '<label class="f">읽을 쪽 번호 (예: 24-25 또는 24,25,30)</label><input type="text" style="width:100%" value="' + esc(s.range) + '" oninput="FEE.setRange(' + i + ',this.value)" placeholder="예: 24-25">' : '<span class="fee-tag">사진 1쪽</span>') + '</div>';
-        }).join("");
     }
     function parseRange(t) { var out = []; String(t || "").split(/[,\s]+/).forEach(function (p) { var m = /^(\d+)(?:-(\d+))?$/.exec(p); if (!m) return; var a = +m[1], b = m[2] ? +m[2] : a; for (var k = a; k <= b && out.length < 40; k++) if (out.indexOf(k) < 0) out.push(k); }); return out; }
 
@@ -2933,24 +2943,25 @@ window.TBMST = {
         return out;
     }
 
-    async function read() {
+    async function read(group) {
         if (!S.base) { toast("먼저 그 달 엑셀을 불러오세요"); return; }
-        if (!S.scans.length) { toast("스캔 파일을 올려 주세요"); return; }
-        var btn = $("fee-readBtn"); btn.disabled = true;
+        group = group || "vendor"; var list = S.scans.filter(function (s) { return s.group === group; });
+        if (!list.length) { toast("스캔 파일을 올려 주세요"); return; }
+        var btn = $(group === "own" ? "fee-readOwn" : "fee-readBtn"); btn.disabled = true;
         try {
             var all = [];
-            for (var i = 0; i < S.scans.length; i++) { btn.textContent = "페이지 만드는 중…"; (await renderPages(S.scans[i])).forEach(function (p) { all.push(p); }); }
+            for (var i = 0; i < list.length; i++) { btn.textContent = "페이지 만드는 중…"; (await renderPages(list[i])).forEach(function (p) { all.push(p); }); }
             if (all.length > 24) throw new Error("한 번에 24쪽까지만 읽습니다(지금 " + all.length + "쪽)");
             var res = [];
             for (var k = 0; k < all.length; k += 3) {
                 btn.textContent = "AI가 읽는 중… (" + Math.min(k + 3, all.length) + "/" + all.length + ")";
                 var batch = all.slice(k, k + 3).map(function (p, j) { return { page: k + j + 1, image: p.image }; });
-                var r = await fetch("/api/fee", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pages: batch }) });
+                var r = await fetch("/api/fee", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pages: batch, mode: group }) });
                 var j = await r.json().catch(function () { return {}; });
                 if (!r.ok) throw new Error(j.error || ("서버 오류 " + r.status));
                 (j.pages || []).forEach(function (p) { p.label = all[p.page - 1].label; res.push(p); });
             }
-            ingest(res); S.tab = "docs"; render();
+            (group === "own" ? ingestOwn : ingest)(res); S.tab = "docs"; render();
             toast("읽기 완료 — 오른쪽에서 종이와 대조해 확인하세요");
         } catch (e) { toast("실패: " + e.message); }
         btn.disabled = false; btn.textContent = "AI로 읽기";
@@ -2970,6 +2981,16 @@ window.TBMST = {
             }
         });
         S.docs.forEach(function (d) { if (d.row === undefined || d.row === null) d.row = matchRow(d.vendor); });
+    }
+    function ingestOwn(pages) { // 거래명세서·세금계산서 -> 자사 묶음(맨 앞)
+        var own = S.docs[0], n = 0;
+        pages.forEach(function (p) {
+            if (p.kind !== "invoice") return;
+            (p.lines || []).forEach(function (l) { l.inv = true; own.lines.push(l); n++; });
+            if (p.check) own.checks.push(p.label + ": " + p.check);
+            own.src.push(p.label + (p.supplier ? " (" + p.supplier + ")" : ""));
+        });
+        if (!n) toast("거래명세서·세금계산서 줄을 찾지 못했습니다");
     }
     function newDoc(p) {
         var d = { vendor: p.vendor || "", month: p.month || "", row: null, summary: p.summary || null, lines: [], checks: [], src: [p.label], paperTotal: null };
@@ -3042,7 +3063,7 @@ window.TBMST = {
                 s.rows.map(function (r) { return "<tr><td class='l'>" + r.cat + ". " + esc(CATS[r.cat - 1]) + "</td><td>" + won(r.plan) + "</td><td>" + won(r.prev) + "</td><td>" + won(r.month) + "</td><td>" + won(r.cum) + "</td></tr>"; }).join("") +
                 '<tr class="tot"><td class="l">총계</td><td>' + won(s.total.plan) + "</td><td>" + won(s.total.prev) + "</td><td>" + won(s.total.month) + "</td><td>" + won(s.total.cum) + "</td></tr></table>";
             var ln = d.lines.map(function (l, j) {
-                var inp = function (k, w, num) { return '<td' + (k === "qty" && l.mismatch || k === "price" && l.mismatch ? ' class="bad"' : "") + '><input type="text" style="width:' + w + 'px' + (num ? ";text-align:right" : "") + '" value="' + esc(num ? (l[k] === null || l[k] === undefined ? "" : l[k]) : l[k]) + '" oninput="FEE.setLine(' + i + "," + j + ",'" + k + "',this.value)\"></td>"; };
+                var inp = function (k, w, num) { return '<td' + (k === "qty" && l.mismatch || k === "price" && l.mismatch || k === "cat" && /추정/.test(l.note || "") ? ' class="bad"' : "") + '><input type="text" style="width:' + w + 'px' + (num ? ";text-align:right" : "") + '" value="' + esc(num ? (l[k] === null || l[k] === undefined ? "" : l[k]) : l[k]) + '" oninput="FEE.setLine(' + i + "," + j + ",'" + k + "',this.value)\"></td>"; };
                 return "<tr>" + inp("cat", 26, 1) + inp("m", 26, 1) + inp("d", 26, 1) + inp("item", 150) + inp("spec", 70) + inp("qty", 46, 1) + inp("price", 76, 1) + '<td style="text-align:right;white-space:nowrap">' + (l.amount !== null && l.amount !== undefined ? won(l.amount) : "") + '</td><td><button type="button" onclick="FEE.delLine(' + i + "," + j + ')">✕</button></td></tr>';
             }).join("");
             return '<div class="fee-doc"' + (d.own ? ' style="background:#f4f9f1"' : "") + '><h5><span>' + esc(d.src.join(" + ")) + '</span>' + (d.own ? "" : '<button type="button" class="dl-btn sub" style="padding:2px 8px" onclick="FEE.delDoc(' + i + ')">이 묶음 삭제</button>') + '</h5>' +
