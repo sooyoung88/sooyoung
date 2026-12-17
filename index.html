@@ -1045,6 +1045,7 @@
                     <p>① 전달 엑셀을 불러오고(전월누계·날짜 자동 이월) → ② 협력사 스캔본(내역서+실적집계표)을 올리면 → AI가 읽어 표로 보여주고 → ③ 확인 후 엑셀 양식 그대로 내려받습니다.</p>
                 </div>
                 <div style="display:flex;gap:8px">
+                    <button type="button" class="dl-btn sub" onclick="ST.save('fee')">저장</button><button type="button" class="dl-btn sub" onclick="ST.open('fee')">저장된 목록</button>
                     <button type="button" class="dl-btn white" id="fee-dl" onclick="FEE.download()">엑셀 내려받기</button>
                     <button type="button" class="dl-btn ghost" onclick="closeFeeModal()">닫기 ✕</button>
                 </div>
@@ -1858,6 +1859,7 @@ window.TBMST = {
   var CFG = {
     tbm: { label: "TBM일지", mod: function () { return window.TBMST; } },
     daily: { label: "일일안전보건점검일지", mod: function () { return { date: function () { return document.getElementById("dl-date").value; }, get: async function () { return window.DL.getState(); }, set: function (o) { window.DL.setState(o); } }; } },
+    fee: { label: "산업안전보건관리비(월별 작업)", mod: function () { return { date: function () { return window.FEE.monthKey(); }, get: async function () { return window.FEE.getState(); }, set: function (o) { window.FEE.setState(o); } }; } },
     special: { label: "특별안전보건교육일지", mod: function () { return { date: function () { return document.getElementById("sp-date").value; }, get: async function () { var o = window.SP.getState(); var tot = o.photos[0].length + o.photos[1].length, side = tot <= 4 ? 1000 : tot <= 10 ? 720 : tot <= 20 ? 560 : 440; o.photos = await Promise.all(o.photos.map(function (L) { return Promise.all(L.map(async function (p) { return { url: await ST.shrink(p.url, side, 0.7), ar: p.ar }; })); })); return o; }, set: function (o) { window.SP.setState(o); } }; } },
     regular: { label: "정기안전보건교육일지", mod: function () { return { date: function () { return document.getElementById("sp-date").value; }, get: async function () { var o = window.SP.getState(); var tot = o.photos[0].length + o.photos[1].length, side = tot <= 4 ? 1000 : tot <= 10 ? 720 : tot <= 20 ? 560 : 440; o.photos = await Promise.all(o.photos.map(function (L) { return Promise.all(L.map(async function (p) { return { url: await ST.shrink(p.url, side, 0.7), ar: p.ar }; })); })); return o; }, set: function (o) { window.SP.setState(o); } }; } },
     patrol: { label: "순회점검일지", mod: function () { return { date: function () { return document.getElementById("pt-date").value; }, get: async function () { return window.PT.getState(); }, set: function (o) { window.PT.setState(o); } }; } }
@@ -1895,7 +1897,7 @@ window.TBMST = {
     shrink: shrink,
     save: async function (type) {
       var m = CFG[type].mod(), date = m.date();
-      if (!date) { toast("먼저 날짜를 입력하세요."); return; }
+      if (!date) { toast("먼저 날짜(전달 엑셀)를 입력하세요."); return; }
       try {
         toast("저장 중…", 20000);
         var body = JSON.stringify({ type: type, date: date, data: await m.get() });
@@ -1911,7 +1913,7 @@ window.TBMST = {
         var j = await api("/api/doc?type=" + type);
         var items = (j.items || []).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
         box.innerHTML = items.length ? items.map(function (it) {
-          return '<div class="it"><b>' + esc(it.date) + ' (' + dow(it.date) + ')</b><small>' + esc(fmtT(it.savedAt)) + '</small><button class="go" onclick="ST.load(\'' + it.date + '\')">불러오기</button><button class="rm" onclick="ST.del(\'' + it.date + '\')">삭제</button></div>';
+          return '<div class="it"><b>' + (cur === "fee" ? it.date.slice(0, 4) + "년 " + (+it.date.slice(5, 7)) + "월" : esc(it.date) + ' (' + dow(it.date) + ')') + '</b><small>' + esc(fmtT(it.savedAt)) + '</small><button class="go" onclick="ST.load(\'' + it.date + '\')">불러오기</button><button class="rm" onclick="ST.del(\'' + it.date + '\')">삭제</button></div>';
         }).join("") : '<p style="padding:12px;color:#64748b">저장된 문서가 없습니다.</p>';
       } catch (e) { box.innerHTML = '<p style="padding:12px;color:#b91c1c">' + esc(e.message) + '</p>'; }
     },
@@ -2839,11 +2841,20 @@ window.TBMST = {
             var ny = S.base.ym.y, nm = S.base.ym.m + 1; if (nm > 12) { nm = 1; ny++; }
             S.to = { y: ny, m: nm }; S.progress = S.base.info.progress === "" || S.base.info.progress === undefined ? null : +S.base.info.progress;
             S.docs = [mkOwn()]; restoreDraft();
+            if (S.pending) { var pd = S.pending; if (pd.to && pd.to.y === S.to.y && pd.to.m === S.to.m) { S.docs = pd.docs; if (pd.progress !== undefined) S.progress = pd.progress; S.pending = null; toast("저장본을 적용했습니다"); } else toast("받아 둔 저장본은 " + (pd.to ? pd.to.y + "년 " + pd.to.m + "월" : "다른 달") + " 것이라 적용하지 않았습니다"); }
             var bad = S.base.cat.filter(function (c) { return c.cachedCum !== null && Math.abs(c.cachedCum - c.cum) > 1; }).length;
             $("fee-xinfo").innerHTML = "<b>" + esc(file.name) + "</b><br>전달: " + S.base.ym.y + "년 " + S.base.ym.m + "월 · 협력사 " + S.base.vendors.filter(function (v) { return v.name; }).length + "곳 · 항목별 " + S.base.ledger.length + "줄" + (bad ? "<br><span class='fee-bad'>⚠ 갑지 사용누계 " + bad + "개 항목이 (전월누계+금월사용)과 달라 후자로 계산했습니다</span>" : "");
             $("fee-nextbox").style.display = "block"; $("fee-ty").value = S.to.y; $("fee-tm").value = S.to.m; $("fee-pg").value = S.progress === null ? "" : (S.progress * 100).toFixed(2);
             S.tab = "docs"; render();
         } catch (e) { S.z = null; S.base = null; $("fee-xinfo").innerHTML = "<span class='fee-bad'>엑셀을 읽지 못했습니다: " + esc(e.message) + "</span>"; }
+    }
+    function monthKey() { return S.to ? S.to.y + "-" + ("0" + S.to.m).slice(-2) + "-01" : ""; }
+    function getState() { if (!S.base) throw new Error("전달 엑셀을 불러온 뒤 저장할 수 있습니다"); return { to: S.to, progress: S.progress, docs: S.docs, baseYm: S.base.ym }; }
+    function setState(o) {
+        if (!o || !o.docs) return;
+        if (S.base && S.to && o.to && (o.to.y !== S.to.y || o.to.m !== S.to.m)) { toast("저장본은 " + o.to.y + "년 " + o.to.m + "월입니다. 현재 불러온 전달 엑셀은 " + S.to.y + "년 " + S.to.m + "월 작성용이라 적용하지 않았습니다."); return; }
+        if (!S.base) { S.pending = o; toast("저장본을 받아 두었습니다. 전달 엑셀을 불러오면 적용됩니다."); return; }
+        S.docs = o.docs; S.progress = o.progress === undefined ? S.progress : o.progress; $("fee-pg").value = S.progress === null ? "" : (S.progress * 100).toFixed(2); saveDraft(); S.tab = "docs"; render();
     }
     function setProgress(v) { v = parseFloat(String(v).replace(/[%,\s]/g, "")); S.progress = isNaN(v) ? null : v / 100; saveDraft(); }
 
@@ -3055,7 +3066,7 @@ window.TBMST = {
         b.disabled = false; b.textContent = old;
     }
 
-    window.FEE = { loadXlsx: loadXlsx, addScans: addScans, clearScans: clearScans, delScan: delScan, setRange: setRange, read: read, ingest: ingest, setDoc: setDoc, setLine: setLine, delLine: delLine, addLine: addLine, delDoc: delDoc, tab: function (t) { S.tab = t; render(); }, download: download, setTo: function () { setTo($('fee-ty').value, $('fee-tm').value); }, setProgress: setProgress, compute: compute, S: S, render: render };
+    window.FEE = { loadXlsx: loadXlsx, addScans: addScans, clearScans: clearScans, delScan: delScan, setRange: setRange, read: read, ingest: ingest, setDoc: setDoc, setLine: setLine, delLine: delLine, addLine: addLine, delDoc: delDoc, tab: function (t) { S.tab = t; render(); }, download: download, getState: getState, setState: setState, monthKey: monthKey, setTo: function () { setTo($('fee-ty').value, $('fee-tm').value); }, setProgress: setProgress, compute: compute, S: S, render: render };
     window.openFeeModal = function () { root = $("fee-modal"); root.classList.add("open"); document.body.classList.add("fee-open"); document.body.style.overflow = "hidden"; render(); };
     window.closeFeeModal = function () { $("fee-modal").classList.remove("open"); document.body.classList.remove("fee-open"); document.body.style.overflow = ""; };
 })();
