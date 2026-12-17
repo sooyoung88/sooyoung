@@ -2987,7 +2987,7 @@ window.TBMST = {
     function render() {
         tabs(); var out = $("fee-out");
         if (!S.base) { out.innerHTML = '<div class="dl-hint">왼쪽 1번에서 그 달 엑셀을 먼저 불러오세요.</div>'; return; }
-        var C = compute(), h = '<div style="font-weight:800;color:#1e3a8a;margin-bottom:8px">' + S.to.y + '년 ' + S.to.m + '월 산업안전보건관리비 (전달: ' + S.base.ym.y + '년 ' + S.base.ym.m + '월)</div>';
+        var C = compute(), h = '<div style="font-weight:800;color:#1e3a8a;margin-bottom:8px">' + S.to.y + '년 ' + S.to.m + '월 산업안전보건관리비</div>';
         if (C.warn.length) h += '<div class="dl-warn" style="margin-bottom:8px">' + C.warn.map(esc).join("<br>") + '</div>';
         if (S.tab === "docs") h += docsHtml();
         else if (S.tab === "vendor") h += vendorHtml(C);
@@ -3030,11 +3030,15 @@ window.TBMST = {
         return t + '<tr class="tot"><td></td><td class="l">계</td><td>' + won(T[0]) + "</td><td>" + won(T[1]) + "</td><td>" + won(T[2]) + "</td><td>" + won(T[3]) + "</td><td>" + (T[0] ? (T[3] / T[0] * 100).toFixed(1) + "%" : "") + "</td></tr></table>";
     }
     function ledgerHtml(C) {
-        var t = '<table class="ft"><tr><th>항목</th><th>일자</th><th class="l">세부내역</th><th class="l">규격</th><th>수량</th><th>단가</th><th>금액</th><th class="l">비고</th></tr>', cur = 0, sub = 0;
-        function flush() { if (cur) t += '<tr class="sub"><td colspan="6" class="l">' + cur + ". " + esc(CATS[cur - 1]) + " 소계</td><td>" + won(sub) + "</td><td></td></tr>"; sub = 0; }
-        C.ledger.forEach(function (r) { if (r.cat !== cur) { flush(); cur = r.cat; } sub += r.qty * r.price; t += "<tr><td class='c'>" + r.cat + "</td><td class='c'>" + r.y + "." + r.m + "." + r.d + "</td><td class='l'>" + esc(r.item) + "</td><td class='l'>" + esc(r.spec) + "</td><td>" + won(r.qty) + "</td><td>" + won(r.price) + "</td><td>" + won(r.qty * r.price) + "</td><td class='l'>" + esc(r.vendor) + "</td></tr>"; });
-        flush(); var tot = C.ledger.reduce(function (s, r) { return s + r.qty * r.price; }, 0);
-        return t + '<tr class="tot"><td colspan="6" class="l">합계</td><td>' + won(tot) + "</td><td></td></tr></table>";
+        var t = '<table class="ft"><tr><th>일자</th><th class="l">세부내역</th><th class="l">규격</th><th>수량</th><th>단가</th><th>금액</th><th class="l">비고</th></tr>', tot = 0;
+        for (var k = 1; k <= 9; k++) {
+            var rows = C.ledger.filter(function (r) { return r.cat === k; }), sub = 0;
+            t += '<tr class="sub"><td colspan="7" class="l">' + k + ". " + esc(CATS[k - 1]) + "</td></tr>";
+            if (!rows.length) t += "<tr><td></td><td class='l' style='color:#9aa5b1'>(내용 없음)</td><td></td><td></td><td></td><td></td><td></td></tr>";
+            rows.forEach(function (r) { sub += r.qty * r.price; t += "<tr><td class='c'>" + r.y + "." + r.m + "." + r.d + "</td><td class='l'>" + esc(r.item) + "</td><td class='l'>" + esc(r.spec) + "</td><td>" + won(r.qty) + "</td><td>" + won(r.price) + "</td><td>" + won(r.qty * r.price) + "</td><td class='l'>" + esc(r.vendor) + "</td></tr>"; });
+            tot += sub; t += '<tr><td colspan="5" class="l" style="font-weight:700;background:#f4f6f9">소계</td><td style="font-weight:700;background:#f4f6f9">' + (rows.length ? won(sub) : "") + '</td><td style="background:#f4f6f9"></td></tr>';
+        }
+        return t + '<tr class="tot"><td colspan="5" class="l">합계</td><td>' + won(tot) + "</td><td></td></tr></table>";
     }
 
     async function download() {
