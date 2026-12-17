@@ -1,5 +1,5 @@
 // 서류 저장/불러오기 (Vercel Blob). 날짜별 1개 파일: docs/{type}/{YYYY-MM-DD}.json
-const TYPES = ["tbm", "daily", "patrol"];
+const TYPES = ["tbm", "daily", "patrol", "special", "regular"];
 
 module.exports = async (req, res) => {
   const code = process.env.APP_PASSWORD;
